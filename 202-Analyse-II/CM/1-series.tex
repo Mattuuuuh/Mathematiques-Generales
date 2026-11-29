@@ -6,10 +6,247 @@
 
 \section{Préliminaires calculatoires}
 
+\subsection{Inégalités et bornes}
+
+\dfn{}{
+	Soient $x, l, L\in\R$ trois nombres réels.
+	Un \emphindex{encadrement} de $x$ prend la forme
+		\[ l \leq x \leq L \]
+	où $l$ est la \emphindex{borne inférieure}, $L$ est la \emphindex{borne supérieure}, et $L-l$ est l'\emphindex{amplitude} de l'encadrement.
+}{dfn:0-1}
+
+\nt{
+	Nous dirons alors « borner $x$ supérieurement » pour signifier « trouver un nombre $L$ tel que $x \leq L$ ».
+	De façon analogue, « borner $x$ inférieurement » signifie « trouver un nombre $l$ tel que $x \geq l$ ».
+	
+	Trouver une « bonne » borne supérieure ou inférieure constitue un outil d'étude ou de démonstration essentiel en analyse.
+}
+
+\subsection{Distance}
+
+\dfn{valeur absolue}{
+	Soit $x\in\R$. Alors la \emphindex{valeur absolue} de $x$ est donnée par
+		\[ |x| = \sqrt{x^2}. \]
+	Autrement dit,
+		\[ |x| = \begin{cases*} x & si $x\geq0$, \\ -x & sinon. \end{cases*}. \]
+}{dfn:1-0}
+
+\dfn{distance euclidienne}{
+	La \emphindex{distance euclidienne} entre deux nombres réels $x$ et $y$ est égale à
+		\[ d(x, y) = |x - y|, \]
+	soit la valeur absolue de la différence entre les nombres.
+}{dfn:1-1}
+
+\lem{}{
+	Soient $x\in\R$ et $a\geq0$ deux réels.
+	Alors
+	\begin{align*}
+		|x| \leq a && \iff && -a \leq x \leq a.
+	\end{align*}
+}{lem:1-1-1}
+
+\nt{
+	L'équivalence précédente reste vraie si les inégalités sont strictes.
+}
+
+\pf{}{
+	La preuve est géométrique : si la distance de $x$ à $0$, c'est-à-dire $|x|$, est inférieure ou égale à $a$, alors $x$ se situe nécessairement entre $-a$ et $a$.
+}
+
+\lem{homogénéité de la valeur absolue}{
+	Soient $x, c\in\R$ deux nombres réels.
+	Alors
+		\[ |c\cdot x| = |c|\cdot|x|. \]
+}{lem:1-1-2}
+
+\pf{}{
+	Nous avons 
+		\[ |cx| = \sqrt{(cx)^2} = \sqrt{c^2 x^2} = \sqrt{c^2}\sqrt{x^2} = |c||x|. \]
+}
+
+
+
+\exe{}{
+	À  quoi ces valeurs absolues sont-elles égales ?
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item $\vabs{3}$
+		\item $\vabs{-11}$
+		\item $\vabs{13 - 8}$
+		\item $\vabs{8-13}$
+		\item $\vabs{\dfrac13 - \dfrac12}$
+		\item $\vabs{-\dfrac27 - \dfrac12}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:lem:1-1-1}{
+
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item $3$
+		\item $11$
+		\item $5$
+		\item $5$
+		\item $\dfrac16$
+		\item $\dfrac{11}{14}$
+	\end{enumerate}
+	\end{multicols}
+}
+
+\exe{}{
+	Écrire les ensembles suivants sous forme d'intervalle.
+	
+	\begin{enumerate}
+		\item \xRtq{x + 3 \leq 8}
+		\item \xRtq{x + 2 > 8}
+		\item \xRtq{7x  - 13 < 8}
+		\item \xRtq{4 \geq -2x + 6}
+		\item \xRtq{-3 < 13x + 7 < 14}
+		\item \xRtq{8 \geq 3 - x \geq 0}
+	\end{enumerate}
+}{exe:lem:1-1-2}{
+	\begin{enumerate}
+		\item $\left]-\infty ; 5\right]$
+		\item $\left]6 ; +\infty\right[$
+		\item $\left]-\infty; 3 \right[$
+		\item $\left[1 ; +\infty \right[$
+		\item $\left] -\dfrac{10}{13} ; \dfrac{7}{13} \right[$
+		\item $\left[ -5 ; 3 \right]$\
+	\end{enumerate}
+}
+
+
+\exe{}{
+	Thibault demande : « est-ce que $x \leq y$ implique toujours $|x| \leq |y|$ ? »
+	Démontrer que oui ou lui fournir un contre-exemple.
+}{exe:lem:1-1-3}{
+	Prendre $x=-100$ et $y=0$ fournit un contre-exemple suffisant.
+}
+
+\exe{}{
+	Représenter l'ensemble
+		\[ E = \bigset{ (x ; y)\in\R^2 \tq |x| + |y| \leq 1 } \]
+	dans un repère orthonormé.
+}{exe:lem:1-1-4}{
+
+}
+
+\appf{
+	La distance euclidienne n'est pas la seule distance possible.
+	Par exemple, la \emphindex{métrique discrète} est définie par $d(x, y) = \begin{cases*} 0 & si $x=y$, \\ 1 & sinon.\end{cases*}$.
+	Nous parlons alors d'\emphindex{espace métrique}.
+}
+
+\subsection{Inégalité triangulaire}
+
+\thm{inégalité triangulaire}{
+	Soient $x, y\in\R$ deux nombres réels.
+	Alors nous avons l'\emphindex{inégalité triangulaire} 
+		\[ |x+y| \leq |x| + |y|. \]
+}{thm:1-2}
+
+\pf{}{
+	La preuve est géométrique sur la droite réelle.
+	La valeur absolue $|x|$ est la distance du nombre $x$ à $0$.
+	Par conséquent, la quantité $|x+y|$ est maximale lorsque $x$ et $y$ sont du même signe : soit ils sont tous les deux négatifs (et la somme s'éloigne de $0$ vers la gauche), soit tous les deux positifs (et la somme s'éloigne de $0$ vers la droite).
+	Dans ces deux cas, $|x+y| = |x|+|y|$.
+}
+
+\exe{}{
+	Montrer que 
+		\[ |x - y| \leq |x| + |y| \]
+	et que
+		\[ |x + y + z| \leq |x| + |y| + |z| \]
+	à l'aide de l'inégalité triangulaire. 
+}{exe:1-2-1}
+
+\cor{}{
+	Soient $x_1, x_2, \ldots, x_n\in\R$ des nombres réels.
+	Alors
+		\[ |x_1 + x_2 + \cdots + x_n | \leq |x_1| + |x_2| + \cdots + |x_n|. \]
+}{cor:1-4}
+
+\exe{}{
+	Montrer le corollaire précédent.
+}{exe:cor:1-4}{
+	En prenant $y=x_2 + \cdots + x_n$, nous avons
+		\[ |x_1 + x_2 + \cdots + x_n | = |x_1 + y| \leq |x_1| + |y|. \]
+	Répéter l'opération aboutit à l'inégalité recherchée.
+}
+
+
+\exe{}{
+	Trois nombres réels $x, y, z\in\R$ vérifient
+	\begin{align*}
+		|x| \leq 2, && |y| \leq 1, && \et && |z| < 4.
+	\end{align*}
+	Calculer une borne supérieure pour chaque quantité suivante.
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item
+		$|x+y|$
+		\item
+		$|x-y|$
+		\item
+		$|x+y+z|$
+		\item
+		$|3z - 2y + 10x|$
+		\item
+		$|3x^2 - 7yz|$
+	\end{enumerate}
+	\end{multicols}
+}{exe:lem:1-1-5}{
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item
+		$|x+y| \leq |x| + |y| \leq 2+1 = 3$.
+		\item
+		$|x-y| \leq |x| + |y| \leq 3$.
+		\item
+		$|x+y+z| \leq |x|+|y|+|z| < 2+1+4 = 7$.
+		\item
+		$|3z - 2y + 10x| \leq 3|z|+2|y|+10|x| < 3\times4+2\times1+10\times2 = 34$.
+		\item
+		$|3x^2 - 7yz| \leq 3|x|^2 + 7|y||z| < 3\times2^2 + 7\times1\times4 = 40$.
+	\end{enumerate}
+	\end{multicols}
+}
+
+
+\nt{
+	Alors que l'inégalité triangulaire est utile pour borner supérieurement une somme, l'{inégalité triangulaire inversée} permet de la borner inférieurement.
+}
+
+\cor{inégalité triangulaire inversée}{
+	Soient $x, y\in\R$ deux nombres réels.
+	Alors nous avons l'\emphindex{inégalité triangulaire inversée}
+		\[ |x+y| \geq \bigl| |x| - |y| \bigr|. \]
+}{cor:1-3}
+
+\exe{}{
+	En écrivant $x = x+y - y$, démontrer l'inégalité triangulaire inversée.
+}{exe:cor:1-3}{
+	L'inégalité triangulaire donne
+		\[ |x| = |x+y - y| \leq |x+y| + |y|. \]
+	Il suit que $|x-y| \geq |x| - |y|$.
+	En inversant $x$ et $y$, nous avons $|x-y| \geq |y| - |x|$.
+	Le corollaire en découle car
+		\[ \bigl| |x| - |y| \bigr| = |x| - |y| \ou |y| - |x|. \]
+}
+
 % inégalité triangulaire
 % manipulations d'inéquations
 % etc...
 % à compiler au fur et à mesure pour présenter au début en exos calculatoires.
+
+
+
+\appf{
+	L'{inégalité triangulaire} se généralise à une distance $d$ quelconque de la façon suivante :
+	pour tout $x, y, z\in\R$, 
+		\[ d(x, z) \leq d(x, y) + d(y, z). \]
+	Autrement dit, la ligne droite est le chemin le plus court d'un point $x$ à un point $z$, et passer par $y$ ne fait que rallonger le trajet.
+}
+
 
 \section{Sommes partielles}
 
