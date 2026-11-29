@@ -1,0 +1,147 @@
+%!TEX encoding = UTF8
+%!TEX root = 0-notes.tex
+
+\chapter{Polyèdres}
+
+\section{Points extrémaux ou sommets}
+
+\subsection{Points exposés et extrémaux}
+
+\dfn{}{
+	Inégalité valide.
+	Inégalité de support.
+	Hyperplan de support.
+}{dfn:2-1}
+
+\dfn{}{
+	$K$ convexe.
+	$x^*$ est un \emphindex{point exposé} s'il est l'unique point satisfaisant une inégalité valide de $K$ avec égalité.
+	% la littérature donne plutôt « point exposé » ?
+	% alors que point extrême c'est ``n'est pas comb convexe de deux points hors bordure''.
+}{dfn:2-2}
+
+
+
+\dfn{}{
+	$K$ convexe.
+	$x^*$ est un \emphindex{point extrémal} ou \emphindex{sommet} s'il n'est pas combinaison convexe de deux points de $K$ distincts.
+	
+	De façon équivalente, $x^*$ est extrémal s'il n'est pas moyenne de deux points de $K$ distincts.
+}{dfn:2-4}
+
+\nt{
+	En général, pour un convexe $K$ quelconque, un point exposé est nécessairement extrémal.
+	
+	En effet, pour $a^T x \leq b$ l'inégalité valide de $P$ que le point $x^*$ vérifie avec égalité de façon unique, alors
+	pour toute direction $d$, nous pouvons montrer que les points $x \pm d$ n'appartiennent pas tous les deux à $P$.
+	
+	En supposant le contraire, les deux points $x^*\pm d$ vérifient l'inégalité stricte $a^Tx < b$, car $x^*$ est le seul à vérifier l'égalité.
+	Par conséquent, $a^T x^* = \frac12(a^T (x^*+d) + a^T(x^*-d)) < \frac12 (b + b) = b$, ce qui contredit l'hypothèse de départ.
+	
+	
+	Dans le cas d'un polyèdre, nous obtenons également l'implication inverse : un point extrémal est nécessairement exposé.
+	Attention : ceci est spécifique aux polyèdres.
+}
+
+\subsection{Équivalence dans le cas du polyèdre}
+
+\thm{}{
+	Soit $P = \bigset{x\in\R^n \tq Ax \leq b}$ un polyèdre.
+	Un point $x^*$ est un point extrémal de $P$ si et seulement s'il est exposé de $P$.
+}{thm:2-5}
+
+\pf{}{
+	\underline{Direction $\implies$.}
+	
+	Notons $A' x \leq b'$ le sous-systèmed de $Ax \leq b$ que le point extrémal de $P$ vérifie avec égalité
+	
+	Il suit donc que $x^*$ n'est pas combinaison convexe de deux points de $P$ distincts : .
+	Supposons, par contradiction, que, pour toute inégalité valide de $P$, $x^*$ n'est pas le seul point la vérifiant.
+	Considérons l'inégalité $1^T A' x \leq 1^T b'$, valide pour $P$, et que $x^*$ vérifie avec égalité.
+	Prenons $y\neq x^*$ élément de $P$ vérifiant également cette égalité.
+	$y$ vérifie alors nécessairement le système $A'x \leq b'$ avec égalité.
+	La direction $d=x^* - y$ vérifie donc $A' d = 0$.
+	Il suit alors que $x^* \pm \epsilon d$ appartient à $P$ pour $\epsilon$ suffisamment petit
+}
+
+
+\section{Caractérisation des solutions du progamme linéaire}
+
+\subsection{Caractérisation des sommets}
+
+\thm{}{
+	Soit $P = \bigset{x\in\R^n \tq Ax \leq b}$ un polyèdre.
+	Un point $x^*$ est un point extrémal de $P$ si et seulement s'il existe un sous-système $A'x\leq b'$ de $Ax\leq b$ tel que
+	\begin{enumerate}[label=\roman*)]
+		\item\label{2-3-i}
+		$x$ satisfait toutes les inégalités de $A'x\leq b'$ avec égalité ; et
+		\item\label{2-3-ii}
+		$A'$ a $n$ lignes et $A'$ est non singulière.
+	\end{enumerate}
+}{thm:2-3}
+
+\pf{}{
+	\underline{Direction $\implies$.}
+	
+	Montrons l'implication $\implies$ par contraposition.
+	
+	Soit $x^*$. Supposons qu'il n'existe pas de sous-système $A'x\leq b'$ vérifiant les propriétés \ref{2-3-i}-\ref{2-3-ii}.
+	Notons $\widehat{A} x \leq \widehat{b}$ le sous-système de $Ax \leq b$ que $x^*$ vérifie avec égalité.
+	Ce système est possiblement vide, auquel cas nous pourrons prendre $\widehat{A} = 0^T$ et $\widehat{b}=0$, l'égalité triviale.
+	
+	Comme le rang de $\widehat{A}$ est strictement inférieur à $n$, il existe une direction $d\in\R^n$ telle que $\widehat{A}d = 0$.
+	Par suite, le point $x^* \pm \epsilon d$ vérifie le système $Ax \leq b$ lorsque $\epsilon$ est suffisamment petit.
+	Il suit donc que $x^*$ n'est pas un point extrémal.
+	
+	\underline{Direction $\impliedby$.}
+	
+	Soient $x^*$ et $A'x \leq b'$ un sous-système vérifiant les propriétés \ref{2-3-i}-\ref{2-3-ii}..
+	Supposons que $x^*$ soit moyenne de deux points de $P$.
+	Alors ces points vérifient nécessairement $A'x = b'$.
+	Comme $A'$ est non singulière, ces deux points sont égaux.
+	Par conséquent, $x^*$ est extrémal.
+}
+
+\subsection{Les solutions sont des sommets}
+
+\lem{}{
+	Soit $\bigset{c^Tx \tq x\in\R^n, Ax \leq b}$ un programme linéaire non vide, borné.
+	Pour $x^*$ une solution du système $Ax \leq b$, notons $A_{x^*} x \leq b_{x^*}$ le sous-système que $x^*$ vérifie avec égalité.
+	Notons également $\rg(x^*) = \rg(A_{x^*})$.
+	
+	Alors, si $x^*$ est solution et $\rg(x^*) < n$, alors il existe un $y^*$ vérifiant $c^T y^* \geq c^T x^*$ et $\rg(y^*) > \rg(x^*)$.
+}{lem:2-7}
+
+\pf{}{
+	Notons $d\neq0$ tel que $A_{x^*} d = 0$.
+	Quitte à prendre $-d$, nous avons $c^T d \geq 0$.
+	
+	Comme $Ax\leq b$ est borné, il existe un $\epsilon>0$ maximal tel que $y^* = x^* + \epsilon d$ appartient au polyèdre.
+	Le point $y^*$ vérifie toujours $A_{x^*} y^* = b_{x*}$, mais le système $A_{y^*}$ est strictement plus grand car $A_{y^*} d \neq 0$ par maximalité de $\epsilon$ : une nouvelle inégalité est vérifiée avec égalité qui augmente strictement le rang de $y^*$ ($\ker(A_{y^*}) \subset \ker(A_{x^*})$).
+	
+	En outre, $c^T y^* \geq c^T x^*$ car $c^T d \geq 0$ et $\epsilon>0$.
+}
+
+\nt{
+	Dans la preuve précédente, si $c^Td = 0$, alors la direction d'optimisation est perpendiculaire à la direction aboutissant à un sommet du polyèdre.
+	Ceci arrive, par exemple, lorsque $c$ est normal à une face du polyèdre : tous les points de cette face appartiennet à $\arg\min c^Tx$ ou $\arg\max c^T$ ; choisir un sommet ne donne qu'une solution optimale particulière.
+}
+
+\nt{
+	Ceci signifie d'ailleurs que si $Ax\leq b$ est non vide et borné dans $\R^n$, alors $\rg(A) = n$.
+	Cette proposition se démontre en prenant un élément quelconque du polyèdre, et en le translatant selon un élément non nul du noyau de $A$, dans le cas où celui-ci est non trivial.
+}
+
+\thm{}{
+	Si un pogramme linéaire $\bigset{c^Tx \tq x\in\R^n, Ax \leq b}$ est non vide et borné, alors le programme linéaire admet une solution qui est un sommet du polyèdre $Ax \leq b$.
+}{thm:2-6}
+
+\pf{}{
+	Le polyèdre $Ax\leq b$ étant non vide et borné, il admet une solution optimale $x^*$.
+	Des applications successives (au plus $n$) du lemme \ref{lem:2-7} aboutissent à un point $x^*$ optimal de rang plein.
+	D'après le théorème \ref{thm:2-3}, ce point est extrémal.
+}
+
+
+
+
