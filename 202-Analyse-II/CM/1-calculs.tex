@@ -20,7 +20,28 @@
 	Trouver une « bonne » borne supérieure ou inférieure constitue un outil d'étude ou de démonstration essentiel en analyse.
 }
 
-\dfn{suffisamment grand}{
+\exe{}{
+	Considérons la \emphindex{suite de Fibonacci} $(F_n)_{n \geq 0}$ définie récursivement par 
+		\begin{align*} F_0 = 0, && F_1 = 1, && F_{n+2} = F_{n+1} + F_{n} \quad (n \geq 0). \end{align*}
+	\begin{enumerate}
+		\item
+		Écrire les quatre premiers termes de la suite de Fibonacci.
+		\item
+		Montrer que $F_n \leq 2^n$ pour tout $n\in\N$.
+	\end{enumerate}
+}{exe:0-1-1}{
+	\begin{enumerate}
+		\item
+		$F_0 = 0 ; F_1 = 1 ; F_2 = 1 ; F_3 = 2$.
+		\item
+		La récurrence sur la proposition $P(n) : « F_n \leq 2^n »$, où $n\in\N$, est fondée car $P(0)$ et $P(1)$ sont vraies.
+		Supposons, par récurrence forte, que $P(0) ; P(1) ; \dots ; P(n+1)$ soient vraies pour un certain $n\in\N$ et montrons que $P(n+2)$ est également vraie.
+			\[ F_{n+2} = F_{n+1} + F_n \leq 2^{n+1} + 2^n = 2^n (2+1) = 3\times2^n \leq 4\times2^n = 2^{n+1} \]
+		Donc $P(n+2)$ est vraie, ce qui achève la récurrence.
+	\end{enumerate}
+}
+
+\dfn{asymptotique, suffisamment grand}{
 	Soient $f$ et $g$ deux fonctions de $\R$ dans $\R$.
 	L'inégalité
 	\begin{align*}
@@ -28,11 +49,15 @@
 	\end{align*}
 	signifie que l'inégalité est vraie à partir d'un certain seuil $M$ qui dépend de $f$ et $g$.
 	
+	Nous parlons également d'inégalité « \emphindex{asymptotique} ».
+	
 	Mathématiquement, il existe $M\in\R$ tel que
 	\begin{align*}
 		f(x) \leq g(x) && \text{pour tout $x>M$}.
 	\end{align*}
 }{dfn:0-2}
+
+
 
 \thm{manipulation des inégalités}{
 	Soient $x, y\in\R$ deux nombres réels vérifiant

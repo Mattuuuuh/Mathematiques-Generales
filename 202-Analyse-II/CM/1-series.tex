@@ -6,15 +6,473 @@
 
 \section{Sommes partielles}
 
+\dfn{suite numérique}{
+	Une \emphindex{suite numérique} $(a_n)$ est une liste de nombres réels $a_n\in\R$ indexée par les entiers naturels $n\in\N$ :
+		\[ a_0 ; a_1 ; a_2 ; \ldots \]
+	Le nombre $a_n$ s'appelle aussi le \emphindex{terme de rang $n$} de la suite $(a_n)$.
+	
+	Le nombre $a_0$ s'appelle le \emphindex{terme initial} de la suite $(a_n)$.
+}{dfn:2-1}
+
+\nt{
+	Certaines suites seront indexée à partir de $n=1$ pour simplifier les expressions.
+	Il est plus agréable d'étudier la suite
+		\[ a_n = \frac1{n^2}, \qquad n\geq1 \]
+	que la suite 
+		\[ a'_n = \frac1{(n+1)^2} \qquad n\geq0, \]
+	bien qu'elles soient parfaitement égales.
+}
+
+\dfn{somme partielle}{
+	Soit $(a_n)$ une suite numérique.
+	La \emphindex{somme partielle} de terme général $a_k$ est la suite numérique $(S_n)$ donnée par
+		\[ S_n = \sum_{k=0}^n a_k = a_0 + a_1 + \cdots + a_{n-1} + a_n. \]
+}{dfn:2-2}
+
+
+\nt{
+	L'un des objectifs de l'étude des séries est d'étudier son \emphindex{comportement asymptotique}.
+	C'est-à-dire, lorsque $n$ grandit, à quelle grandeur $S_n$ est-elle environ égale ?
+	Combien de chiffres devrions-nous nous attendre à avoir à écrire pour écrire $S_{230}$ ?
+}
+
+
+\exe{difficulty=1}{
+	Considérons la somme partielle $(S_n)$ de terme général $a_k = k^3$ : 
+		\[ S_n = \sum_{k=0}^n k^3. \]
+	Nous souhaitons étudier le comportement asymptotique de $S_n$ lorsque $n$ grandit.
+	Comme l'intégrale $\int_0^n x^3 dx$ vaut $\frac14n^4$, nous aimerions trouver deux constantes $c_1, c_2 > 0$ telles que
+		\[ c_1 n^4 < S_n < c_2 n^4. \]
+	\begin{enumerate}
+		\item
+		Montrer que $S_n \leq n^4$.
+		\item
+		En étudiant $\sum_{k=n/2}^n k^3$, montrer que $S_n \geq \frac1{16} n^4$.
+		\item
+		Trouver une meilleure borne inférieure en étudiant plutôt la somme $\sum_{k=pn}^n k^3$ où $p\in]0;1]$ est une proportion à choisir.
+	\end{enumerate}
+}{exe:2-2-7}{
+	\begin{enumerate}
+		\item
+		Comme $0^4= 0$, $S_n = \sum_{k=1}^n k^3$.
+		Chaque terme est borné supérieurement par $n^3$ et il y a $n$ termes,
+		donc $S_n$ est bornée supérieurement par $n\times n^3 = n^4$.
+		\item
+		La sous-somme contient $n/2$ termes, chacun borné inférieurement par $(n/2)^3 = n^3 / 8$.
+		Celle-ci est donc bornée inférieurement par $n/2 \times n^3/8 = \frac1{16}n^4$.
+		\item
+		La somme contient $(1-p)n$ termes, chacun borné inférieurement par $(pn)^3$.
+		Une borne inférieure est donc $(1-p)n(pn)^3 =(1-p)p^3n^4$.
+		
+		Nous cherchons donc à maximiser $(1-p)p^3$ pour $p\in]0;1]$ de telle sorte à avoir la plus grande borne inférieure.
+		La fonction $f(p) = (1-p)p^3= p^3 - p^4$ admet pour dérivée $f'(p) = 3p^2 - 4p^3$ qui s'annule en $p = \frac34$.
+		Finalement, nous avons
+			\[ S_n \geq \left(1-\frac34\right)\left(\frac34\right)^3 n^4 = \frac{27}{256} n^4 \approx 0,105 n^4. \]
+		Il s'avère que, par comparaison avec l'intégrale, $S_n \geq (\frac1/4 - \epsilon) n^4$pour tout $\epsilon>0$ et pour tout $n$ suffisamment grand.
+	\end{enumerate}
+}
+
+\nt{
+	Idéalement nous pourrons obtenir  \emphindex{forme close} pour $S_n$, c'est-à-dire une forme permettant de la calculer sans sommer tous les termes.
+	Par exemple, $S_n = \sum_{k=1}^n \frac12$ admet pour forme close $S_n = \frac12n$.
+	Il n'est pas utile de sommer $\frac12$ $n$ fois, il suffit de diviser $n$ par deux pour obtenir la valeur de $S_n$.
+	
+	Il s'avère qu'une forme close n'est pas toujours possible.
+	Par exemple, la \emphindex{série de Bâle} suivante n'en a pas.
+		\[ \sum_{k=1}^n \frac1{k^2} \]
+}
+
+
+\nt{
+	Il est également possible d'indexer une somme sur un ensemble.
+	Par exemple pour $E=\bigset{7; 11; 13 ; 17}$, 
+		\begin{align*}
+			\sum_{k\in E} k = 7+11+13+17 = 48, && \text{ et } && \sum_{k\in E} \dfrac1k = \dfrac17+\dfrac1{11}+\dfrac1{13}+\dfrac1{17} \approx 0,3695.
+		\end{align*}
+	
+	Le deuxième \emphindex{théorème de Mertens} implique que
+		\[ \sum_{p \text{ premier}} \dfrac1p = \pinfty. \]
+}
+
+
+
+\exe{}{
+	Exprimer les sommes suivantes sous la forme $\sum\limits_{\dots}^{\dots} \dots$.
+	\begin{multicols}{2}
+		\begin{enumerate}[label=\roman*)]
+		\item
+		$\underbrace{1+1+1+\cdots+1}_{\text{$n$ fois}}$
+		\item
+		$1+2+3+\cdots+n$
+		\item
+		$1^2 + 2^2 + 3^2 + \cdots + n^2$
+		\item
+		$10^1 + 10^2 + 10^3 + \cdots + 10^n$.
+		\end{enumerate}
+	\end{multicols}
+}{exe:2-2-2}{
+	todo
+}
+
+\exe{,difficulty=0}{
+	Donner les valeurs des sommes suivantes.
+	\begin{multicols}{3}
+		\begin{enumerate}[label=\roman*)]
+		\item
+		$\sum\limits_{k=1}^{10} 0$
+		
+		\item
+		$\sum\limits_{k=1}^{10} 1$
+		
+		\item
+		$\sum\limits_{k=0}^{10} 1$
+		
+		\item
+		$\sum\limits_{k=-5}^{11} 1$
+		
+		\item
+		$\sum\limits_{k=4}^{8} 2$
+		
+		\item
+		$\sum\limits_{k=0}^{n} 1$
+		
+		\item
+		$\sum\limits_{k=1}^{10} k$
+		
+		\item
+		$\sum\limits_{k=1}^{20} k$
+		
+		\item
+		$\sum\limits_{k=11}^{20} k$
+		\end{enumerate}
+	\end{multicols}
+}{exe:2-2-3}{
+	\begin{multicols}{3}
+		\begin{enumerate}[label=\roman*)]
+		\item
+		$\sum\limits_{k=1}^{10} 0 = 0$.
+		
+		\item
+		$\sum\limits_{k=1}^{10} 1 = 10$.
+		
+		\item
+		$\sum\limits_{k=0}^{10} 1 = 11$.
+		
+		\item
+		$\sum\limits_{k=-5}^{11} 1 = (11 + 5 + 1) = 17$.
+		
+		\item
+		$\sum\limits_{k=4}^{8} 2 = 2(8-4+1) = 10$.
+		
+		\item
+		$\sum\limits_{k=0}^{n} 1 = n$.
+		
+		\item
+		$\sum\limits_{k=1}^{10} k = \dfrac{10(11)}2 = 55$.
+		
+		\item
+		$\sum\limits_{k=1}^{20} k = \dfrac{20(21)}2 = 210$.
+		
+		\item
+		$\sum\limits_{k=11}^{20} k = \sum\limits_{k=1}^{20} k - \sum\limits_{k=1}^{10} k = 210-55 = 155$.
+		\end{enumerate}
+	\end{multicols}
+}
+
+\exe{, difficulty=0}{
+	Montrer que 
+		\[ 3\sum_{k=0}^{n} v_k = \sum_{k=0}^{n} 3v_k. \]
+}{exe:2-4-1}{
+	À gauche, on lit
+		\[ 3 ( v_0 + v_1 + v_2 + \dots + v_n ). \]
+	À droite, on lit
+		\[ 3v_0 + 3v_1 + 3v_2 + \dots + 3v_n. \]
+	Ces deux expressions sont égales d'après l'axiome de distributivité.
+}
+
+
+\thm{linéarité de la somme}{
+	Pour $c\in\R$ et $u, v,$ deux suites, on a 
+		\[ \sum_{k=a}^{b} \bigl[ cu_k + v_k \bigr] =  c\sum_{k=a}^{b} u_k+ \sum_{k=a}^{b}v_k. \]
+}{thm:2-4}
+
+
+\thm{translation de la somme}{
+	Pour $a, b, c\in\N$ et $v$ une suite numérique, nous avons
+		\[ \sum_{k=a}^b v_k = \sum_{k=a-c}^{b-c} v_{k+c}. \] 
+}{thm:2-4bis}
+
+
+\nomen{
+	On appelle \emph{série harmonique} la série suivante.
+		\[ H_n = \sum\limits_{k=1}^n \dfrac1k = 1 + \dfrac12 + \dfrac13 + \dfrac14 + \cdots + \dfrac1n \]
+}
+
+\exe{}{
+	Implémenter la série harmonique $H_n$ et donner la valeur approximative de $H_{100}$.
+}{exe:2-5-1}{
+	Voici deux implémentation de $H_n$ possibles. On obtient $H_{100} \approx 5,1873$.
+
+	\begin{multicols}{2}
+	\python{harmonic-series}
+	\columnbreak
+	\python{harmonic-series-2}
+	\end{multicols}
+}
+
+\exe{}{
+	Trouver le premier rang $n$ vérifiant $H_n \geq 10$.
+}{exe:2-5-2}{
+	Voici une implémentation permettant de trouver le premier rang $n$ vérifiant $H_n \geq 10$. On obtient $n=12369$.
+	
+	\python{harmonic-series-3}
+}
+
+
+\exe{, difficulty=0}{
+	Justifier qu'il n'est pas possible de calculer algorithmiquement en précision finie n'importe quel terme $H_n$ de la série harmonique.
+}{exe:2-5-3}{
+	Notons $\epsilon>0$ la précision de l'ordinateur.
+	C'est-à-dire que, pour l'ordinateur, $1$ et $1+\epsilon/2$ ont la même valeur, arrondie à $1$.
+	
+	La série harmonique ne peut pas être calculée au-delà du rang $\frac2{\epsilon}$, car les termes $\frac1n<\frac{\epsilon}2$ seront tous deux fois plus petits que la précision de l'ordinateur.
+	Celui-ci arrondira ces termes à 0 et le calcul de la somme $H_n$ s'arrêtera à partir d'un certain rang.
+}
+
 \subsection{Somme téléscopique}
+
+
+\dfn{somme téléscopique}{
+	Une \emphindex{somme téléscopique} est une somme de la forme
+		\[ S_n = \sum\limits_{k=0} \bigl[a_{k+1} - a_k\bigr], \]
+	pour une certaine suite numérique $(v_n)$.
+}{2-6}
+
+\thm{}{
+		\[ S_n = \sum\limits_{k=0}^n \bigl[a_{k+1} - a_k\bigr] = a_{n+1} - a_0. \]
+}{thm:2-7}
+
+
+\exe{, difficulty=2}{
+	Nous souhaitons étudier la \emphindex{série de Bâle}\footnotemark $S_n = \sum\limits_{k=1}^n \dfrac{1}{k^2}$. 
+	En particulier on se demande si $S_n$ diverge ou si elle est bornée supérieurement. 
+	
+	\begin{enumerate}
+		\item
+		Montrer que $\dfrac1{k(k+1)} = \dfrac1k - \dfrac1{k+1}$ pour tout $k\geq1$.
+		\item
+		En déduire que, pour tout $n\in\N$,
+			\[ \sum_{k=1}^n \dfrac1{k(k+1)} = 1 - \dfrac1{n+1}. \]
+		\item
+		Pour tout $k, n \in\N$, montrer que $k(k+1) \geq (k+1)^2$ et en conclure que
+			\[ S_n \leq 2-\dfrac1n \leq 2. \]
+	\end{enumerate}
+}{exe:serie-bale}{
+	TODO
+}
+\footnotetext{Notamment étudiée par Jacques Bernoulli (165?-1705), mathématicien et physicien suisse né à Bâle.}
+
+\appf{
+	Euler\footnotemark démontra (plus ou moins rigoureusement) en 1735 que
+		\[ \sum_{k=1}^{\infty} \dfrac1k = \dfrac{\pi^2}6. \]
+}
+\footnotetext{Leonhard Euler (1707-1783), mathématicien et physicien suisse né à Bâle.}
+
 
 \subsection{Somme géométrique}
 
-% cas particulier de téléscopique
+\thm{}{
+	Pour tout $n\in\N$, nous avons
+		\[ 1 + q + q^2 + \cdots + q^n  = \dfrac{1-q^{n+1}}{1-q}. \]
+}{thm:2-8}
+
+\pf{}{
+	Somme téléscopique.
+}
 
 \subsection{Somme des $n^k$}
 
-% cas particulier de téléscopique
+\exe{}{
+	On considère la série de notes $X=(0;1;2;\dots;19;20)$.
+	
+	\begin{enumerate}
+		\item
+		Combien de notes $X$ contient-elle ? Quelle est la moyenne ? Justifier sans calcul.
+		\item
+		En déduire que $1+2+\cdots+19+20 = 210$.
+		\item
+		Calculer la valeur de $\sum_{k=1}^n k$ en général en donnant une forme close.
+	\end{enumerate}
+}{exe:2-9-1}{
+	\begin{enumerate}
+		\item
+		Par symétrie autour de $10$, la moyenne de $X$ vaut $10$ : toute valeur $10+k$ se compense avec $10-k$ pour $k=1, \dots, 10$, et la valeur $10$ seule est moyenne et n'a donc aucun impact.
+		\item
+		La formule de la moyenne donne $\dfrac{1+2+\cdots+19+20}{21} = 10$, d'où le résultat.
+		\item
+		En général, la somme $\sum_{k=1}^n k = \sum_{k=0}^n$ admet $n+1$ terme de moyenne $\frac{n}2$ et elle est donc égale à $(n+1)\times\frac{n}2 = \frac{n(n+1)}2$.
+	\end{enumerate}
+}
+
+\thm{}{
+	Pour tout $n\in\N$, nous avons l'égalité	
+		\[ 1 + 2 + \cdots + n = \dfrac{n(n+1)}2. \]
+}{thm:2-9}
+
+
+\begin{multicols}{2}
+\pf{}{
+	Posons $S_n = 1 + 2 + \cdots + n$ pour $n\in\N$.
+	
+	On considère le carré $(n+1) \times (n+1)$ ci-contre, découpé en $(n+1)^2$ carrés unités.
+	
+	En comptant les carrés sur chaque diagonale, on a 
+		\[ S_n + (n+1) + S_n = (n+1)^2,\]
+	ce qui conclut.
+	\vfill\null
+	
+}
+	\begin{center}
+	\includegraphics[page=1]{2-figures.pdf}
+	\end{center}
+\end{multicols}
+
+\nomen{
+	On appelle $S_n$ un \emphindex{nombre triangulaire} car il apparaît comme le nombre de carrés dans le triangle de la preuve du théorème \ref{thm:2-9}.
+}
+
+\exe{, difficulty=0}{
+	Calculer la valeur de
+		\[ \sum_{k=0}^{10} 3k. \]
+}{exe:2-9-2}{
+		\[ \sum_{k=0}^n 3k = 3 \sum_{k=0}^n k = 3 \dfrac{n(n+1)}2. \]
+}
+
+
+\exe{}{
+	Donner les valeurs de 
+		\begin{align*}
+			\sum_{k=0}^3 \bigl[ 3k + 2 \bigr], && \et && \sum_{k=0}^3 \bigl[ 3k \bigr] + 2.
+		\end{align*}
+}{exe:2-9-3}{
+	La première somme donne
+		\begin{align*}
+			\sum_{k=0}^3 \bigl[ 3k + 2 \bigr] =  2 + 5 + 8 + 11  = 26
+		\end{align*}
+	alors que la seconde donne
+		\[
+			\sum_{k=0}^3 \bigl[ 3k \bigr] + 2 = (0+3+6+9)+2 = 20.
+		\]
+}
+
+\thm{somme de série arithmétique}{
+	Soient $a, b\in\R$ deux réels, et $u_n = an+b$ une suite arithmétique. Alors
+		\begin{align*}
+			\sum_{k=a}^b u_k &= \text{(moyenne du premier et dernier terme) $\times$ (nombre de termes)} \\ &= \dfrac{u_{a}+u_{b}}2 \cdot (b-a+1).
+		\end{align*}
+}{thm:2-10}
+
+\exe{}{
+	Dans cet exercice, nous cherchons à obtenir une forme close pour la somme des carrés $S_n = 1 + 2^2 + 3^2 + \dots + n^2$.
+	\begin{enumerate}
+		\item
+		Écrire $S_n$ sous la forme $S_n = \sum\limits_{\dots}^{\dots} \dots$.
+		\item
+		Expliciter la somme, sans calculer les cubes, pour montrer que
+			\[ \sum_{k=0}^{3} \bigl[ (k+1)^3 - k^3 \bigr] = 4^3. \]
+		\item
+		Justifier que, plus généralement,
+			\[ \sum_{k=0}^n \bigl[ (k+1)^3 - k^3 \bigr] = (n+1)^3. \]
+		\item
+		Montrer, en développant le cube, que
+			\[ (k+1)^3 - k^3 = 3k^2 + 3k + 1. \]
+		\item
+		En déduire que
+			\[ \sum_{k=0}^n \bigl[3k^2 + 3k + 1\bigr] = (n+1)^3. \]
+		\item 
+		Montrer que l'égalité précédente se réécrit comme suit.
+			\[ 3S_n + 3\dfrac{n(n+1)}2 + (n+1) = (n+1)^3 \]
+		\item
+		En conclure que
+			\[ S_n = \dfrac{n(n+1)(2n+1)}6. \]
+		\item
+		Montrer que
+			\[ S_n = \frac13n^3 + R(n), \]
+		où $R$ est un polynôme de degré 2.
+	\end{enumerate}
+}{exe:2-10-1}{
+	TODO
+}
+
+
+
+\exe{, difficulty=1}{
+	En considérant la somme $S_n = \sum\limits_{k=1}^{n+1}k^4$, procéder comme à l'exercice \ref{exe:2-10-1} pour exprimer $\sum\limits_{k=1}^{n+1}k^3$ en fonction de $n$.
+	En conclure que 
+		\[ (1+2+\cdots+n)^2 = 1^3 + 2^3 + \dots + n^3 = \left[ \dfrac{n(n+1)}2 \right]^2. \]
+}{exe:2-10-2}{
+	TODO
+}
+
+\nt{
+	Le fait que la somme des $k^2$ soit asymptotiquement égale à $\frac13n^3$ devrait nous faire penser à l'intégration.
+	En effet,
+		\[ \int_0^n x^2 dx = \frac13 n^3. \]
+	Notons que l'intégrale est égale à $\frac13n^3$, alors que la somme $\sum_{k=0}^n k^2$ est égale à $\frac13n^3$ plus un reste de degré inférieur.
+	En générale, l'intégrale et la somme sont \emph{presque} égales mais pas \emph{exactement} égales.
+	La section suivante vise à étudier l'erreur commise par la comparaison d'une somme et d'une intégrale.
+}
+
+\subsection{Somme et intégration}
+
+
+\thm{}{
+	Soit $f$ une fonction de $\R_+$ dans $\R$ qui est décroissante.
+	Alors nous avons l'encadrement
+	\begin{align*}
+		\int_1^{n+1} f(x) dx \leq \sum_{k=1}^n f(k) \leq \int_0^n f(x) dx.
+	\end{align*}
+	Attention : la somme commence à $k=1$ pour des raisons pratiques.
+}{thm:11-1}
+
+\pf{}{
+	Comme $f$ est décroissante, nous avons pour chaque $k=0 ; 1 ; \dots ; n-1$, $f(k+1) \leq f(x) \leq f(k)$ pour tout $x\in[k;k+1]$.
+	Par conséquent, d'une part,
+		\[ \int_1^{n+1} f(x) dx = \sum_{k=1}^{n} \int_{k}^{k+1} f(x) dx \leq \sum_{k=1}^{n} f(k), \]
+	et d'autre part,
+		\[ \int_0^n f(x) dx = \sum_{k=0}^{n-1} \int_{k}^{k+1} f(x) dx \geq \sum_{k=0}^{n-1} f(k+1) = \sum_{k=1}^{n} f(k). \]
+}
+
+\exe{}{
+	Montrer que si $f:\R_+\to\R$ est croissante, alors
+		\[ \sum_{k=1}^n f(k) \geq \int_0^n f(x) dx. \]
+	En déduire que
+		\[ \sum_{k=1}^n k^5 \geq \frac16n^6. \]
+}{exe:11-1-1}{
+	Nous avons $f(x) \leq f(k+1)$ pour tout $x\in[k ; k+1]$.
+	Par conséquent,
+		\[ \int_0^n f(x) dx = \sum_{k=0}^{n-1} \int_{k}^{k+1} f(x) dx \leq \sum_{k=0}^{n-1} f(k+1)  = \sum_{k=1}^n f(k). \]
+}
+
+% série de Riemann 1/n^s
+% série de Bertrand 1/n / log(n)
+
+
+% motivations pour chap suites : 
+% 
+% comparaison o() O() et ~ :
+% pour l'étude de convergence
+% 
+% Cauchy : 
+% étude de la somme résiduelle pour montrer la convergence
+% 
+% Fonction et DL :
+% étudier précisément sum <-> int
+% et voir la somme téléscopique comme int d/dx pousse à étudier f(n) = u_n
+% et son intégrale. Par exemple sum 1/n = sum ln(n+1) - ln(n) + ?
+% or ln(n+1)-ln(n) = ln(1+1/n) = ln(1) + 1/n + 1/n² + ... + reste O(1/n^r).
+% donc sum 1/n = ln(n) + gamma + c/n + ... et sum 1/n - ln(n) tend vers gamma, constante d'Euler.
+
 
 \section{Série numérique : étude de convergence}
 
@@ -24,12 +482,17 @@
 	Soit $(a_n)$ une suite numérique.
 	La \emphindex{série numérique} de terme général $a_n$ est égale à
 		\[ S = \lim_{N\to\pinfty} \sum_{n=0}^N a_n \]
-	\textbf{si cette limite existe}.
+	\textbf{dès que cette limite existe}.
 	\begin{enumerate}
 		\item Si $S=\pm\infty$, alors la série est \emphindex{divergente}.
 		\item Si $S < \infty$, alors la série est \emphindex{convergente}.
 	\end{enumerate}
-}{dfn:3-0}
+}{dfn:12-1}
+
+\nt{
+	Lors de l'étude de la convergence d'une série numérique, il est parfaitement possible d'ignorer un nombre fini de termes (les $M$ premiers, par exemple).
+	C'est pour cela que l'étude asymptotique du terme général, c'est-à-dire « pour $n$ suffisamment grand », est très utile aux séries numériques.
+}
 
 \notation{
 	Nous noterons une série numérique comme une  « somme infinie » grâce à 
@@ -43,7 +506,7 @@
 
 \prop{}{
 	Si le terme général d'une série ne tend pas vers $0$, alors celle-ci n'est pas convergente.
-}{prop:3-1}
+}{prop:12-2}
 
 \pf{}{
 	Démontrons la contraposée.
@@ -70,37 +533,82 @@
 
 \nt{
 	La réciproque de la proposition précédente est fausse : que le terme général tende vers 0 ne suffit pas à obtenir la convergence d'une série.
-	L'exemple le plus connu est celui de la série harmonique $H_N = \sum_{n=1}^N \frac1n$ qui diverge lorsque $N$ tend vers $\pinfty$.
+	L'exemple le plus connu est celui de la \emphindex{série harmonique} $H_n = \sum_{n=1}^n \frac1k$ qui diverge lorsque $n$ tend vers $\pinfty$.
+}
+
+\dfn{uniformément borné ou majoré}{
+	Soit $(a_n)$ une suite numérique.
+	La suite $(a_n)$ est dite \emphindex{uniformément bornée} supérieurement ou \emphindex{majorée} par un réel $L\in\R$ dès que
+		\[ a_n \leq L \qquad \forall n\in\N. \]
+	Le nombre $L$ ne dépend donc pas de $n$.
+}{dfn:12-3}
+
+\prop{}{
+	Soit $(S_n)$ une somme partielle de terme général $a_k$ : $S_n = \sum_k a_k$.
+	Si
+	\begin{enumerate}
+		\item
+		le terme général est toujours positif ou nul, et
+		\item
+		les sommes partielles sont uniformément bornées supérieurement,
+	\end{enumerate}
+	alors la série est convergente.
+}{prop:12-4}
+
+\pf{}{
+	La suite numérique $(S_n)$ est croissante et bornée supérieurement : elle doit converger d'après le théorème de la convergence monotone.
+}
+
+
+\exe{}{
+	Montrer que la série 
+		\[ \sum_{k=1}^{\pinfty} \frac1{k^3} \]
+	est convergente et donner une borne supérieure.
+	
+	Remarque : cette série est égale $\zeta(3)$, où $\zeta$ est la \emphindex{fonction « zêta » de Riemann}.
+	Aucune forme close n'est connue à ce jour.
+}{exe:12-4-1}{
+	Comme $f(x) = \frac1{(x+1)^3}$ est décroissante sur $R_+$, la somme partielle $S_n = 1 + \sum_{k=1}^n  \frac1{(k+1)^3}$ est bornée supérieurement par l'intégrale
+		\[ 1 + \int_0^n \frac1{(x+1)^3} dx = 1 + \int_1^{n+1} \frac1x^3 dx = 1-\frac12 \bigl[ x^{-2}\bigr]_1^{n+1} = 1+\frac12 \bigl( 1 - (n+1)^{-2} \bigr) = \frac32 - \frac1{2(n+1)^2} \leq \frac32 \]
+	d'après le théorème \ref{thm:11-1}.
+	
+	Par conséquent, la série converge d'après la proposition \ref{prop:12-4} car de terme général positif et car elle est majorée par $\frac32$.
 }
 
 \subsection{Critère de condensation}
 
-% motivation par la série harmonique
+\thm{divergence harmonique}{
+	La \emphindex{série harmonique}, de sommes partielles
+		\[ H_n = \sum_{k=1}^n \frac1k, \]
+	diverge.
+}{thm:13-1}
 
-\subsection{Comparaison intégrale}
-
-% série de Riemann 1/n^s
-% série de Bertrand 1/n / log(n)
-
-
-% motivations pour chap suites : 
-% 
-% comparaison o() O() et ~ :
-% pour l'étude de convergence
-% 
-% Cauchy : 
-% étude de la somme résiduelle pour montrer la convergence
-% 
-% Fonction et DL :
-% étudier précisément sum <-> int
-% et voir la somme téléscopique comme int d/dx pousse à étudier f(n) = u_n
-% et son intégrale. Par exemple sum 1/n = sum ln(n+1) - ln(n) + ?
-% or ln(n+1)-ln(n) = ln(1+1/n) = ln(1) + 1/n + 1/n² + ... + reste O(1/n^r).
-% donc sum 1/n = ln(n) + gamma + c/n + ... et sum 1/n - ln(n) tend vers gamma, constante d'Euler.
-
+\pf{}{
+	Soit $k\geq1$ un entier. 
+	Étudions d'abord la somme
+		\[ s_k = \dfrac1{2^k} + \dfrac1{2^k+1} + \dfrac1{2^k+2} + \cdots + \dfrac1{2^{k+1}-1}. \]
+	\begin{enumerate}[label={$k=\arabic*$ :}]
+		\item
+		La somme commence à $\frac12$ et se termine à $\frac13$, c'est donc $\frac12 + \frac13$.
+		\item
+		La somme commence à $\frac14$ et se termine à $\frac17$, c'est donc $\frac14 + \frac15 + \frac16+\frac17$.
+		\item
+		La somme commence à $\frac18$ et se termine à $\frac1{15}$.
+	\end{enumerate}
+	Dans la somme $s_k$, chaque dénominateur $d$ est borné supérieurement par $2^{k+1}$.
+	Il suit alors que $\frac1d \geq \frac1{2^{k+1}}$.
+	Comme la somme $s_k$ contient $2^{k+1}-1 - 2^k + 1 = 2^{k+1} - 2^k = 2^k(2 - 1) = 2^k$ termes, nous obtenons 
+		\[ s_k \geq 2^k \times  \frac1{2^{k+1}} = \frac12. \]
+	Remarquons finalement que
+		\[ H_{2^{k+1}} = 1 + s_1 + s_2 + \cdots + s_k + \frac1{2^{k+1}} \geq  1+\frac12k. \]
+	En posant $n = 2^{k+1}$, nous obtenons $k = \log_2(n) - 1$ et donc
+		\[ H_n \geq \frac12 \log_2(n) \to \pinfty \qquad\text{quand $n\to\pinfty$.} \]
+}
 
 
 \subsection{Comparaison géométrique}
+
+
 
 \subsection{Critères de Cauchy et de d'Alembert}
 
@@ -116,7 +624,7 @@
 		\item
 		Si $u_n$ tend vers 0, alors $\sum u_n$ converge.
 	\end{enumerate}
-}{exe:VF-series}{
+}{exe:99-1}{
 	\begin{enumerate}
 		\item
 		Faux : la série harmonique $u_n = 1/n$ donne un contre-exemple.
@@ -134,7 +642,7 @@
 		la série absolue $|u_n|$ est décroissante et tend vers 0.
 	\end{enumerate}
 	Alors la série $\sum u_n$ est convergente.
-}{exe:critere-leibniz}{
+}{exe:99-2}{
 	todo
 }
 
