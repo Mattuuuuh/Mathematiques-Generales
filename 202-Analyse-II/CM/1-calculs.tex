@@ -1,0 +1,473 @@
+%!TEX encoding = UTF8
+%!TEX root = 0-notes.tex
+
+\chapter{Outils d'analyse}
+\label{chap:1}
+
+\section{Inégalités, encadrements, bornes}
+
+\dfn{}{
+	Soient $x, l, L\in\R$ trois nombres réels.
+	Un \emphindex{encadrement} de $x$ prend la forme
+		\[ \ell \leq x \leq L \]
+	où $\ell$ est la \emphindex{borne inférieure}, $L$ est la \emphindex{borne supérieure}, et $L-\ell$ est l'\emphindex{amplitude} de l'encadrement.
+}{dfn:0-1}
+
+\nt{
+	Nous dirons alors « borner $x$ supérieurement » pour signifier « trouver un nombre $L$ tel que $x \leq L$ ».
+	De façon analogue, « borner $x$ inférieurement » signifie « trouver un nombre $\ell$ tel que $x \geq \ell$ ».
+	
+	Trouver une « bonne » borne supérieure ou inférieure constitue un outil d'étude ou de démonstration essentiel en analyse.
+}
+
+\dfn{suffisamment grand}{
+	Soient $f$ et $g$ deux fonctions de $\R$ dans $\R$.
+	L'inégalité
+	\begin{align*}
+		f(x) \leq g(x) && \text{pour tout $x$ \emphindex{suffisamment grand}}
+	\end{align*}
+	signifie que l'inégalité est vraie à partir d'un certain seuil $M$ qui dépend de $f$ et $g$.
+	
+	Mathématiquement, il existe $M\in\R$ tel que
+	\begin{align*}
+		f(x) \leq g(x) && \text{pour tout $x>M$}.
+	\end{align*}
+}{dfn:0-2}
+
+\thm{manipulation des inégalités}{
+	Soient $x, y\in\R$ deux nombres réels vérifiant
+		\[ x \leq y \]
+	et $f$ une fonction de $\R$ dans $\R$.
+	\begin{enumerate}
+		\item
+		Si $f$ est croissante sur $[x ; y]$, alors appliquer $f$ préserve l'ordre :
+			\[ f(x) \leq f(y). \]
+		\item
+		Si $f$ est décroissante sur $[x ; y]$, alors appliquer $f$ inverse l'ordre :
+			\[ f(x) \geq f(y). \]
+	\end{enumerate}
+}{thm:0-3}
+
+\nt{
+	Appliquer plusieurs fois le théorème \ref{thm:0-3} permet de déduire le fait suivant : si $f_1, \ldots, f_n$ sont monotones de $\R$ dans $\R$, alors la composition $f_1\circ f_2 \circ \cdots \circ f_n$ est
+	\begin{enumerate}
+		\item croissante, si le nombre de fonctions $f_i$ décroissantes est pair ; ou
+		\item décroissante, si le nombre de fonctions $f_i$ décroissantes est impair.
+	\end{enumerate}
+}
+
+\exe{}{
+	Un nombre réel $x\in\R$ vérifie $3 \leq x \leq 5$.
+	Donner en encadrement pour chaque quantité suivante.
+	\begin{multicols}{4}
+	\begin{enumerate}
+		\item 
+		$5+x$
+		\item 
+		$\frac1{10+x}$
+		\item 
+		$-5-x$
+		\item 
+		$\frac1{-7-x}$
+		\item 
+		$\frac{61}{x^2 + 1}$
+		\item 
+		$\frac{-1}{x^2 + 1}$
+		\item
+		$\sqrt{7x + 11}$
+		\item 
+		$\frac{1}{\sqrt{1-x^2}}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:0-3-1}{
+
+}
+
+\exe{}{
+	Montrer chaque inégalité suivante pour tout $x\in\R$ ou $n\in\N$ suffisamment grand en calculant un seuil $M$ à partir duquel elle devient vraie.
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item
+		$1 \leq x - 30$
+		\item
+		$N \leq N^3 - 64$
+		\item
+		$x^3 \geq 17x$
+		\item
+		$\frac{1}{100N} \geq \frac1{N^2 + 1}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:0-3-1}{
+	%\begin{multicols}{2}
+	\begin{enumerate}
+		\item
+			\[ 1 \leq x - 30 \iff x \geq 31. \]
+		L'inégalité est donc vraie pour tout $x\geq31$ et $M=31$ est un seuil.
+		Remarquons que $M=32$ est aussi un seuil.
+		\item
+			\[ N \leq N^3 - 64 \iff N^3 -N \geq 64. \]
+		Comme $x^3 - x$ est croissante sur $\R$, il suffit de trouver un $M$ à partir duquel $M^3 - M \geq 64$.
+		Ici, $M=5$ fonctionne car $5^3 - 5 = 120 \geq 64$.
+		\item
+		Comme $x$ a vocation a être grand, nous pouvons supposons $x>0$ pour manipuler les équations.
+			\[ x^3 \geq 17x \iff x^2 \geq 17. \]
+		Le seuil $M=10$ fonctionne. Un autre seuil est $M = \sqrt{17}$.
+		\item
+		Comme $N$ a vocation a être grand, nous pouvons supposons $N>0$ pour manipuler les équations.
+			\[ \frac{1}{100N} \geq \frac1{N^2 + 1} \iff N^2 + 1 \geq 100N \iff N^2 - 100N + 1 \geq 0. \]
+		Comme parabole, $x^2 - 100x + 1$ est croissante après son sommet en $x = \frac{-b}{2a} = \frac{100}2  =50$.
+		Cependant, $50^2 - 100\times50 + 1 = 50^2 (1 - 2) + 1 = 1 - 50^2$ qui n'est pas positif.
+		Il faut donc prendre une valeur après $50$.
+		Le seuil $M=100$ est un choix « évident » car $100^2 - 100\times100 + 1 = 1 \geq 0$.
+	\end{enumerate}
+	%\end{multicols}
+}
+
+\section{Valeur absolue et distance euclidienne}
+
+\dfn{valeur absolue}{
+	Soit $x\in\R$. Alors la \emphindex{valeur absolue} de $x$ est donnée par
+		\[ |x| = \sqrt{x^2}. \]
+	Autrement dit,
+		\[ |x| = \begin{cases*} x & si $x\geq0$, \\ -x & sinon. \end{cases*}. \]
+}{dfn:1-0}
+
+\dfn{distance euclidienne}{
+	La \emphindex{distance euclidienne} entre deux nombres réels $x$ et $y$ est égale à
+		\[ d(x, y) = |x - y|, \]
+	soit la valeur absolue de la différence entre les nombres.
+}{dfn:1-1}
+
+\lem{}{
+	Soient $x\in\R$ et $a\geq0$ deux réels.
+	Alors
+	\begin{align*}
+		|x| \leq a && \iff && -a \leq x \leq a.
+	\end{align*}
+}{lem:1-1-1}
+
+\nt{
+	L'équivalence précédente reste vraie si les inégalités sont strictes.
+}
+
+\pf{}{
+	La preuve est géométrique : si la distance de $x$ à $0$, c'est-à-dire $|x|$, est inférieure ou égale à $a$, alors $x$ se situe nécessairement entre $-a$ et $a$.
+}
+
+\lem{homogénéité de la valeur absolue}{
+	Soient $x, c\in\R$ deux nombres réels.
+	Alors
+		\[ |c\cdot x| = |c|\cdot|x|. \]
+}{lem:1-1-2}
+
+\pf{}{
+	Nous avons 
+		\[ |cx| = \sqrt{(cx)^2} = \sqrt{c^2 x^2} = \sqrt{c^2}\sqrt{x^2} = |c||x|. \]
+}
+
+
+
+\exe{}{
+	À quoi ces valeurs absolues sont-elles égales ?
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item $\abs{3}$
+		\item $\abs{-11}$
+		\item $\abs{13 - 8}$
+		\item $\abs{8-13}$
+		\item $\abs{\frac13 - \frac12}$
+		\item $\abs{-\frac27 - \frac12}$
+		\item
+		$\abs{\sqrt{71} - 2\sqrt{20}}$
+		\item
+		$\abs{\frac1{7^3 - 11^4} - \frac{\pi^2}6}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:lem:1-1-1}{
+	%\begin{multicols}{2}
+	\begin{enumerate}
+		\item $3$
+		\item $11$
+		\item $5$
+		\item $5$
+		\item $\frac16$
+		\item $\frac{11}{14}$
+		\item
+		$2\sqrt{20} - \sqrt{71}$ car $2\sqrt{20} = \sqrt{80} > \sqrt{71}$.
+		\item
+		$\frac{\pi^2}6+ \frac1{11^4- 7^3}$
+	\end{enumerate}
+	%\end{multicols}
+}
+
+\exe{}{
+	Écrire les ensembles suivants sous forme d'intervalle.
+	\begin{enumerate}
+		\item \xRtq{x + 3 \leq 8}
+		\item \xRtq{x + 2 > 8}
+		\item \xRtq{7x  - 13 < 8}
+		\item \xRtq{4 \geq -2x + 6}
+		\item \xRtq{-3 < 13x + 7 < 14}
+		\item \xRtq{8 \geq 3 - x \geq 0}
+	\end{enumerate}
+}{exe:lem:1-1-2}{
+	\begin{enumerate}
+		\item $\left]-\infty ; 5\right]$
+		\item $\left]6 ; +\infty\right[$
+		\item $\left]-\infty; 3 \right[$
+		\item $\left[1 ; +\infty \right[$
+		\item $\left] -\dfrac{10}{13} ; \dfrac{7}{13} \right[$
+		\item $\left[ -5 ; 3 \right]$
+	\end{enumerate}
+}
+
+
+\exe{}{
+	Thibault demande : « est-ce que $x \leq y$ implique toujours $|x| \leq |y|$ ? »
+	Démontrer que oui ou lui fournir un contre-exemple.
+}{exe:lem:1-1-3}{
+	Prendre $x=-100$ et $y=0$ fournit un contre-exemple suffisant.
+}
+
+\exe{}{
+	Représenter l'ensemble
+		\[ E = \bigset{ (x ; y)\in\R^2 \tq |x| + |y| \leq 1 } \]
+	dans un repère orthonormé.
+}{exe:lem:1-1-4}{
+
+}
+
+\appf{
+	La distance euclidienne n'est pas la seule distance possible.
+	Par exemple, la \emphindex{métrique discrète} est définie par $d(x, y) = \begin{cases*} 0 & si $x=y$, \\ 1 & sinon.\end{cases*}$.
+	Nous parlons alors d'\emphindex{espace métrique}.
+}
+
+\section{Inégalité triangulaire}
+
+\thm{inégalité triangulaire}{
+	Soient $x, y\in\R$ deux nombres réels.
+	Alors nous avons l'\emphindex{inégalité triangulaire} 
+		\[ |x+y| \leq |x| + |y|. \]
+}{thm:1-2}
+
+\pf{}{
+	La preuve est géométrique sur la droite réelle.
+	La valeur absolue $|x|$ est la distance du nombre $x$ à $0$.
+	Par conséquent, la quantité $|x+y|$ est maximale lorsque $x$ et $y$ sont du même signe : soit ils sont tous les deux négatifs (et la somme s'éloigne de $0$ vers la gauche), soit tous les deux positifs (et la somme s'éloigne de $0$ vers la droite).
+	Dans ces deux cas, $|x+y| = |x|+|y|$.
+}
+
+\exe{}{
+	Montrer que 
+		\[ |x - y| \leq |x| + |y| \]
+	et que
+		\[ |x + y + z| \leq |x| + |y| + |z| \]
+	à l'aide de l'inégalité triangulaire. 
+}{exe:1-2-1}{
+	Premièrement,
+		\[ |x-y| = |x + (-y)| \leq |x| + |-y| = |x| + |y|. \]
+	Deuxièmement,
+		\[ |x+y+z| = |x+(y+z)| \leq |x| + |y+z| \leq |x|+|y|+|z|. \]
+}
+
+\cor{}{
+	Soient $x_1, x_2, \ldots, x_n\in\R$ des nombres réels.
+	Alors
+		\[ |x_1 + x_2 + \cdots + x_n | \leq |x_1| + |x_2| + \cdots + |x_n|. \]
+}{cor:1-4}
+
+\exe{}{
+	Montrer le corollaire précédent.
+}{exe:cor:1-4}{
+	En prenant $y=x_2 + \cdots + x_n$, nous avons
+		\[ |x_1 + x_2 + \cdots + x_n | = |x_1 + y| \leq |x_1| + |y|. \]
+	Répéter l'opération aboutit à l'inégalité recherchée.
+}
+
+
+\exe{}{
+	Trois nombres réels $x, y, z\in\R$ vérifient
+	\begin{align*}
+		|x| \leq 2, && |y| \leq 1, && \et && |z| < 4.
+	\end{align*}
+	Calculer une borne supérieure pour chaque quantité suivante.
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item
+		$|x+y|$
+		\item
+		$|x-y|$
+		\item
+		$|x+y+z|$
+		\item
+		$|3z - 2y + 10x|$
+		\item
+		$|3x^2 - 7yz|$
+	\end{enumerate}
+	\end{multicols}
+}{exe:lem:1-1-5}{
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item
+		$|x+y| \leq |x| + |y| \leq 2+1 = 3$.
+		\item
+		$|x-y| \leq |x| + |y| \leq 3$.
+		\item
+		$|x+y+z| \leq |x|+|y|+|z| < 2+1+4 = 7$.
+		\item
+		$|3z - 2y + 10x| \leq 3|z|+2|y|+10|x| < 3\times4+2\times1+10\times2 = 34$.
+		\item
+		$|3x^2 - 7yz| \leq 3|x|^2 + 7|y||z| < 3\times2^2 + 7\times1\times4 = 40$.
+	\end{enumerate}
+	\end{multicols}
+}
+
+
+\exe{}{
+	Soient $x, y, \ell, \epsilon$ quatre nombres réels tels que
+	\begin{align*}
+		\abs{x - ell} < \epsilon && \et && \abs{y - \ell} < \epsilon.
+	\end{align*}
+	Montrer que $\abs{x-y} < 2\epsilon$.
+	
+	Interprétation : si deux nombres $x$ et $y$ sont très proches ($\epsilon$ est petit) d'un troisième nombre $\ell$, alors $x$ et $y$ sont très proches l'un de l'autre ($2\epsilon$ rteste petit).
+}{exe:lem:1-1-6}{
+	D'après l'inégalité triangulaire, 
+		\[ |x-y| = |x-\ell - (y-\ell)| \leq |x-\ell| + |y-\ell| < 2\epsilon. \]
+}
+
+
+\nt{
+	Alors que l'inégalité triangulaire est utile pour borner supérieurement une somme, l'{inégalité triangulaire inversée} permet de la borner inférieurement.
+}
+
+\cor{inégalité triangulaire inversée}{
+	Soient $x, y\in\R$ deux nombres réels.
+	Alors nous avons l'\emphindex{inégalité triangulaire inversée}
+		\[ |x+y| \geq \bigl| |x| - |y| \bigr|. \]
+}{cor:1-3}
+
+\exe{}{
+	En écrivant $x = x+y - y$, démontrer l'inégalité triangulaire inversée.
+}{exe:cor:1-3}{
+	L'inégalité triangulaire donne
+		\[ |x| = |x+y - y| \leq |x+y| + |y|. \]
+	Il suit que $|x-y| \geq |x| - |y|$.
+	En inversant $x$ et $y$, nous avons $|x-y| \geq |y| - |x|$.
+	Le corollaire en découle car
+		\[ \bigl| |x| - |y| \bigr| = |x| - |y| \ou |y| - |x|. \]
+}
+
+\appf{
+	L'{inégalité triangulaire} se généralise à une distance $d$ quelconque de la façon suivante :
+	pour tout $x, y, z\in\R$, 
+		\[ d(x, z) \leq d(x, y) + d(y, z). \]
+	Autrement dit, la ligne droite est le chemin le plus court d'un point $x$ à un point $z$, et passer par $y$ ne fait que rallonger le trajet.
+}
+
+\section{Limites de suites numériques}
+
+\notation{
+	Nous notons $\ell < \infty$ pour signifier qu'une valeur $\ell\in\R\cup\{\pm\infty\}$ est finie.
+	La notation s'utilise notamment dans l'étude de limites, où celles-ci peuvent être infinies.
+}
+
+\nomen{
+	L'inégalité $|x - y| < \epsilon$ est équivalente au fait que $x$ se situe entre $y-\epsilon$ et $y+\epsilon$ :
+		\[ y-\epsilon < x < y + \epsilon. \]
+	Nous pourrons lire alors : « $x$ est \emphindex{$\epsilon$-proche} de $y$. »
+}
+
+\nt{
+	La quantité $\epsilon$ a généralement vocation a être très petite tout en restant strictement positive.
+}
+
+\exe{}{
+	Soit $x\in\R$ un nombre réel quelconque.
+	Montrer que si, pour tout $\epsilon > 0$, nous avons
+		\[ |x| < \epsilon, \]
+	alors $x = 0$.
+}{exe:1-6-1}{
+	Supposons, par contradiction, que $x\neq0$. 
+	Alors prendre $\epsilon = \frac12|x| < |x|$ contredit l'hypothèse de départ.
+}
+
+\dfn{limite}{
+	Les trois points suivants sont des façons équivalentes de dire qu'une suite numérique $(a_n)$ converge vers sa \emphindex{limite} $\ell < \infty$.
+	\begin{enumerate}
+		\item 
+		Pour tout $\epsilon > 0$, il existe un rang $N\in\N$, tel que
+		\begin{align*}
+			\abs{ a_n - \ell } < \epsilon && \text{pour tout $n\geq N$.}
+		\end{align*}
+		\item
+		Pour tout $\epsilon>0$, 
+		\begin{align*}
+			\abs{ a_n - \ell } < \epsilon && \text{pour tout $n$ suffisamment grand.}
+		\end{align*}
+		\item
+		Pour n'importe quel choix d'amplitude $\epsilon>0$, $a_n$ est $\epsilon$-proche de $\ell$ pour tout $n$ suffisamment grand.
+	\end{enumerate}
+	Nous notons alors $\lim_{n\to\infty}a_n = \ell$.
+}{dfn:1-6}
+
+\nt{
+	Que la suite $(a_n)$ tende vers $\ell<\infty$ est équivalent à ce que la suite $(a_n - \ell)$ tende vers $0$.
+}
+
+\exe{}{
+	Montrer, en utilisant la définition de la limite, que
+		\[ \frac{2n - 10}{n^2 + 1} \to 0 \]
+	lorsque $n\to\infty$.
+}{exe:1-6-2}{
+	Étudions $\abs{\frac{n - 10}{n^2 + 1} - 0}$.
+	\begin{align*}
+		\abs{\frac{n - 10}{n^2 + 1} - 0}
+		&= \abs{\frac{n - 10}{n^2 + 1}}
+		\\
+		&= \abs{\frac{n}{n^2}\frac{1 - 10/n}{1 + 1/n^2}}
+		\\
+		&= \frac{1}{n}\frac{|1 - 10/n|}{|1 + 1/n^2|}
+		\\
+		&\leq \frac{1}{n}\frac{1}{1}
+		\\
+		&= \frac1n
+	\end{align*}
+	Pour tout $\epsilon>0$, le rang $N=\lceil1/\epsilon\rceil$ donne bien
+	\begin{align*}
+		\abs{\frac{n - 10}{n^2 + 1} - 0} \leq \frac1n < \epsilon && \text{pour tout $n\geq N$.}
+	\end{align*}
+}
+
+\exe{}{
+	Montrer, en utilisant la définition de la limite, que
+		\[ \frac{2n^2 + 3n - 10}{n^2 + 1} \to 2 \]
+	lorsque $n\to\infty$.
+}{exe:1-6-3}{
+	Étudions $\abs{\frac{2n^2 + 3n - 10}{n^2 + 1} - 2}$.
+	\begin{align*}
+		\abs{\frac{2n^2 + 3n - 10}{n^2 + 1} - 2}
+		&= \abs{\frac{2n^2 + 3n - 10}{n^2 + 1} - \frac{2(n^2 + 1)}{n^2 + 1} }
+		\\
+		&= \abs{\frac{2n^2 + 3n - 10 - 2(n^2 + 1)}{n^2 + 1}}
+		\\
+		&= \abs{\frac{n - 10)}{n^2 + 1}}
+	\end{align*}
+	D'après l'exercice \ref{exe:1-6-2}, cette quantité tend vers 0 lorsque $n$ tend vers $\pinfty$, ce qui conclut.
+}
+
+
+
+\section*{Exercices supplémentaires}
+\addcontentsline{toc}{section}{Exercices supplémentaires}
+
+
+
+%\section*{Solutions}
+%\addcontentsline{toc}{section}{Solutions}
+%
+%\shipoutAnswer
+
+
+
