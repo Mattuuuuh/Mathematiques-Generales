@@ -73,11 +73,11 @@
 }
 
 \nt{
-	Idéalement nous pourrons obtenir  \emphindex{forme close} pour $S_n$, c'est-à-dire une forme permettant de la calculer sans sommer tous les termes.
+	Idéalement, nous pouvons obtenir \emphindex{forme close} pour $S_n$, c'est-à-dire une forme permettant de la calculer sans sommer tous les termes.
 	Par exemple, $S_n = \sum_{k=1}^n \frac12$ admet pour forme close $S_n = \frac12n$.
 	Il n'est pas utile de sommer $\frac12$ $n$ fois, il suffit de diviser $n$ par deux pour obtenir la valeur de $S_n$.
 	
-	Il s'avère qu'une forme close n'est pas toujours possible.
+	Il s'avère cependant qu'une forme close n'est pas toujours accessible.
 	Par exemple, la \emphindex{série de Bâle} suivante n'en a pas.
 		\[ \sum_{k=1}^n \frac1{k^2} \]
 }
@@ -248,9 +248,9 @@
 	pour une certaine suite numérique $(v_n)$.
 }{2-6}
 
-\thm{}{
+\lem{}{
 		\[ S_n = \sum\limits_{k=0}^n \bigl[a_{k+1} - a_k\bigr] = a_{n+1} - a_0. \]
-}{thm:2-7}
+}{lem:2-7}
 
 
 \exe{, difficulty=2}{
@@ -304,13 +304,14 @@
 	paraît moins élégante, mais elle est beaucoup plus pratique à utiliser..!
 }
 
-\thm{}{
+\prop{}{
 	Pour tout $n\in\N$, nous avons
 		\[ 1 + q + q^2 + \cdots + q^n  = \dfrac{1-q^{n+1}}{1-q}. \]
-}{thm:2-8}
+}{prop:2-8}
 
 \pf{}{
-	Somme téléscopique.
+	Multiplier la somme $1 + q + q^2 + \cdots + q^n$ par $1-q$ aboutit à une somme téléscopique, par distributivité :
+		\[ \left(1 + q + q^2 + \cdots + q^n\right)(1-q) = 1 + q + q^2 + \cdots + q^n - q - q^2 -q^3 - \cdots - q^{n+1} = 1 - q^{n+1}. \]
 }
 
 \subsection{Somme des $n^k$}
@@ -337,10 +338,10 @@
 	\end{enumerate}
 }
 
-\thm{}{
+\lem{}{
 	Pour tout $n\in\N$, nous avons l'égalité	
 		\[ 1 + 2 + \cdots + n = \dfrac{n(n+1)}2. \]
-}{thm:2-9}
+}{lem:2-9}
 
 
 \begin{multicols}{2}
@@ -388,12 +389,12 @@
 		\]
 }
 
-\thm{somme de série arithmétique}{
+\prop{somme de série arithmétique}{
 	Soient $a, b\in\R$ deux réels, et $u_n = an+b$ une suite arithmétique. Alors
 		\begin{align*}
 			\sum_{k=a}^b u_k &= \text{(moyenne du premier et dernier terme) $\times$ (nombre de termes)} \\ &= \dfrac{u_{a}+u_{b}}2 \cdot (b-a+1).
 		\end{align*}
-}{thm:2-10}
+}{prop:2-10}
 
 \exe{}{
 	Dans cet exercice, nous cherchons à obtenir une forme close pour la somme des carrés $S_n = 1 + 2^2 + 3^2 + \dots + n^2$.
@@ -642,14 +643,14 @@
 		%\[ \sum_{k=1}^{2^n - 1} a_k \leq \sum_{k=1}^{n} 2^k a_{2^k} \leq 2 \sum_{k=1}^{2^n} a_k. \]
 		\[ \frac12 \sum_{k=1}^{n} 2^k a_{2^k} \leq  \sum_{k=1}^{2^n - 1} a_k \leq \sum_{k=0}^{n-1} 2^k a_{2^k}.  \]
 	\begin{enumerate}
-		\item
-		En admettant le critère de condensation, montrer que la série harmonique diverge.
+		%\item
+		%En admettant le critère de condensation, montrer que la série harmonique diverge.
 		\item
 		Démontrer le critère de condensation en généralisant la démonstration de la divergence de la série harmonique.
 		\item
 		Utiliser le critère de condensation pour montrer que la série de terme général $\frac1{n\log_2n}$ diverge.
 		\item
-		Utiliser le critère de condensation pour montrer que la série de terme général $\frac1{n\log_2\log_2n}$ diverge.
+		Utiliser le critère de condensation pour montrer que la série de terme général $\frac1{n\log_2n\log_2\log_2n}$ diverge.
 		\item
 		Utiliser le critère de condensation pour montrer que la série de terme général $\frac1{n\left(\log_2n\right)^2}$ converge.
 	\end{enumerate}
@@ -657,7 +658,6 @@
 	% TODO : ENONCE NON VÉRIFIÉ
 	\begin{enumerate}
 		\item
-		%En admettant le critère de condensation, montrer que la série harmonique diverge.
 		Comme la suite $(a_n)$ est décroissante, nous avons d'une part
 			\[ \sum_{k=1}^{2^n - 1} a_k = \sum_{i=0}^{n-1} \sum_{k=2^i}^{2^{i+1} - 1} a_k \leq \sum_{i=0}^{n-1} \left(2^{i+1}-2^i\right)a_{2^{i}} = \sum_{i=0}^{n-1} 2^i a_{2^i}. \]
 		D'autre part,
@@ -669,7 +669,7 @@
 		La somme des $2^n \times \frac1{2^n \log_22^n} = \frac1n$ diverge car c'est la série harmonique.
 		La série diverge donc car bornée inférieurement par une série divergente.
 		\item
-		La somme des $2^n \times \frac1{2^n \log_2\log_22^n} = \frac1{n\log_2n}$ diverge d'après la question précédente.
+		La somme des $2^n \times \frac1{2^n \log_22^n\log_2\log_22^n} = \frac1{n\log_2n}$ diverge d'après la question précédente.
 		La série diverge donc car bornée inférieurement par une série divergente.
 		\item
 		La somme des $2^n \times \frac1{2^n\left(\log_22^n\right)^2} = \frac1{n^2}$ converge car c'est la série de Bâle.
@@ -718,33 +718,93 @@
 	\end{enumerate}
 }
 
-\subsection{Critères de Cauchy et de d'Alembert}
+\subsection{Critères de d'Alembert et de Cauchy}
 
-Étant donné une série de terme général $(a_n)$, nous pouvons nous demander : 
-à quelle série géométrique peut-elle se comparer ?
+\nt{
+	Étant donné une série de terme général $(a_n)$, nous pouvons nous demander : 
+	à quelle série géométrique peut-elle se comparer ?
+	
+	Deux propriétés de la série géométrique de raison $q$ sont utiles ici.
+	\begin{enumerate}
+		\item
+		Pour passer d'un terme de la somme au suivant, il faut multiplier par $q$.
+		\item
+		Le terme de rang $n$ à la puissance $1/n$ est égal à $q$.
+	\end{enumerate}
+	
+	Afin de comparer une série de terme général $(a_n)$ à une série géométrique, il sera donc utile d'étudier deux quantités.
+	\begin{enumerate}
+		\item
+		Le rapport entre deux termes successifs
+			\[ \frac{a_{n+1}}{a_n}. \]
+		\item
+		La puissance $1/n$ du terme général
+			\[ |a_n|^{1/n}, \]
+		également noté $\oldsqrt[n]{|a_n|}$.
+	\end{enumerate}
+	La première quantité fait l'objet de la \emphindex{règle de d'Alembert}\footnote{Jean Le Ron d'Alembert (1717 -- 1783), mathématicien, physicien, philosophe, encyclopédiste français.}.
+	La deuxième de la \emphindex{règle de Cauchy}.
+}
 
-Deux propriétés de la série géométrique de raison $q$ sont utiles ici.
-\begin{enumerate}
-	\item
-	Pour passer d'un terme de la somme au suivant, il faut multiplier par $q$.
-	\item
-	Le terme de rang $n$ à la puissance $1/n$ est égal à $q$.
-\end{enumerate}
+% version sans valeurs absolues
+% car le concept d'absolue convergence est en Analyse III.
 
-Afin de comparer une série de terme général $(a_n)$ à une série géométrique, il sera donc utile d'étudier deux quantités.
-\begin{enumerate}
-	\item
-	Le rapport entre deux termes successifs
-		\[ \frac{a_{n+1}}{a_n}. \]
-	\item
-	La puissance $1/n$ du terme général
-		\[ |a_n|^{1/n}, \]
-	noté aussi $\sqrt[n]{|a_n|}$.
-\end{enumerate}
-
-\thm{de Cauchy}{
-
+\thm{de d'Alembert}{
+	Soit $(a_n)$ une suite numérique \textbf{strictement positive} telle que le rapport ${ \frac{a_{n+1}}{a_n} }$ converge lorsque $n\to\infty$.
+	Notons $\ell>0$ la limite.
+		\[ { \frac{a_{n+1}}{a_n} } \xrightarrow[n\to\infty]{} \ell < \infty \]
+	Alors
+	\begin{enumerate}
+		\item
+		Si $\ell < 1$, la série $\sum_n a_n$ converge.
+		\item
+		Si $\ell > 1$, la série $\sum_n a_n$ diverge.
+		\item
+		Si $\ell=1$, nous ne pouvons rien dire.
+	\end{enumerate}
 }{thm:15-1}
+
+\pf{}{
+	\underline{Cas $\ell < 1$.}
+	
+	Prenons $\epsilon>0$ tel que $\ell+\epsilon<1$.
+	Par exemple, la moitié de la distance de $\ell$ à 1 fait l'affaire : $\epsilon = \frac{1-\ell}2$.
+	
+	Nous savons alors que ${ \frac{a_{n+1}}{a_n} } \leq \ell+\epsilon < 1$ pour tout $n$ suffisamment grand.
+	Posons $N\in\N$ un seuil « suffisamment grand » en question, et
+	$q = \ell + \epsilon$, puis comparons $a_n$ à $q^n$.
+	
+	Par positivitié de $a_n$, nous avons ${ a_{n+1} } < q { a_n }$ pour tout $n\geq N$.
+	En prenant $n = N ; N+1 ; N+2 ; \ldots$, nous obtenons
+	\begin{align*}
+		a_{N+1} < qa_N, && a_{N+2} < q a_{N+1} < q^2 a_N, && a_{N+3} < q^3 a_N, && a_{N+4} < q^4a_N, && \ldots
+	\end{align*}
+	Autrement dit,
+		\[ a_n \leq q^{n-N}a_N \]
+	pour tout $n\geq N$.
+	
+	Ignorons les $N$ premiers termes de la somme partielle $S_n = \sum_{k=0}^n a_n$ pour étudier
+		\[ s_n = \sum_{k=N}^n a_k, \]
+	pour $n\geq N$.
+	Alors
+		\[ s_n \leq \sum_{k=N}^n q^{k-N} a_N = a_N \sum_{k=0}^{n-N} q^k = a_N \frac{1-q^{n-N+1}}{1-q} \leq \frac{a_N}{1-q}. \]
+	La suite de commes partielles est donc croissante et majorée.
+	La série converge donc d'après le théorème de la convergence monotone.
+
+	\underline{Cas $\ell > 1$.}
+	
+	L'exact même raisonnement qu'au cas précédent donne, pour un $q>1$ réel,
+		\[ a_n \geq q^{n-N}a_N. \]
+	La suite des sommes partielles $S_n$ est donc bornée inférieurement par $a_N \frac{q^n-1}{q-1} \xrightarrow[n\to\infty]{} \infty$.
+	La série de terme général $a_n$ diverge donc.
+	
+	\underline{Cas $\ell = 1$.}
+	
+	Les suites $a_n = \frac1n$ et $b_n = \frac1{n^2}$ donnent deux exemples de limite égale à 1.
+	Or, la première série est la série harmonique, qui diverge.
+	La deuxième série est la série de Bâle, qui converge.
+}
+
 
 
 \section*{Exercices supplémentaires}
@@ -783,7 +843,7 @@ Afin de comparer une série de terme général $(a_n)$ à une série géométriq
 %\section*{Solutions}
 %\addcontentsline{toc}{section}{Solutions}
 %
-%\shipoutAnswer
+\shipoutAnswer
 
 
 
