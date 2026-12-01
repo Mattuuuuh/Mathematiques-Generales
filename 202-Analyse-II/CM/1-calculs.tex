@@ -21,6 +21,21 @@
 }
 
 \exe{}{
+	Soient $x, y, \epsilon\in\R$ trois réels avec $\epsilon>0$.
+	
+	Montrer que l'encadrement 
+		\[ y-\epsilon \leq x \leq y+\epsilon \]
+	est équivalent à l'\emphindex{encadrement inversé}
+		\[ x-\epsilon \leq y \leq x+\epsilon \]
+}{exe:0-1-1}{
+	\underline{Direction $\implies$.}
+	
+	Comme $y - \epsilon \leq x$, nous avons $y \leq x + \epsilon$, qui est la deuxième partie de l'encadrement inversé.
+	
+	De plus, comme $x\leq y+\epsilon$, nous obtenons $y \geq x-\epsilon$.
+}
+
+\exe{}{
 	Considérons la \emphindex{suite de Fibonacci} $(F_n)_{n \geq 0}$ définie récursivement par 
 		\begin{align*} F_0 = 0, && F_1 = 1, && F_{n+2} = F_{n+1} + F_{n} \quad (n \geq 0). \end{align*}
 	\begin{enumerate}
@@ -29,7 +44,7 @@
 		\item
 		Montrer que $F_n \leq 2^n$ pour tout $n\in\N$.
 	\end{enumerate}
-}{exe:0-1-1}{
+}{exe:0-1-2}{
 	\begin{enumerate}
 		\item
 		$F_0 = 0 ; F_1 = 1 ; F_2 = 1 ; F_3 = 2$.

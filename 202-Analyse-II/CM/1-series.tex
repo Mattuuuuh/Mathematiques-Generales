@@ -281,6 +281,29 @@
 
 \subsection{Somme géométrique}
 
+
+\dfn{somme géométrique}{
+	Soit $q\in\R$ un nombre réel.
+	La \emphindex{somme géométrique} de \emphindex{raison} $q$ est égale à 
+		\[ G_n = \sum_{k=0}^n q^k. \]
+}{dfn:2-8-0}
+
+
+\exe{}{
+	Donner une forme close pour la somme géométrique
+		\[ G_n = \sum_{k=0}^n (-1)^k. \]
+}{exe:2-8-1}{
+	Nous avons
+		\[ G_n = 1 + (-1) + 1 + (-1) + \cdots + (-1)^n. \]
+	Si $n$ est pair, alors la somme s'arrête sur un $+1$, et donc $G_n = 1$ dans ce cas.
+	Sinon, $n$ est impair et la somem s'arrête sur un $-1$, et $G_n = 0$.
+	Ainsi, une forme close pour $G_n$ est
+		\[ G_n = \frac12\left(1+(-1)^n\right). \]
+	La deuxième forme close
+		\[ G_n = \begin{cases*} 1 & si $n$ est pair, \\ 0 & sinon. \end{cases*} \]
+	paraît moins élégante, mais elle est beaucoup plus pratique à utiliser..!
+}
+
 \thm{}{
 	Pour tout $n\in\N$, nous avons
 		\[ 1 + q + q^2 + \cdots + q^n  = \dfrac{1-q^{n+1}}{1-q}. \]
@@ -575,7 +598,7 @@
 	Par conséquent, la série converge d'après la proposition \ref{prop:12-4} car de terme général positif et car elle est majorée par $\frac32$.
 }
 
-\subsection{Critère de condensation}
+\subsection{Série harmonique}
 
 \thm{divergence harmonique}{
 	La \emphindex{série harmonique}, de sommes partielles
@@ -605,12 +628,123 @@
 		\[ H_n \geq \frac12 \log_2(n) \to \pinfty \qquad\text{quand $n\to\pinfty$.} \]
 }
 
+\appf{
+	Il s'avère que 
+		\[ H_n = \ln(n) + \gamma + \frac{2n} + R(n), \]
+	où le reste $R(n)$ est borné supérieurement par $\frac1{8n^2}$, et où $\gamma\in\R$ est la \emphindex{constante d'Euler-Mascheroni}.
+	
+	Ceci resultat découle du développement limité de la fonction $\ln$ autour de 1 permettant l'étude d'une somme téléscopique.
+}
 
-\subsection{Comparaison géométrique}
+\exe{}{
+	Soit $(a_n)$ une suite décroissante.
+	Nous souhaitons démontrer le \emphindex{critère de condensation} de Cauchy\footnote{Augustin-Louis Cauchy (1789 -- 1857), mathématicien français.} qui donne l'encadrement
+		%\[ \sum_{k=1}^{2^n - 1} a_k \leq \sum_{k=1}^{n} 2^k a_{2^k} \leq 2 \sum_{k=1}^{2^n} a_k. \]
+		\[ \frac12 \sum_{k=1}^{n} 2^k a_{2^k} \leq  \sum_{k=1}^{2^n - 1} a_k \leq \sum_{k=0}^{n-1} 2^k a_{2^k}.  \]
+	\begin{enumerate}
+		\item
+		En admettant le critère de condensation, montrer que la série harmonique diverge.
+		\item
+		Démontrer le critère de condensation en généralisant la démonstration de la divergence de la série harmonique.
+		\item
+		Utiliser le critère de condensation pour montrer que la série de terme général $\frac1{n\log_2n}$ diverge.
+		\item
+		Utiliser le critère de condensation pour montrer que la série de terme général $\frac1{n\log_2\log_2n}$ diverge.
+		\item
+		Utiliser le critère de condensation pour montrer que la série de terme général $\frac1{n\left(\log_2n\right)^2}$ converge.
+	\end{enumerate}
+}{exe:13-1-1}{
+	% TODO : ENONCE NON VÉRIFIÉ
+	\begin{enumerate}
+		\item
+		%En admettant le critère de condensation, montrer que la série harmonique diverge.
+		Comme la suite $(a_n)$ est décroissante, nous avons d'une part
+			\[ \sum_{k=1}^{2^n - 1} a_k = \sum_{i=0}^{n-1} \sum_{k=2^i}^{2^{i+1} - 1} a_k \leq \sum_{i=0}^{n-1} \left(2^{i+1}-2^i\right)a_{2^{i}} = \sum_{i=0}^{n-1} 2^i a_{2^i}. \]
+		D'autre part,
+			\[ \sum_{k=1}^{2^n - 1} a_k = \sum_{i=0}^{n-1} \sum_{k=2^i}^{2^{i+1} - 1} a_k \geq \sum_{i=0}^{n-1} \left(2^{i+1}-2^i\right)a_{2^{i+1}} = \sum_{i=0}^{n-1} 2^i a_{2^{i+1}} = \frac12 \sum_{i=1}^{n} 2^i a_{2^i}. \]
+		\item
+		La somme des $2^n \times \frac1{2^n} = 1$ diverge bien sûr. 
+		La série harmonique diverge donc car bornée inférieurement par une série divergente.
+		\item
+		La somme des $2^n \times \frac1{2^n \log_22^n} = \frac1n$ diverge car c'est la série harmonique.
+		La série diverge donc car bornée inférieurement par une série divergente.
+		\item
+		La somme des $2^n \times \frac1{2^n \log_2\log_22^n} = \frac1{n\log_2n}$ diverge d'après la question précédente.
+		La série diverge donc car bornée inférieurement par une série divergente.
+		\item
+		La somme des $2^n \times \frac1{2^n\left(\log_22^n\right)^2} = \frac1{n^2}$ converge car c'est la série de Bâle.
+		Comme le terme général de la série est positif, la suite des sommes partielles est croissante et majorée : elle converge donc d'après le théorème de la convergence monotone.
+	\end{enumerate}
+}
 
 
+\subsection{Séries géométriques}
+
+
+\exe{}{
+	Rappelons la forme close de la série géométrique suivante, obtenue à l'exercice \ref{exe:2-8-1}.
+		\[ G_n = \sum_{k=0}^n (-1)^k = \frac12\left(1+(-1)^n\right) \]
+	Est-ce que $G_n$ converge lorsque $n$ tend vers l'infini ?
+}{exe:14-1-1}{
+	$G_n$ ne converge pas lorsque $n$ tend vers l'infini car elle oscille entre deux valeurs disctinctes et fixées.
+	Démontrons ce fait rigoureusement par contradiction.
+	
+	Supposons que $G_n$ tende vers une limite $\ell\in\R$ lorsque $n\to\infty$.
+	En prenant $\epsilon=\frac13$ dans la définition de la convergence de $G_n$ vers $\ell$, nous obtenons
+	\begin{align*}
+		|G_n - \ell| < \frac13 && \text{pour tout $n$ suffisamment grand.}
+	\end{align*}
+	Or, lorsque $n$ est pair, ceci implique que $|1-\ell| < \frac13$, et pour $n$ impair, $|\ell|<\frac13$.
+	Il suit donc que $\ell$ se situe à la fois dans $[\frac23 ; \frac43]$, et dans $[-\frac13 ; \frac13]$.
+	Ce n'est, bien sûr, pas possible.
+}
+
+\thm{}{
+	Soit $q\in\R$ un nombre réel.
+	La suite de sommes partielles
+		\[ G_n = \sum_{k=0}^n q^k \]
+	converge vers $\frac1{1-q}$ si et seulement si $|q| < 1$.
+}{thm:14-1}
+
+\pf{}{
+	Le suite $G_n$ étant une somme géométrique, nous avons $G_n = \frac{1-q^n}{1-q}$.
+	\begin{enumerate}
+		\item
+		Si $|q|<1$, alors $|q^n| = |q|^n \to 0$ lorsque $n\to\infty$.
+		Il suit donc que $G_n\to\frac1{1-q}$ dans ce cas.
+		\item
+		Sinon, le terme général $|q^n| = |q|^n \not\to 0$ lorsque $n\to\infty$.
+		La série diverge donc grossièrement.
+	\end{enumerate}
+}
 
 \subsection{Critères de Cauchy et de d'Alembert}
+
+Étant donné une série de terme général $(a_n)$, nous pouvons nous demander : 
+à quelle série géométrique peut-elle se comparer ?
+
+Deux propriétés de la série géométrique de raison $q$ sont utiles ici.
+\begin{enumerate}
+	\item
+	Pour passer d'un terme de la somme au suivant, il faut multiplier par $q$.
+	\item
+	Le terme de rang $n$ à la puissance $1/n$ est égal à $q$.
+\end{enumerate}
+
+Afin de comparer une série de terme général $(a_n)$ à une série géométrique, il sera donc utile d'étudier deux quantités.
+\begin{enumerate}
+	\item
+	Le rapport entre deux termes successifs
+		\[ \frac{a_{n+1}}{a_n}. \]
+	\item
+	La puissance $1/n$ du terme général
+		\[ |a_n|^{1/n}, \]
+	noté aussi $\sqrt[n]{|a_n|}$.
+\end{enumerate}
+
+\thm{de Cauchy}{
+
+}{thm:15-1}
 
 
 \section*{Exercices supplémentaires}
@@ -639,7 +773,7 @@
 		\item
 		$u_n$ est alternée, donc $u_n u_{n+1} \leq 0$ pour tout $n\in\N$ ;
 		\item
-		la série absolue $|u_n|$ est décroissante et tend vers 0.
+		la suite absolue $|u_n|$ est décroissante et tend vers 0.
 	\end{enumerate}
 	Alors la série $\sum u_n$ est convergente.
 }{exe:99-2}{
