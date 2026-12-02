@@ -149,8 +149,29 @@ Soit $A\in\R^{m\times n}$.
 
 \subsection{Inversibilité matricielle}
 
+
+
+\prop{justification de la définition d'inversibilité}{
+	Si une matrice $A\in\R^{m\times n}$ n'est pas carrée, alors il n'existe pas de matrice $X\in\R^{n\times m}$ telle que
+	\begin{align*}
+		AX = I_m && \et && XA = I_n
+	\end{align*}
+}{prop:justif-invers}
+
+\pf{}{
+	Quitte à prendre $A^T$, nous pouvons supposer $m>n$.
+	La forme échelonnée réduite de $A$ ou $A^T$ admet donc une ligne nulle.
+	Notons $PA$ ou $PA^T$ cette forme.
+	
+	Soit $v =\begin{pmatrix} 0 & 0 & \cdots & 0 & 1\end{pmatrix}^T$ tel que $v^T (PA) = 0^T$ ou $v^T (PA^T) = 0^T \iff AP^T v = 0$.
+	La première alternative donne $u=v^TP \neq 0$ tel que $u^T A = 0^T$.
+	La deuxième alternative donne $u=P^T v\neq0$ tel que $Au = 0$.
+	
+	Dans ces deux cas, le lemme suivant conclut.
+}
+
 \lem{}{
-	Soit $A\in\R^{n\times n}$ une matrice carrée.
+	Soit $A\in\R^{m\times n}$ une matrice.
 	
 	S'il existe un vecteur non nul $v\in\R^n-\{0\}$ tel que $Av = 0$ ou $v^T A =0^T$, alors la matrice $A$ n'est pas inversible.
 }{lem:not-inv-ker-not-zero}
@@ -167,7 +188,6 @@ Soit $A\in\R^{m\times n}$.
 	
 	Il suit donc que la fonction n'est pas inversible. De manière équivalente, la matrice $A$ n'est pas inversible.
 }
-
 
 \lem{}{
 	Soit $M\in\R^{n \times n}$ une matrice carrée.
@@ -231,8 +251,8 @@ Soit $A\in\R^{m\times n}$.
 }
 
 \cor{}{
-	Soit $A\in\R^{m\times n}$ une matrice carrée.
-	S'il existe $X\in\R^{m\times m}$ telle que $XA = I_n$, alors les matrices $A$ et $X$ sont toutes les deux inversibles et $A^{-1} = X$.
+	Soit $A\in\R^{n\times n}$ une matrice carrée.
+	S'il existe $X\in\R^{n\times m}$ telle que $XA = I_n$, alors les matrices $A$ et $X$ sont toutes les deux inversibles et $A^{-1} = X$.
 }{cor:inv-gauche-to-inv}
 
 
