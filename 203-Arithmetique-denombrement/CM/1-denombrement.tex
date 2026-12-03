@@ -9,11 +9,88 @@ Cardinal.
 
 \section{Ensembles finis}
 
+
+\dfn{}{
+	Un collection \emphindex{non ordonnée} d'éléments est un \emphindex{ensemble}, noté avec des accolades et des points-virgules entre les éléments.
+	
+		\[ E = \bigset{ 2 ; 3 ; 5 ; 7 ; 11 }. \]
+	
+	Un ensemble peut contenir un nombre infini d'éléments.
+	
+		\[ F = \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots }. \]
+}{dfn:2-1}
+
+
+\notations{
+	Il est aussi possible de décrire l'ensemble $F$
+		\[ F =  \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots } \]
+	sous la forme
+		\[ F =  \bigset{ n \in \N \tqs \text{$n$ est pair} }. \]
+	La deuxième forme est plus précise et évite au lecteur d'avoir à deviner la structure de l'ensemble.
+}
+
+
+\exe{}{
+	Donner l'ensemble $A$ des entiers supérieurs ou égaux à 0 et inférieurs ou égaux à 7.
+	
+	Donner l'ensemble $B$ des éléments de $A$ qui sont pairs.
+}{exe:2-1-1}{
+	\begin{multicols}{2}
+		$A = \bigset{ 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7}$
+		
+		$B = \bigset{ 0 ; 2 ; 4 ; 6 }$
+	\end{multicols}
+}
+
+\dfn{nombres entiers}{
+	On pose les nombres \emphindex{entiers naturels}
+		\[ \N =  \bigset{ 0 ; 1 ; 2 ; \dots }, \]
+	et les nombres \emphindex{entiers relatifs}
+		\[ \Z =  \bigset{ \dots ; -2 ; -1 ; 0 ; 1 ; 2 ; \dots }. \]
+}{dfn:2-2}
+	
+	
+\notations{
+	Il est aussi possible de décrire l'ensemble $F$
+		\[ F =  \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots } \]
+	sous la forme
+		\[ F =  \bigset{ n \in \N \tqs \text{$n$ est pair} }. \]
+	La deuxième forme est plus précise et évite au lecteur d'avoir à deviner la structure de l'ensemble.
+}
+
+\exe{}{
+	Décrire l'ensemble $A$ de l'exercice \ref{exe:set1} sous les formes $\bigset{ n \in \N \tq \dots }$ et $\bigset{ n \in \Z \tq \dots }$.
+	
+	Décrire l'ensemble $B$ de l'exercice \ref{exe:set1} sous la forme $\bigset{ n \in A \tq \dots }$.
+}{exe:2-1-2}{
+	\begin{multicols}{2}
+		$A = \bigset{ n \in \N \tq n \leq 7}$
+		
+		$A = \bigset{ n \in \Z \tq 0 \leq n \leq 7}$
+		
+		$B = \bigset{ n \in A \tq \text{$n$ est pair}}$
+	\end{multicols}
+}
+
+
 \subsection{Sous-ensembles et combinaisons}
+
+\dfn{sous-ensemble}{
+	Soit $E$ un ensemble.
+	Soit $F$ est un \emphindex{sous-ensemble} de $E$, noté $F \subseteq E$ ou $E \supseteq F$ dès que, pour tout $x\in F$,
+	\begin{align*}
+		x \in F && \implies && x \in E.
+	\end{align*}
+}{dfn:2-3}
+
 
 \subsection{Coefficients binomiaux}
 
-\subsection{Formule du crible}
+\subsubsection{Binôme de Newton}
+
+\subsubsection{Crible de Poincaré}
+
+\subsection{Calculs de probabilités}
 
 \section{Applications entre ensembles finis}
 
@@ -25,28 +102,19 @@ Cardinal.
 
 \subsection{Comparaisons d'ensembles et dénombrabilité}
 
-\subsection{Indénombrabilité et argument diagonal de Cantor}
+\subsection{Indénombrabilité par l'argument diagonal de Cantor}
+
+\subsubsection{$\R$ est indénombrable}
+
+\subsubsection{$P(\Z)$ est indénombrable}
 
 % corollaire : X et P(X) n'ont pas le même cardinal
-
-\section{Relations d'équivalences}
-
-\subsection{Relation binaire}
-
-\subsection{Ordre partiel, ordre total}
-
-\section{Applications : probabilités}
-
 
 
 \section*{Exercices supplémentaires}
 \addcontentsline{toc}{section}{Exercices supplémentaires}
 
-\exe{,difficulty=3}{
-	exe2
-}{exe:2}{
-	sol2
-}
+
 
 %\section*{Solutions}
 %\addcontentsline{toc}{section}{Solutions}

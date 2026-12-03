@@ -1,0 +1,119 @@
+%!TEX encoding = UTF8
+%!TEX root = 0-notes.tex
+
+\chapter{Arithmétique modulaire}
+\label{chap:3}
+
+
+\section{Relations binaires}
+
+\dfn{relation binaire}{
+	Soit $X, Y$ des ensembles.
+	Une \emphindex{relation binaire} $\sim$ sur $X$ et $Y$ est un sous-ensemble des couples
+		\[ X\times Y = \bigset{ (x, y) \tq x\in X, \et y\in Y}. \]
+	Nous notons $x \sim y$ pour signifier que $(x ; y)$ appartient à ce sous-ensemble.
+}{dfn:3-1}
+
+\subsection{Ordre partiel, ordre total}
+
+\dfn{ensemble partiellement ordonné}{
+	Un \emphindex{ensemble partiellement ordonné} $(X, \preceq)$ est un ensemble $X$ doté d'une relation binaire $\preceq$ sur $X$ vérifiant
+	\begin{enumerate}
+		\item
+		la réfléxivité : $x \preceq x$ pour tout $x\in X$ ;
+		\item
+		la transitivité : $x\preceq y$ et $y \preceq z$ implique $x \preceq z$ pour tout $x, y, z\in X$ ;
+		\item
+		l'anti-symétrie : $x \preceq y$ et $y\preceq x$ implique $x=y$ pour tout $x, y\in X$.
+	\end{enumerate}
+	Cette relation d'appelle alors un \emphindex{ordre partiel}.
+	
+	Si toute paire d'éléments $(x, y)\in X\times X$ est comparable ($x \preceq y$ ou $y \preceq x$), alors l'ordre est un \emphindex{ordre total}.
+}{dfn:3-2}
+
+\subsection{Relation d'équivalence}
+
+\dfn{relation d'équivalence}{
+	Une \emphindex{relation d'équivalence} $\sim$ sur un ensemble $X$ est  une relation binaire sur $X$ vérifiant
+	\begin{enumerate}
+		\item
+		la réfléxivité : $x \sim x$ pour tout $x\in X$ ;
+		\item
+		la transitivité : $x\sim y$ et $y \sim z$ implique $x sim z$ pour tout $x, y, z\in X$ ;
+		\item
+		la symétrie : $x \sim y$ implique $y \sim x$ pour tout $x, y \in X$.
+	\end{enumerate}
+}{dfn:3-3}
+
+\section{Congruence modulo $n$}
+
+%exe Loic : multiplication x2 mod 17
+
+\subsection{Addition et multiplication : structure d'anneau}
+
+\subsection{Inversibilité : d'anneau à corps}
+
+\prop{}{
+	Soit $a\in\Z$ un entier relatif et $n\in\N^*$ un entier naturel non nul.
+	Les trois propositions suivantes sont équivalentes.
+	\begin{enumerate}
+		\item
+		$a$ est inversible modulo $n$.
+		\item
+		$(a, n) = 1$.
+		\item
+		Il existe un $k\in\N^*$ tel que $a^k \equiv 1 \pmod{n}$.
+	\end{enumerate}
+}{prop:3-4}
+
+\section{Théorèmes classiques}
+
+\subsection{Petit théorème de Fermat}
+
+\thm{petit théorème de Fermat}{
+	Soit $a\in\Z^*$ et $p\in\N$ un nombre premier.
+	Alors
+		\[ a^{p-1} \equiv 1 \pmod{p}. \]
+}{thm:3-10}
+
+% exe : ordre ord(a) + montrer que si a^n = 1, alors ord(a) divise n.
+
+\subsection{Théorème arithmétique d'Euler}
+
+% produit eulérien !!!
+
+\thm{d'Euler}{
+	Soit $a\in\Z^*$ et $n\in\N*$.
+	Alors, si $(a, n) = 1$,
+		\[ a^{\phi(n)} \equiv 1 \pmod{n}. \]
+}{thm:3-10}
+
+\nt{
+	Si $(a, n)\neq1$, alors $a$ n'est pas inversibe modulo $n$.
+	Il n'existe donc pas 
+}
+
+\pf{}{
+	Cette preuve est l'occasion de montrer la puissance du \emphindex{produit eulérien}.
+	
+
+}
+
+\subsection{Théorème Chinois des restes}
+
+\section{Application : cryptographie}
+
+% ??
+% intéressant et important pour moi
+
+
+\section*{Exercices supplémentaires}
+\addcontentsline{toc}{section}{Exercices supplémentaires}
+
+%\section*{Solutions}
+%\addcontentsline{toc}{section}{Solutions}
+%
+%\shipoutAnswer
+
+
+
