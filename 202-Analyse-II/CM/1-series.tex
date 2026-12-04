@@ -343,7 +343,8 @@
 		\[ 1 + 2 + \cdots + n = \dfrac{n(n+1)}2. \]
 }{lem:2-9}
 
-
+% TODO : CHECK IF NEWPAGE IS NEEDED
+\newpage 
 \begin{multicols}{2}
 \pf{}{
 	Posons $S_n = 1 + 2 + \cdots + n$ pour $n\in\N$.
@@ -353,16 +354,17 @@
 	En comptant les carrés sur chaque diagonale, on a 
 		\[ S_n + (n+1) + S_n = (n+1)^2,\]
 	ce qui conclut.
-	\vfill\null
 	
 }
+	\vfill\null
+	\columnbreak
 	\begin{center}
 	\includegraphics[page=1]{2-figures.pdf}
 	\end{center}
 \end{multicols}
 
 \nomen{
-	On appelle $S_n$ un \emphindex{nombre triangulaire} car il apparaît comme le nombre de carrés dans le triangle de la preuve du théorème \ref{thm:2-9}.
+	On appelle $S_n$ un \emphindex{nombre triangulaire} car il apparaît comme le nombre de carrés dans le triangle (moitié de carré) de la preuve précédente.
 }
 
 \exe{, difficulty=0}{
@@ -589,7 +591,7 @@
 
 \exe{}{
 	Montrer que la série 
-		\[ \sum_{k=1}^{\pinfty} \frac1{k^3} \]
+		\[ \sum_{k=1}^{\infty} \frac1{k^3} \]
 	est convergente et donner une borne supérieure.
 	
 	Remarque : cette série est égale $\zeta(3)$, où $\zeta$ est la \emphindex{fonction « zêta » de Riemann}.
@@ -680,7 +682,7 @@
 	\end{enumerate}
 }
 
-\subsection{Série des $n^{-s}$}
+\subsection{Série des $1/n^s$}
 
 \exe{}{
 	Par comparaison série-intégrale, montrer que la suite de sommes partielles

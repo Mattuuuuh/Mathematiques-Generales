@@ -4,13 +4,90 @@
 \chapter{Suites numériques}
 \label{chap:2}
 
-\section{Comparaison asymptotiques}
+\section{Comparaisons asymptotiques}
 
-\subsection{Petit o}
 
 \subsection{Grand O}
 
+\dfn{grand O}{
+	Soient $f, g:\R\to\R^*$ deux fonctions réelles.
+	Alors, $f$ est dite du même \emphindex{ordre} que $g$, ou $f$ est un \emphindex{grand O} de $g$, noté $f = O(g)$, dès que
+	\begin{align*}
+		|f(x)| < M |g(x)|
+	\end{align*}
+	pour un $M<\infty$ fixé et pour tout $x$ suffisamment grand.
+		
+	\textbf{Interprétation : $f$ va moins vite que $g$ en l'infini.}
+}{2-1}
+
+\nt{
+	Les suites numériques étant des fonctions de $\N$ dans $\R$, la définition du grand O s'applique.
+}
+
+\nomen{
+	Le tableau suivant donne le vocabulaire utilisé pour chaque ordre commun.
+	\begin{center}
+	\begin{tabular}{|c|c|}\hline
+		Ordre & Vocabulaire
+		\\\hline
+		$O(1)$ & ordre constant
+		\\\hline
+		$O(n)$ & ordre linéaire
+		\\\hline
+		$O(n^2)$ & ordre quadratique
+		\\\hline
+		$O(n^k)$ & ordre polynomial
+		\\\hline
+		$O(\ln{n})$ & ordre logarithmique
+		\\\hline
+		$O(n\ln{n})$ & ordre quasi-linéaire
+		\\\hline
+		$O(2^n)$ & ordre exponentiel
+		\\\hline
+	\end{tabular}
+	\end{center}
+}
+
+\ex{}{
+	Soit $a_n = n^2 + 240$.
+	Alors $a_n = O(n^3)$, et $a_n = O(n^{2,5})$, mais l'ordre polynomial le plus strict est $a_n = O(n^2)$.
+	Nous avons également $a_n = O(n^2\ln{n})$.
+	
+	Soit $b_n = \frac1{(n+2)^2 + 32 + n}$.
+	Alors $b_n = O(1)$, et $b_n = O(1/n)$.
+	L'ordre polynomial le plus strict est $b_n = O(1/n^2)$.
+	
+	Soit $c_n = \ln{n}$.
+	Alors $c_n = O(n)$, et $c_n = O(\sqrt{n})$.
+	En fait, $c_n = O(n^{\epsilon})$ pour tout $\epsilon>0$ : le logarithme est dominé par le polynomial en l'infini.
+}{ex:2-1-1}
+
+\subsection{Petit o}
+
+\dfn{petit o}{
+	Soient $f, g:\R\to\R^*$ deux fonctions réelles.
+	Alors, $f$ est dite \emphindex{négligeable} devant $g$, ou $f$ est un \emphindex{petit o} de $g$, noté $f = o(g)$, dès que
+	\begin{align*}
+		\lim_{x\to\pinfty}\abs*{\frac{f(x)}{g(x)}} = 0
+	\end{align*}
+	Autrement dit,
+		\[ |f(x)| < \epsilon |g(x)| \]
+	pour tout $\epsilon>0$ et pour tout $x$ suffisamment grand.
+	
+	\textbf{Interprétation : $f$ va strictement moins vite que $g$ en l'infini.}
+}{2-2}
+
 \subsection{Équivalence}
+
+\dfn{équivalence}{
+	Soient $f, g:\R\to\R^*$ deux fonctions réelles.
+	Alors, $f$ est dite \emphindex{équivalente} à $g$, noté $f\sim g$, dès que
+	\begin{align*}
+		\lim_{x\to\pinfty}\frac{f(x)}{g(x)} = 1
+	\end{align*}
+	
+	\textbf{Interprétation : $f$ va exactement à la même vitesse que $g$ en l'infini.}
+}{2-3}
 
 \section{Convergence}
 
