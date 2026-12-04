@@ -4,7 +4,8 @@
 \chapter{Arithmétique dans $\Z$}
 \label{chap:1}
 
-Préliminaire : base 10, base 2, base $q$.
+% TODO : EXE BASE Q ?
+%Préliminaire : base 10, base 2, base $q$.
 
 \section{Divisibilité dans $\Z$}
 
@@ -195,15 +196,15 @@ Préliminaire : base 10, base 2, base $q$.
 }
 
 \dfn{}{
-	Soient $a, n \in \N$ deux entiers naturels.
+	Soient $a, n \in \Z$ deux entiers relatifs.
 	
-	On dit que « $a$ divise $n$ » ou que « $n$ est un multiple de $a$ » dès que
+	Nous disons que « $a$ \emphindex{divise} $n$ » ou que « $n$ est un \emphindex{multiple} de $a$ » dès que
 		\[ n = a \cdot k, \]
-	où $k\in\N$ est un entier naturel.
+	où $k\in\Z$ est un entier relatif.
 }{}
 
 \notations{
-	On note $a \big| n$ la relation « $a$ divise $n$ ».
+	La relation « $a$ divise $n$ » est notée $a | n$.
 }
 
 
@@ -258,7 +259,7 @@ Préliminaire : base 10, base 2, base $q$.
 }
 
 \dfn{}{
-	Pour un $n\in\N$, on pose $\D_n$ l'ensemble des diviseurs de $n$.
+	Pour un $n\in\N$ entier naturel, posons $\D_n$ l'\emphindex{ensemble des diviseurs naturels} de $n$.
 		\[ \D_n = \bigset{ a \in \N \tq a \big| n }. \]
 }{dfn:ensemble-diviseurs}
 
@@ -319,12 +320,12 @@ Préliminaire : base 10, base 2, base $q$.
 
 
 \thm{}{
-	Considérons $n\in\N$ un entier naturel tel que $2 | n$ et $3 | n$ : $n$ est pair et multiple de $3$.
+	Considérons $n\in\Z$ un entier naturel tel que $2 | n$ et $3 | n$ : $n$ est pair et multiple de $3$.
 	Alors $6 | n$ : $n$ est multiple de $6$.
 }{thm:2-3-6}
 
 \pf{}{
-	Par hypothèses, $n=2k$ et $n=3\ell$, pour certains $k, \ell\in\N$.
+	Par hypothèses, $n=2k$ et $n=3\ell$, pour certains $k, \ell\in\Z$.
 	Or $n = 3n - 2n = 3(2k) - 2(3\ell) = 6(k-\ell)$, ce qui conclut.
 }
 
@@ -370,25 +371,27 @@ Préliminaire : base 10, base 2, base $q$.
 
 \subsubsection{Combinaisons linéaires}
 
+\dfn{combinaison entière}{
+	Soient $a, b\in\Z$ deux entiers relatifs. 
+	Une \emphindex{combinaison entière} de $a$ et de $b$ prend la forme
+		\[ a\times u + b\times v, \]
+	où $u, v\in\Z$ sont deux entiers relatifs.
+}{dfn:1-9}
+
 \thm{}{
-	Considérons $n$ divisible par $a$. Alors
-		\[ \bigl( m \text{ divisible par $a$} \bigr) \iff \bigl( m+n \text{ divisible par $a$} \bigr). \]
+	Soient $a, b\in\Z$  deux entiers relatifs, divisibles tous les deux par $n\in\Z$ : $n|a$ et $n|b$.
+	Alors, pour tout $u, v\in\Z$,
+		\[ n \Big| (au + bv) \]
 	
-	Ajouter un multiple de $a$ ne change pas la divisibilité par $a$ d'un nombre : s'il l'était avant, il le sera alors, et s'il ne l'était pas, il ne le sera pas.
+	\textbf{Conclusion : ajouter un multiple de $n$ ne change pas la divisibilité par $n$ d'un nombre : s'il l'était avant, il le sera alors, et s'il ne l'était pas, il ne le sera pas.}
 }{thm:divisibilité-combinaison-entière}
 
 
 \pf{}{
-	On a d'abord $n=a\cdot k$, par définition.
-	Pour montrer une équivalence $\iff$, on sépare les deux implications à démontrer.
-	\begin{enumerate}%[leftmargin=120pt]
-		\item[\underline{Direction $\implies$ :}]
-		Si $a \big| m$, alors $m=a \cdot \ell$, et $n+m = a(k + \ell)$, qui est divisible par $a$ comme requis.
-		
-		\item[\underline{Direction $\impliedby$ :}]
-		Si $a \big| (n+m)$, alors $n+m = a \cdot \ell$.
-		Il suit que $m = a \cdot \ell - n = a (\ell - k)$, qui est multiple de $a$ comme requis.
-	\end{enumerate}
+	Nous avons $a=nk$ et $b=n\ell$ pour $k, \ell\in\Z$ deux entiers relatifs.
+	Il suit alors que
+		\[ au+bv = n (ku + \ell v) \]
+	est un multiple de $n$.
 }
 
 
@@ -451,7 +454,7 @@ Préliminaire : base 10, base 2, base $q$.
 \dfn{nombre premier}{
 	Soit $p \in\N$. On suppose $p\geq2$ pour des raisons techniques qui seront précisées plus tard.
 	
-	On appelle $p$ \emphindex{nombre premier} ou simplement \emphindex{premier} dès que
+	Nous appelons $p$ \emphindex{nombre premier} ou simplement \emphindex{premier} dès que
 		\[ \D_p = \bigset{ 1 ; p }. \]
 	Autrement dit, les seuls diviseurs de $p$ sont $1$ et lui-même, et $p$ n'est pas 1.
 }{dfn:nombre-premier}
@@ -645,9 +648,9 @@ Préliminaire : base 10, base 2, base $q$.
 \cor{}{
 	Soit $n\in\N, n\geq2$ dont la décomposition en facteurs premiers est donnée par
 		\[ n = p_1^{n_1} \cdots p_k^{n_k}. \]
-	Alors le nombre de diviseurs de $n$ est égal à
-		\[ (n_1 + 1)\cdot(n_2+1)\cdot\cdots\cdot(n_k+1). \]
-	C'est le nombre d'éléments de $\D_n$.
+	Alors le nombre de diviseurs naturels de $n$ est égal à
+		\[ \abs*{\D_n} = (n_1 + 1)\cdot(n_2+1)\cdot\cdots\cdot(n_k+1). \]
+	%C'est le nombre d'éléments de $\D_n$.
 }{cor:nombre-diviseurs-avec-decomposition}
 
 \exe{}{
@@ -709,7 +712,7 @@ Préliminaire : base 10, base 2, base $q$.
 \cor{}{
 	Soit $n\in\N$. Alors
 	\begin{align*}
-		\sqrt{n}\in\Q &&\iff&& \sqrt{n}\in\N &&\iff&& \text{$n$ est un carré parfait.}
+		\sqrt{n}\in\Q &&\iff&& \bigl(\text{$n$ est un carré parfait}\bigr) &&\iff&& \sqrt{n}\in\N.
 	\end{align*}
 }{cor:sqrtn}
 
@@ -741,14 +744,14 @@ Préliminaire : base 10, base 2, base $q$.
 \pf{}{
 	Notons $X = \pgcd(a, b)$ et $Y = \min\bigset{ au + bv \text{ avec } u, v \in \Z, \et au+bv>0 }$.
 	Nous allons démontrer que
-	\begin{enumerate}
+	\begin{enumerate}[label=\textbf{Affirmation \arabic*.}]
 		\item
 		$X | Y$ en utilisant que $X$ divise $a$ et $b$ ; puis que
 		\item
-		$Y \leq  X$ en utilisant la division euclidienne de $a$ et $b$ par $Y$.
+		$Y \leq  X$ en utilisant que $Y$ divise $a$ et $b$.
 	\end{enumerate}
-	Ces deux faits suffisent à conclure que $X=Y$.
-	\begin{enumerate}
+	Ces deux affirmations suffisent à conclure que $X=Y$ car $X|Y$ implique que $X\leq Y$.
+	\begin{enumerate}[label=\textbf{Affirmation \arabic*.}]
 		\item
 		Comme $X$ est un diviseur de $a$ et de $b$ et il divise donc toute combinaison linéaire de $a$ et $b$.
 		$X$ divise donc $Y$.
@@ -774,7 +777,7 @@ Préliminaire : base 10, base 2, base $q$.
 	admet
 	\begin{enumerate}
 		\item 
-		aucune solution si $\pgcd(a, b)\not|d$ ;
+		aucune solution si $\pgcd(a, b)\nmid d$ ;
 		\item 
 		une infinité de solutions sinon.
 	\end{enumerate}
@@ -801,6 +804,7 @@ Préliminaire : base 10, base 2, base $q$.
 
 \subsection{Division euclidienne et algorithme d'Euclide}
 
+\subsubsection{Division euclidienne}
 
 \thm{division euclidienne}{
 	Soient $a, b\in\Z$ deux entiers relatifs, avec $b\neq0$.
@@ -822,36 +826,47 @@ Préliminaire : base 10, base 2, base $q$.
 
 % TODO : REWRITE BELOW (TAKEN FROM MG303)
 \pf{}{
+	Considérons l'ensemble $E = a + b\Z = \bigset{a + bq \tq q \in\Z}$ l'ensemble de tous les multiples de $b$ décalés de $a$.
+	Il s'agit de montrer qu'un unique élément de $E$ appartient à l'intervalle $[0 ; |b|[$. 
+	Cet élément sera le reste $r$ du théorème.
+	
+%	Remarquons que chaque élément de $E$ est à distance exactement $b$ de l'élément suivant.
+%	L'intersection de $E$ avec un intervalle semi-ouvert de longueur $b$ doit donc contenir un unique élément.
+%	Démontrons ce fait avec l'intervalle $[0 ; b[$ qui nous intéresse.
+%	Par conséquent, l'intersection suivante contient exactement un élément, que nous appellerons $r\in\N$ :
+%		\[ E \cap [0 ; b[ = \{ r \}. \]
+
 	\underline{Existence.}
 
-	Si $|a| < |b|$, alors il suffit de prendre $q=0$ et $r=a$.
-	Sinon, $|a| \geq |b|$ et nous construisons $q$ en annulant le degré le plus haut de $a$ itérativement.
+	Pour obtenir l'existence, il conviendra de prendre $r^* = \min{r \in E \tq r \geq 0}$.
+	Si $r^*\geq |b|$, alors $r^*-|b|\geq0$ appartient à $E$ et contredit la minimalité de $r^*$.
+	Il suit donc que $r^* < |b|$, comme requis.
 	
-	\begin{enumerate}
-		\item
-		Initialiser $q = 0$.
-		\item
-		Tant que $|a-bq| \geq |b|$, 
-		\item
-		Ajouter un multiple de $|a-bq| - |b|$ à $q$ de telle sorte que le degré de $a-bq$ diminue d'au moins 1.
-		\item
-		Fin Tant que
-		\item
-		Renvoyer $q$ et $r=a-bq$.
-	\end{enumerate}
-
 	\underline{Unicité.}
 	
-	Si $a = bq + r = bq' + r'$ avec $|r|, |r'| < |b)$, alors
-		\[ b(q-q') = r' - r, \]
-	et donc $q-q'=0$ car $|r'-r| < |b|$ et que $b\neq0$.
-	Il suit que $q=q'$ et donc que $r=r'$.
+	Pour obtenir l'unicité, il suffit de remarquer que deux éléments de $E$ sont à distance au moins $|b|$ l'un de l'autre.
+	Deux éléments distincts de $E$ ne peuvent donc pas appartenir à l'intervalle $[0; |b|[$, car $|x-y|<|b|$ pour tout $x, y$ dans cet intervalle.
+	
+%	\begin{enumerate}
+%		\item
+%		Initialiser $q = 0$.
+%		\item
+%		Tant que $a-bq < 0$ ou $a-bq > b$, 
+%		\item
+%		Soustraire 1 à $q$ dans le premier cas.
+%		Ajouter 1 à $q$ dans le deuxième cas.
+%		\item
+%		Fin Tant que
+%		\item
+%		Renvoyer $q$ et $r=a-bq$.
+%	\end{enumerate}
 }
 
-\nt{
+\appf{
 	Le concept d'\emphindex{anneau euclidien} généralise la division euclidienne, remplaçant la valeur absolue par une fonction\footnote{appelée \emphindex{norme} ou  \emphindex{stathme}} sur l'anneau et prenant ses valeurs dans $\N$.
 }
 
+\subsubsection{Algorithme d'Euclide}
 
 \lem{}{
 	Soient $a, b\in\Z$ avec $b\neq0$.
@@ -862,7 +877,7 @@ Préliminaire : base 10, base 2, base $q$.
 	\end{align*}
 	Autrement dit,
 	\begin{align*}
-		\D_a \cap \D_b = \D_b \cap D_r.
+		\D_a \cap \D_b = \D_b \cap \D_r.
 	\end{align*}
 	Par conséquent,
 		\[ \pgcd(a, b) = \pgcd(b, r). \]
@@ -884,7 +899,7 @@ Préliminaire : base 10, base 2, base $q$.
 		\item
 		$a_{k+1} = 0$.
 	\end{enumerate}
-	Le entier relatif $a_k$ est donc le dernier reste non nul.
+	L'entier relatif $a_k$ est donc le dernier reste non nul.
 	
 	La \emphindex{suite des quotients} est la suite de entier relatif $q_1, q_2, \dots, q_k \in\Z$ où, pour $i\geq0$,
 		\[ a_{i} = q_{i+1} a_{i+1} + a_i. \]
@@ -895,7 +910,7 @@ Préliminaire : base 10, base 2, base $q$.
 	Alors 
 	\begin{enumerate}
 		\item 
-		le dernier reste non nul $a_k$ est $\pm\pgcd(a_0, a_1)$ ; et
+		le dernier reste non nul $a_k$ est $\pgcd(a_0, a_1)$ ; et
 		\item
 		nous avons l'identité matricielle
 		\begin{align*}
@@ -914,6 +929,20 @@ Préliminaire : base 10, base 2, base $q$.
 
 }
 
+\exe{}{
+	Soient $a, b\in\Z$ avec $b\neq0$.
+	Montrer qu'il existe $q, r\in\Z$ uniques tels que
+		\[ a = bq + r, \]
+	avec $r \in \left[-\frac{|b|}2 ; \frac{|b|}2 \right[$.
+	
+	Conclure que l'algorithme d'Euclide aboutit en moins de $\log_2|ab|$ étapes.
+}{exe:1-11-1}{
+	Il suffit de reprendre la preuve de l'existence et l'unicité de la division euclidienne en remplaçant l'intervalle $[0 ; |b|[$ par l'intervalle $\left[-\frac{|b|}2 ; \frac{|b|}2 \right[$.
+	
+	À chaque étape de l'algorithme d'Euclide, le reste est divisé par 2 en valeur absolue.
+	Celui-ci prenant des valeurs entières, et l'algorithme aboutissant lorsqu'il est nul, ceci arrive en $\log_2|a|+1$ ou $\log_2|b|+1$ étapes.
+}
+
 
 \subsection{Lemme d'Euclide}
 
@@ -930,7 +959,7 @@ Préliminaire : base 10, base 2, base $q$.
 	
 	Le PGCD $d = \pgcd(p, a)$ divise $p$, qui est premier. Ainsi, $d = 1$ ou $d=p$, la deuxième alternative n'étant pas possible car $p$ ne divise pas $a$ par hypothèse.
 	
-	Alors $\pgcd(p,a) = 1$ et le théorème de Bézout \ref{cor:Bezout} implique l'existence de $u, v\in\Z$ vérifiant
+	Alors $\pgcd(p,a) = 1$ et le théorème de Bézout \ref{thm:Bezout} implique l'existence de $u, v\in\Z$ vérifiant
 		\[ pu + av = 1. \]
 	En multipliant par $b$, nous obtenons
 		\[ p(ub) + (ab)v = b, \]

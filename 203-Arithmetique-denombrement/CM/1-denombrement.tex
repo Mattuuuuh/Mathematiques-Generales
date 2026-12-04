@@ -9,107 +9,443 @@ Cardinal.
 
 \section{Ensembles finis}
 
+\subsection{Définitions et exemples}
 
 \dfn{}{
 	Un collection \emphindex{non ordonnée} d'éléments est un \emphindex{ensemble}, noté avec des accolades et des points-virgules entre les éléments.
-	
 		\[ E = \bigset{ 2 ; 3 ; 5 ; 7 ; 11 }. \]
-	
-	Un ensemble peut contenir un nombre infini d'éléments.
-	
-		\[ F = \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots }. \]
+	L'ensemble est dit \emphindex{fini} s'il admet un nombre fini d'éléments.
+	%Un ensemble peut contenir un nombre infini d'éléments.
+	%	\[ F = \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots }. \]
 }{dfn:2-1}
 
 
-\notations{
-	Il est aussi possible de décrire l'ensemble $F$
-		\[ F =  \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots } \]
-	sous la forme
-		\[ F =  \bigset{ n \in \N \tqs \text{$n$ est pair} }. \]
-	La deuxième forme est plus précise et évite au lecteur d'avoir à deviner la structure de l'ensemble.
+
+% TODO : move to chap1 preface ?
+
+%\notations{
+%	Il est aussi possible de décrire l'ensemble $F$
+%		\[ F =  \bigset{ 0 ; 2 ; 4 ; 6 Preuve; 8 ; 10 ; \dots } \]
+%	sous la forme
+%		\[ F =  \bigset{ n \in \N \tqs \text{$n$ est pair} }. \]
+%	La deuxième forme est plus précise et évite au lecteur d'avoir à deviner la structure de l'ensemble.
+%}
+%
+%
+%\exe{}{
+%	Donner l'ensemble $A$ des entiers supérieurs ou égaux à 0 et inférieurs ou égaux à 7.
+%	
+%	Donner l'ensemble $B$ des éléments de $A$ qui sont pairs.
+%}{exe:2-1-1}{
+%	\begin{multicols}{2}
+%		$A = \bigset{ 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7}$
+%		
+%		$B = \bigset{ 0 ; 2 ; 4 ; 6 }$
+%	\end{multicols}
+%}
+%\dfn{nombres entiers}{
+%	On pose les nombres \emphindex{entiers naturels}
+%		\[ \N =  \bigset{ 0 ; 1 ; 2 ; \dots }, \]
+%	et les nombres \emphindex{entiers relatifs}
+%		\[ \Z =  \bigset{ \dots ; -2 ; -1 ; 0 ; 1 ; 2 ; \dots }. \]
+%}{dfn:2-2}
+%
+%
+%\notation{
+%	Il est aussi possible de décrire l'ensemble $F$
+%		\[ F =  \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots } \]
+%	sous la forme
+%		\[ F =  \bigset{ n \in \N \tqs \text{$n$ est pair} }. \]
+%	La deuxième forme est plus précise et évite au lecteur d'avoir à deviner la structure de l'ensemble.
+%}
+%
+%\exe{}{
+%	Décrire l'ensemble $A$ de l'exercice \ref{exe:2-1-1} sous les formes $\bigset{ n \in \N \tq \dots }$ et $\bigset{ n \in \Z \tq \dots }$.
+%	
+%	Décrire l'ensemble $B$ de l'exercice \ref{exe:2-1-1} sous la forme $\bigset{ n \in A \tq \dots }$.
+%}{exe:2-1-2}{
+%	\begin{multicols}{2}
+%		$A = \bigset{ n \in \N \tq n \leq 7}$
+%		
+%		$A = \bigset{ n \in \Z \tq 0 \leq n \leq 7}$
+%		
+%		$B = \bigset{ n \in A \tq \text{$n$ est pair}}$
+%	\end{multicols}
+%}
+
+\dfn{cardinal}{
+	Soit $E$ un ensemble fini.
+	Le \emphindex{cardinal} et de $E$, noté $|E| \in \N$, est égal au nombre d'éléments distincts qu'il contient.
+	C'est un entier naturel.
+}{dfn:2-2-1}
+
+\nt{
+	Il existe d'autres notations pour le cardinal de $E$ : $\text{Card}(E)$ ou $\#E$ par exemple.
 }
 
 
-\exe{}{
-	Donner l'ensemble $A$ des entiers supérieurs ou égaux à 0 et inférieurs ou égaux à 7.
-	
-	Donner l'ensemble $B$ des éléments de $A$ qui sont pairs.
-}{exe:2-1-1}{
-	\begin{multicols}{2}
-		$A = \bigset{ 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7}$
-		
-		$B = \bigset{ 0 ; 2 ; 4 ; 6 }$
-	\end{multicols}
-}
-
-\dfn{nombres entiers}{
-	On pose les nombres \emphindex{entiers naturels}
-		\[ \N =  \bigset{ 0 ; 1 ; 2 ; \dots }, \]
-	et les nombres \emphindex{entiers relatifs}
-		\[ \Z =  \bigset{ \dots ; -2 ; -1 ; 0 ; 1 ; 2 ; \dots }. \]
-}{dfn:2-2}
-	
-	
-\notations{
-	Il est aussi possible de décrire l'ensemble $F$
-		\[ F =  \bigset{ 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; \dots } \]
-	sous la forme
-		\[ F =  \bigset{ n \in \N \tqs \text{$n$ est pair} }. \]
-	La deuxième forme est plus précise et évite au lecteur d'avoir à deviner la structure de l'ensemble.
-}
-
-\exe{}{
-	Décrire l'ensemble $A$ de l'exercice \ref{exe:set1} sous les formes $\bigset{ n \in \N \tq \dots }$ et $\bigset{ n \in \Z \tq \dots }$.
-	
-	Décrire l'ensemble $B$ de l'exercice \ref{exe:set1} sous la forme $\bigset{ n \in A \tq \dots }$.
-}{exe:2-1-2}{
-	\begin{multicols}{2}
-		$A = \bigset{ n \in \N \tq n \leq 7}$
-		
-		$A = \bigset{ n \in \Z \tq 0 \leq n \leq 7}$
-		
-		$B = \bigset{ n \in A \tq \text{$n$ est pair}}$
-	\end{multicols}
-}
-
-
-\subsection{Sous-ensembles et combinaisons}
+\subsection{Sous-ensembles et parties, uplets et arrangements}
 
 \dfn{sous-ensemble}{
 	Soit $E$ un ensemble.
 	Soit $F$ est un \emphindex{sous-ensemble} de $E$, noté $F \subseteq E$ ou $E \supseteq F$ dès que, pour tout $x\in F$,
 	\begin{align*}
-		x \in F && \implies && x \in E.
+		 \bigl(x \in F\bigr) \implies \bigl(x \in E\bigr).
 	\end{align*}
 }{dfn:2-3}
 
+\lem{}{
+	Soient $F\subseteq E$ deux ensembles finis.
+	Alors
+		\[ |F| \leq |E|. \]
+}{lem:2-4}
 
-\subsection{Coefficients binomiaux}
+\dfn{ensemble des parties}{
+	Soit $E$ un ensemble.
+	L'ensemble des \emphindex{parties} de $E$, noté $\P(E)$, est l'ensemble de tous les sous-ensembles de $E$.
+		\[ \P(E) = \bigset{ X \tq X \subseteq E } \]
+}{dfn:2-5}
+
+\nomen{
+	Un ensemble d'ensembles est également appelé une \emphindex{famille}.
+}
+
+\lem{}{
+	Soient $E$ un ensemble fini.
+	Alors
+		\[ |\P(E)| = 2^|E|. \]
+}{lem:2-6}
+
+\notation{
+	L'ensemble $\P(E)$ est également noté $2^E$.
+}
+
+\nomen{
+	Un ensemble d'ensembles est également appelé une \emphindex{famille}.
+}
+
+\lem{}{
+	Soient $E$ un ensemble fini.
+	Alors
+		\[ |\P(E)| = 2^|E|. \]
+}{lem:2-7}
+
+\notation{
+	L'ensemble $\P(E)$ est également noté $2^E$.
+}
+
+\dfn{uplet}{
+	Soit $E$ un ensemble fini de cardinal $n$, et $k\neq n$ un entier naturel non nul.
+	Un $k$-\emphindex{uplet} de $E$ est un élément de $E^k$.
+	Il est noté avec des parenthèses :
+		\[ (e_1 ; e_2 ; \dots ; e_k) \in E^k \]
+	car \textbf{l'ordre importe}.
+}{dfn:2-8}
+
+\dfn{ensemble des arrangements}{
+	Soit $E$ un ensemble fini de cardinal $n$.
+	L'ensemble des \emphindex{arrangements} de $E$, noté $A(E)$, est l'ensemble de tous les $n$-uplets d'éléments distincts.
+		\[ A(E) \bigset{ (e_1 ; e_2 ; \dots ; e_n) \in E^n \tq e_i \neq e_j \forall i\neq j }. \]
+	Autrement dit, ce sont toutes les permutations des éléments de $E$.
+}{dfn:2-9}
+
+\subsection{Applications entre ensembles finis}
+
+%\subsection{Injectivité, surjectivité, bijectivité}
+
+\section{Coefficient binomial}
+
+\subsection{Définition et calcul}
+
+\dfn{ensemble des parties de cardinal $k$}{
+	Soit $E$ un ensemble de cadinal $n$, et $k\leq n$ un entier naturel.
+	L'\emphindex{ensemble des parties de cardinal $k$} de $E$, noté $\P_k(E)$, est l'ensemble de tous les sous-ensembles de $E$ de cardinal $k$.
+		\[ \P_k(E) = \bigset{ X \tq X \subseteq E \et |X| = k} \]
+}{dfn:2-10}
+
+\dfn{$k$-combinaison}{
+	Une $k$-\emphindex{combinaison} de $n$ éléments d'un ensemble $E$ est un sous-ensemble de $E$ de cardinal $k$.
+	C'est donc un élément de $\P_k(E)$.
+}{dfn:2-11}
+
+\dfn{coefficient binomial}{
+	Soit $k\leq n$ deux entiers naturels.
+	Le \emphindex{coefficient binomial} $n \choose k$, lu « $k$ parmi $n$ », est égal à
+		\[ {n\choose k} = \abs*{P_k(E)}, \]
+	où $|E| = n$.
+}{dfn:2-12}
+
+\notation{
+	La \emphindex{factorielle} d'un entier naturel $n\in\N$, notée $n!$ et lue « $n$ factorielle » ou « factorielle $n$ » est définie par
+	\begin{align*}
+		0! = 1 && \et && n! = n \times (n-1) \times (n-2) \times \cdots \times 2 \times 1.
+	\end{align*}
+}
+
+\thm{}{
+	Soit $k\leq n$ deux entiers naturels.
+	Alors
+		\[ {n\choose k} = \frac{n!}{k!(n-k)!}. \]
+}{thm:2-13}
+
+\nt{
+	En particulier, $k!$ divise $\frac{n!}{(n-k)!}$ et $(n-k)!$ divise $\frac{n!}{k!}$ dans $\N$.
+}
+
+\pf{}{
+	Considérons les restrictions surjectives suivantes.
+	\[ A_n(E) \to A_k(E) \to \P_k(E) \]
+	La première application est $(n-k)!$ pour 1 : chaque image admet $(n-k)!$ antécédents.
+	La deuxième application est $k!$ pour 1 : chaque image admet $k!$ antécédents.
+	Comme $|A_n(E)| = n!$, nous obtenons $A_k(E) = \frac{n!}{(n-k)!}$ et $|\P_k(E)| = \frac{n!}{k!(n-k)!}$.
+}
+
+\exe{}{
+	Comparer ${8\choose3} + {8\choose4}$ et ${9\choose4}$ en calculant les valeurs.
+}{exe:2-13-1}{
+	\begin{align*}
+		{n \choose k} + {n \choose k+1} 
+		&= \frac{n!}{k!(n-k)!} + \frac{n!}{(k+1)!(n-k-1)!} \\
+		&= \frac{n!}{(k+1)!(n-k)!} \bigl[ (k+1) + (n-k) \bigr] \\
+		&= \frac{n!}{(k+1)!(n-k)!} (n+1) \\
+		&= \frac{(n+1)!}{(k+1)!(n-k)!} = {n+1\choose k+1}
+	\end{align*}
+}
+
+\thm{de Pascal}{
+	Soient $k< n$ deux entiers naturels.
+	Alors
+		\[ {n \choose k} + {n \choose k+1} = {n+1 \choose k+1}. \]
+}{thm:2-14}
+
+\dfn{partition}{
+	Un ensemble $E$ est \emphindex{partition} de $A$ et $B$ dès que
+	\begin{align*}
+		E = A \cup B && \et && A \cap B = \emptyset.
+	\end{align*}
+	Nous notons alors $E = A \sqcup B$.
+	Si $E$ est de cardinal fini, $|E| = |A| + |B|$.
+}{dfn:2-15}
+
+\pf{}{
+	Partitionnons l'ensemble $\P_{k+1}([n+1])$ en deux parties disjointes : les ensembles contenant $n+1$ et les autres.
+	
+	Un élément de la première partie contient $n+1$, et $k$ autre éléments de $[n]$.
+	Il en existe donc $n \choose k$.
+	
+	Un élément de la deuxième partie ne contient pas $n+1$, et donc contient $k+1$ éléments de $[n]$.
+	Il en existe donc $n \choose k+1$.
+}
+
+\exe{}{
+	Soient $k< n$ deux entiers naturels.
+	Montrer l'identité de Pascal ${n \choose k} + {n \choose k+1} = {n+1 \choose k+1}$ à l'aide de l'expression algébrique
+		\[ {n \choose k} = \frac{n!}{k!(n-k)!}. \]
+}{exe:2-14-1}{
+	\begin{align*}
+		{n \choose k} + {n \choose k+1} 
+		&= \frac{n!}{k!(n-k)!} + \frac{n!}{(k+1)!(n-k-1)!} \\
+		&= \frac{n!}{(k+1)!(n-k)!} \bigl[ (k+1) + (n-k) \bigr] \\
+		&= \frac{n!}{(k+1)!(n-k)!} (n+1) \\
+		&= \frac{(n+1)!}{(k+1)!(n-k)!} = {n+1\choose k+1}
+	\end{align*}
+}
+
+\subsection{Applications : binôme de Newton, crible de Poincaré, calculs de probabilités, stars and bars}
 
 \subsubsection{Binôme de Newton}
 
+\thm{de Newton}{
+	Soient $x\in\R$ et $n\in\N$.
+	Alors, nous avons la \emphindex{formule du binôme de Newton}
+		\[ (1+x)^n = \sum_{k=0}^n {n \choose k} x^k. \]
+}{thm:2-}
+
+
+\exe{}{
+	Soient $x, y\in\R$ et $n\in\N$.
+	À l'aide de la formule du binôme de Newton, montrer que
+		\[ (x+y)^n = \sum_{k=0}^n {n \choose k} x^k y^{n-k} = \sum_{k=0}^n {n \choose k} y^k x^{n-k}. \]
+	En déduire que ${n \choose k} = {n\choose n-k}$ pour tout entier naturel $k \leq n$.
+}{exe:2--1}{
+	La première égalité est déduite du fait que $(x+y)^n = x^n (1+y/x)^n$.
+	La deuxième, en échangeant $x$ et $y$.
+
+	En remplaçant $k$ par $n-k$ dans la somme $\sum_{k=0}^n {n \choose k} y^k x^{n-k}$, nous obtenons $\sum_{k=0}^n {n \choose nk} y^{n-k} x^{k}$.
+	Par comparaison avec la somme $\sum_{k=0}^n {n \choose k} x^k y^{n-k}$, il suit que ${n \choose k} = {n\choose n-k}$.
+}
+
+\exe{}{
+	Montrer l'identité suivante, pour $x\in\R$ et $n\in\N^*$.
+		\[ (1+x)^{n+1} = (1+x)^n + x(1+x)^n. \]
+	En étudiant le coefficient de $x^{k+1}$, montrer l'identité de Pascal à l'aide du binôme de Newton :
+		\[ {n \choose k} + {n \choose k+1} = {n+1 \choose k+1}. \]
+}{exe:2--2}{
+	Clair.
+}
+
+
+\exe{difficulty=0}{
+	Soit $n\in\N^*$.
+	En étudiant $(1+x)^n + (1-x)^n$, montrer que
+		\[ \sum_{\substack{k=0 \\ \text{$k$ pair}}}^n {n \choose k} =  \sum_{\substack{k=0 \\ \text{$k$ impair}}}^n {n \choose k} =  2^{n-1}. \]
+	Quelle partie du raisonnement échoue lorsque $n=0$ ?
+}{exe:Newton-even-odd}{
+	Les termes pairs sont doublés et les termes impairs disparaissent.
+	Évaluer en $x=1$ conclut pour la première somme.
+	La deuxième somme est déduite de la première en utilisant que $2^n - 2^{n-1} = 2^{n-1}$.
+
+	Lorsque $n=0$, l'identité $(1-x)^0 = 1$ semble vraie mais elle ne l'est pas précisément en $x=1$.
+}
+
+
+\exe{difficulty=0}{
+	Soit $n\in\N$. En comparant les termes en $x^n$ de l'identité
+		$(1+x)^{2n} = (1+x)^n \cdot (1+x)^n, $
+	montrer que
+		\[ \sum_{k=0}^{n} {n \choose k} {n \choose n-k} = {2n \choose n}. \]
+}{exe:id-newton}{
+	D'après le binôme de Newton,
+		\[ (1+x)^{2n} = \sum_{k=0}^{2n} {2n \choose k} x^k. \]
+	Son coeffiicent en $x^n$ est donc bien $2n \choose n$.
+	
+	De plus,
+		\[ (1+x)^n (1+x)^n = \left[ {n \choose 0} + {n \choose 1}x + {n \choose 2}x^2 + \dots + {n \choose n}x^n \right]\left[ {n \choose 0} + {n \choose 1}x + {n \choose 2}x^2 + \dots + {n \choose n}x^n \right]. \]
+	Les produits contribuant au terme $x^n$ sont donc
+		\[ {n \choose 0} \times {n \choose n}x^n \]
+	et 
+		\[ {n \choose 1}x \times {n\choose n-1} x^{n-1} \]
+	et
+		\[ {n \choose 2}x^2 \times {n\choose n-2}x^{n-2} \]
+	etc...
+	Par conséquent nous trouvons
+		\[ {2n \choose n} = {n \choose 0}{n \choose n} + {n \choose 1}{n \choose n-1} + {n \choose 2}{n \choose n-2} + \dots + {n \choose n}{n \choose 0} =  \sum_{k=0}^{n} {n \choose k} {n \choose n-k}. \]
+}
+
 \subsubsection{Crible de Poincaré}
 
-\subsection{Calculs de probabilités}
+\thm{de Poincaré}{
+	Soient $E_1, E_2, \ldots, E_n$ des ensembles finis.
+	Alors
+		\[ \abs*{ \bigcup_{k=1}^n E_k } = \sum_{k=1}^{n} (-1)^{k+1} \sum_{I \subseteq [n], |I| = k} \abs*{\bigcap_{i\in I} E_i}. \]
+}{thm:2--}
 
-\section{Applications entre ensembles finis}
+\pf{}{
+	Il suffit de vérifier qu'un élément appartenant à chaque aire du diagramme de Venn généralisé est bien compté une seule fois par la formule du crible.
+	À cette fin, prenons un élément $x$ appartenant à $k$ ensembles parmi $E_1, E_2, \ldots, E_n$, mais pas aux $n-k$ autres.
+	Pour alléger les notations, et sans perte de généralité (quitte à réindexer les ensembles), supposons que
+	\begin{align*}
+		x \in E_1 \cap E_2 \cap \cdots \cap E_k && \et && x \not\in E_{k+1} \cup \cdots \cup E_n.
+	\end{align*}
+	La formule du crible compte l'élément $x$ une fois par ensemble $\abs*{\bigcap_{i\in I} E_i}$ lorsque $I\subseteq[k]$, et ne compte pas $x$ autrement.
+	Le nombre de fois que $x$ est compté est donc égal à
+	\begin{align*}
+		\sum_{\ell=1}^{k} (-1)^{\ell+1} \sum_{I \subseteq [k], |I| = \ell} 1
+		&= \sum_{\ell=1}^{k} (-1)^{\ell+1} {k \choose \ell} \\
+		&= 1 + \sum_{\ell=0}^{k} (-1)^{\ell+1} {k \choose \ell}\\
+		&= 1 + (1-1)^k = 1.
+	\end{align*}
+}
 
-\subsection{Injectivité, surjectivité, bijectivité}
+\subsubsection{Calculs de probabilités}
 
-\subsection{Stars and bars}
+\subsubsection{Stars and bars}
 
 \section{Ensembles infinis}
 
 \subsection{Comparaisons d'ensembles et dénombrabilité}
 
-\subsection{Indénombrabilité par l'argument diagonal de Cantor}
+\subsubsection{Dénombrabilité de $\Z$, de $\Q$.}
+
+\dfn{dénombrable}{
+	Un ensemble $E$ est dit \emphindex{dénombrable} dès qu'il est fini ou qu'il existe une application $f:E\to\N$ bijective.
+	
+	Autrement dit, il est possible lister les éléments de $E$.
+}{dfn:2----}
+
+\lem{}{
+	Si $E$ est dénombrable et $F\subseteq E$, alors $E$ est dénombrable.
+}{lem:2----}
+
+\subsection{Indénombrabilité et argument de la diagonale de Cantor}
+
+\dfn{indénombrable}{
+	Un ensemble infini $E$ est dit \emphindex{indénombrable} dès qu'il n'existe pas d'application $f:\N\to E$ bijective.
+	
+	Autrement dit, il n'est pas possible de faire la liste des éléments de $E$.
+}{dfn:2----}
+
+\lem{}{
+	Si $E$ est indénombrable et $E\subseteq F$, alors $F$ est indénombrable.
+}{lem:2----}
+
+\pf{}{
+	$F$ est clairement infini, car $E$ l'est.
+	Supposons, par contradiction, qu'il existe une application bijective $f:\N\to F$.
+	La restriction de son inverse s'injecte donc dans $\N$ :
+		\[ f^{-1}_{|E} : E \to \N. \]
+	L'ensemble $f^{-1}(E) \subseteq \N$ admet donc un plus petit élément, un deuxième plus petit, etc...
+	Leurs antécédents peuvent donc être énumérés $e_0, e_1, e_2, \ldots\in\E$.
+	Cette énumération de $E$ fournit la bijection voulue :
+	la fonction $g:E\to\N$ définie par $g(e_i) = i \forall i\in\N$ est surjective car $E$ est infini, et injective car $ f^{-1}_{|E}$ l'est.
+}
 
 \subsubsection{$\R$ est indénombrable}
+
+\thm{de Cantor}{
+	L'ensemble des nombres réels $\R$ est indénombrable.
+}{thm:2---}
+
+\pf{}{
+	Nous allons montrer que l'intervalle $[0;1[$ est indénombrable, ce qui suffira à montrer que $\R$ l'est.
+
+	Supposons qu'il existe une application $f$ de $\N$ dans $\R$.
+	Construisons un réel n'étant pas une image de $f$ pour montrer que $f$ n'est pas surjective.
+	
+	À cette fin, notons $f(0) ; f(1) ; f(2) ; \ldots$ en ligne dans un tableau.
+	Chaque image appartenant à $[0,1[$, elle s'écrit $0,\ldots\ldots$ en base 10.
+	\begin{center}
+	\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+	\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+	\begin{tabular}{|c|c c|c|c|c|c|c}\hline
+		~ & ~ & ~ & Chiffre 1 & Chiffre 2 & Chiffre 3 & Chiffre 4 & $\ldots$
+		\\\hline
+		$f(0) =$ & 0 & , & \circled{$c_{0,1}$} & $c_{0,2}$ & $c_{0,3}$ & $c_{0,4}$ & $\ldots$
+		\\
+		$f(1) =$ & 0 & , & $c_{1,1}$ & \circled{$c_{1,2}$} & $c_{1,3}$ & $c_{1,4}$ & $\ldots$
+		\\
+		$f(2) =$ & 0 & , & $c_{2,1}$ & $c_{2,2}$ & \circled{$c_{2,3}$} & $c_{2,4}$ & $\ldots$
+		\\
+		$f(3) =$ & 0 & , & $c_{3,1}$ & $c_{3,2}$ & $c_{3,3}$ & \circled{$c_{3,4}$} & $\ldots$
+		\\
+		$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\ddots$
+	\end{tabular}
+	\end{center}
+	En notant $c_{i,j}\in\{0;1; \ldots ;9 \}$ le $j$-ème chiffre après la virgule de $f(i)$, créons le nombre
+		\[ x = \sum_{j=1}^{\infty} x_j 10^{-j}, \]
+	où
+		\[ x_j = \begin{cases*} 5 & si $c_{j-1, j} \neq 5$, \\ 6 & sinon. \end{cases*}. \]
+	Alors, le $j$-ème chiffre après la figure de $x$ est $x_j$, qui est toujours différent de $c_{j-1, j}$, le $j$-ème chiffre après la virgule de $f(j-1)$.
+	Par conséquent, $x$ et $f(j-1)$ sont différents pour tout $j\in\N^*$ (il diffèrent d'au moins un ordre $10^{j+1}$).
+	Le réel $x\in[0;1[$ n'est donc pas dans la liste : $f$ n'est pas surjective.
+}
+
+\nt{
+	Dans la preuve précédente, remplacer les chiffres par 9 aurait été malvenu.
+	En effet, le nombre réel $0,2$ admet deux écritures décimales :
+	\begin{align*}
+		0,20000\ldots && \et && 0,19999\ldots
+	\end{align*}
+	En construisant un nombre décimal avec que des 9, nous risquons d'obtenir un réel déjà listé, ce qui empêcherait de conclure que $f$ n'est pas surjective.
+}
 
 \subsubsection{$P(\Z)$ est indénombrable}
 
 % corollaire : X et P(X) n'ont pas le même cardinal
 
+\subsection{Bases en arithmétique}
+
+%...
 
 \section*{Exercices supplémentaires}
 \addcontentsline{toc}{section}{Exercices supplémentaires}
