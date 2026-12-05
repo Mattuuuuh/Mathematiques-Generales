@@ -6,6 +6,8 @@
 
 \section{Sommes partielles}
 
+\subsection{Opérations et inversion de sommes finies}
+
 \dfn{suite numérique}{
 	Une \emphindex{suite numérique} $(a_n)$ est une liste de nombres réels $a_n\in\R$ indexée par les entiers naturels $n\in\N$ :
 		\[ a_0 ; a_1 ; a_2 ; \ldots \]
@@ -191,16 +193,16 @@
 }
 
 
-\thm{linéarité de la somme}{
+\lem{linéarité de la somme}{
 	Pour $c\in\R$ et $u, v,$ deux suites, on a 
 		\[ \sum_{k=a}^{b} \bigl[ cu_k + v_k \bigr] =  c\sum_{k=a}^{b} u_k+ \sum_{k=a}^{b}v_k. \]
-}{thm:2-4}
+}{lem:2-4}
 
 
-\thm{translation de la somme}{
+\lem{translation de la somme}{
 	Pour $a, b, c\in\N$ et $v$ une suite numérique, nous avons
 		\[ \sum_{k=a}^b v_k = \sum_{k=a-c}^{b-c} v_{k+c}. \] 
-}{thm:2-4bis}
+}{lem:2-4bis}
 
 
 \nomen{
@@ -210,7 +212,7 @@
 
 \exe{}{
 	Implémenter la série harmonique $H_n$ et donner la valeur approximative de $H_{100}$.
-}{exe:2-5-1}{
+}{exe:2-4-1}{
 	Voici deux implémentation de $H_n$ possibles. On obtient $H_{100} \approx 5,1873$.
 
 	\begin{multicols}{2}
@@ -222,7 +224,7 @@
 
 \exe{}{
 	Trouver le premier rang $n$ vérifiant $H_n \geq 10$.
-}{exe:2-5-2}{
+}{exe:2-4-2}{
 	Voici une implémentation permettant de trouver le premier rang $n$ vérifiant $H_n \geq 10$. On obtient $n=12369$.
 	
 	\python{harmonic-series-3}
@@ -231,12 +233,58 @@
 
 \exe{, difficulty=0}{
 	Justifier qu'il n'est pas possible de calculer algorithmiquement en précision finie n'importe quel terme $H_n$ de la série harmonique.
-}{exe:2-5-3}{
+}{exe:2-4-3}{
 	Notons $\epsilon>0$ la précision de l'ordinateur.
 	C'est-à-dire que, pour l'ordinateur, $1$ et $1+\epsilon/2$ ont la même valeur, arrondie à $1$.
 	
 	La série harmonique ne peut pas être calculée au-delà du rang $\frac2{\epsilon}$, car les termes $\frac1n<\frac{\epsilon}2$ seront tous deux fois plus petits que la précision de l'ordinateur.
 	Celui-ci arrondira ces termes à 0 et le calcul de la somme $H_n$ s'arrêtera à partir d'un certain rang.
+}
+
+\lem{inversion de sommes finies}{
+	Soit $A\in\R^{m\times n}$ une matrice à coefficients réels.
+	Alors
+		\[ \sum_{i=1}^m \sum_{j=1}^n A_{ij} = \sum_{j=1}^n \sum_{i=1}^m A_{ij}. \]
+	\textbf{Il est donc permis d'échanger deux sommes finies.}
+}{lem:2-4ter}
+
+\dfn{fonction indicatrice}{
+	Soit $P$ une proposition.
+	La \emphindex{fonction indicatrice} de $P$ est la fonction
+		\[ 1_{|P} = \begin{cases*} 1 & si $P$, \\ 0 & sinon. \end{cases*}. \]
+}{dfn:2-5}
+
+\ex{}{
+	Nous avons
+		\[  \sum_{k=1}^n \sum_{\ell=1}^k A_{k, \ell} = \sum_{k=1}^n \sum_{\ell=1}^n A_{k, \ell} 1_{|\ell \leq k}. \]
+}{ex:2-5-1}
+
+\exe{}{
+	Montrer que, à l'aide de la fonction indicatrice $1_{|\ell \leq k}$, que
+		\[ \sum_{k=1}^n \sum_{\ell=1}^k A_{k, \ell} = \sum_{\ell=1}^{n} \sum_{k=\ell}^n A_{k, \ell}. \]
+}{exe:2-4-4}{
+		\[  \sum_{k=1}^n \sum_{\ell=1}^k A_{k, \ell} = \sum_{k=1}^n \sum_{\ell=1}^n A_{k, \ell} 1_{|\ell \leq k} = \sum_{\ell=1}^n \sum_{k=1}^n A_{k, \ell} 1_{|\ell \leq k} = \sum_{\ell=1}^n \sum_{k=\ell}^n A_{k, \ell} \]
+}
+
+\exe{}{
+	Montrer que
+		\[ \sum_{k=1}^n H_k = (n+1)H_n - n. \]
+}{exe:2-4-5}{
+	\[ \sum_{k=1}^n H_k = \sum_{k=1}^n \sum_{\ell = 1}^k \frac1{\ell} = \sum_{\ell=1}^n \sum_{k=\ell}^n \frac1{\ell} = \sum_{\ell=1}^n \frac{n+1-\ell}{\ell}  = (n+1)H_n - n. \]
+}
+
+\exe{difficulty=1}{
+	Déduire de l'exercice précédent une borne inférieure du type $\H_n \geq \ln{n}$.
+}{exe:2-4-5bis}{
+	Exercice laissé au lecteur.
+}
+
+\exe{}{
+	Montrer que
+		\[ \sum_{k=0}^n k2^k = (n-1)2^{n+1} + 2 \]
+	en utilisant que $\sum_{k=0}^n k2^k = \sum_{k=0}^n \sum_{\ell=1}^{k} 2^k$ et l'exercice \ref{exe:2-4-4}.
+}{exe:2-4-6}{
+	% TODO
 }
 
 \subsection{Somme téléscopique}
