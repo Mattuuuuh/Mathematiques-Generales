@@ -1,0 +1,343 @@
+%!TEX encoding = UTF8
+%!TEX root = 0-notes.tex
+
+\chapter{Applications linéaires}
+\label{chap:3}
+
+Dans tout ce chapitre, $K$ est un corps.
+
+\section{Définitions et point de vue matriciel}
+
+\dfn{application linéaire}{
+	Soient $E, F$ deux $K$-espaces vectoriels.
+	Une \emphindex{application linéaire} $f : E \to F$ est une fonction vérifiant
+	\begin{enumerate}
+		\item
+		$f(0) = 0$ ;
+		\item
+		$f(x+y) = f(x)+f(y)$ pour tout $x, y\in E$ ; et
+		\item
+		$f(\alpha x) = \alpha f(x)$ pour tout $x\in E$ et $\alpha\in K$.
+	\end{enumerate}
+}{dfn:3-1}
+
+\nt{
+	La propriété 1 découle de la propriété 3 car $f(0) = f(0\cdot0) = 0f(0) = 0$.
+}
+
+\thm{}{
+	Soit $f:E\to F$ une application linéaire d'espaces vectoriels.
+	Supposons $E$ de dimension $n<\infty$ finie et prenons $\{ b_1 ; b_2 ; \dots ; b_n \}$ une base de $E$.
+	
+	Alors, pour tout $x\in E$, $x = \sum_i x_i b_i$ avec $x_i\in K$, et 
+		\[ f(x) = \sum_{i=1}^n x_i f(b_i). \]
+	
+	\textbf{Interprétation : connaître $f$ sur une base de $E$ suffit à connaître $f$ partout sur $E$.}
+}{thm:3-2}
+
+\pf{}{
+	Par linéarité de $f$, nous avons
+	\begin{align*}
+		f(x) 
+		&= f\left( \sum_{i=1}^n x_i b_i \right) % \\
+		= \sum_{i=1}^n f(x_i b_i) % \\
+		= \sum_{i=1}^n x_i f(b_i).
+	\end{align*}
+	%La forme matricielle découle du calcul matriciel.
+}
+
+\nt{
+	L'expression $\sum_{i=1}^n x_i f(b_i)$ doit rappeler le produit matriciel
+		\[ \begin{pmatrix} | & | & & | \\ f(b_1) & f(b_2) & \cdots & f(b_n) \\ | & | & & | \end{pmatrix}\cdot\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}. \]
+	Cette notation a un sens mais la matrice n'est pas nécessairement une matrice à coefficients dans $K$ ici.
+	En effet, si l'espace d'arrivée de $f$ est un espace de polynôme, ou quelque chose de plus abstrait encore, les coefficients de la matrice ne seront pas des nombres en colonne comme nous pourrions nous y attendre.
+	
+	Il sera donc utile de choisir une base de l'espace d'arrivée, que nous supposerons de dimension finie, avant d'exprimer chaque image $f(b_i)$ dans cette base.
+}
+
+\dfn{matrice d'application linéaire}{
+	Soit $f:E\to F$ une application linéaire d'espaces vectoriels de dimension finie.
+	Notons $\dim(E) = n$ et $\dim(F) = m$.
+	Soient $B = (b_1 ; b_2 ; \dots ; b_n)$ et $B'$ deux bases ordonnées de $E$ et $F$ respectivement.
+	
+	Alors la \emphindex{matrice d'application linéaire} $f$ des bases$B$ vers $B'$ est donnée par
+		\[ M_{B\to B'}(f) = \begin{pmatrix} | & | & & | \\ \bra*{f(b_1)}_{B'} & \bra*{f(b_2)}_{B'} & \cdots & \bra*{f(b_n)}_{B'} \\ | & | & & | \end{pmatrix}\in\R^{n\times m}. \]
+}{dfn:3-3}
+
+\thm{}{
+	Soit $f:E\to F$ une application linéaire d'espaces vectoriels de dimension finie.
+	Notons $\dim(E) = n$ et $\dim(F) = m$.
+	Soient $B = (b_1 ; b_2 ; \dots ; b_n)$ et $B'$ deux bases ordonnées de $E$ et $F$ respectivement.
+	
+	Alors
+		\[ \bra*{f(x)}_{B'} = M_{B\to B'}(f) \cdot [x]_B. \]
+}{thm:3-4}
+
+\pf{}{
+	Notons $[x]_B = \begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}\in K^n$ le  vecteur coordonnées de $x$ dans la base $B$. 
+	Alors, par calcul matriciel,
+		\[ M_{B\to B'}(f) \cdot [x]_B = \sum_{i=1}^n x_i \bra*{f(b_i)}_{B'} = \sum_{i=1}^n [x_i f(b_i)]_{B'} = \bra*{ \sum_{i=1}^n x_i f(b_i) }_{B'} = \bra*{ \sum_{i=1}^n f(x_ib_i) }_{B'} = \bra*{f(x)}_{B'}. \]
+}
+
+%\cor{}{
+%	Soit $f:\R^n\to\R^m$ une application linéaire.
+%	Alors
+%		\[ f(x) = \begin{pmatrix} | & | & & | \\ f(b_1) & f(b_2) & \cdots & f(b_n) \\ | & | & & | \end{pmatrix}\cdot\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}, \]
+%	où $B = (b_1 ; b_2 ; \ldots ; b_n)$ est une base ordonnée de $\R^n$ et $x=\sum_{i=1}^n x_i b_i$ pour tout $x\in\R^n$.
+%	
+%	Autrement dit,
+%		\[ f(x) = \begin{pmatrix} | & | & & | \\ f(b_1) & f(b_2) & \cdots & f(b_n) \\ | & | & & | \end{pmatrix}\cdot[x]_B \]
+%}{cor:3-3}
+%
+%\pf{}{
+%	Calcul matriciel.
+%}
+
+\cor{}{
+	Soit $f:\R^n\to\R^m$ une application linéaire.
+	Alors
+		\[ f(x) = \begin{pmatrix} | & | & & | \\ f(e_1) & f(e_2) & \cdots & f(e_n) \\ | & | & & | \end{pmatrix}\cdot x, \]
+	où $\{ e_1 ; e_2 ; \ldots ; e_n \}$ est la base canonique de $\R^n$.
+}{cor:3-4}
+
+\pf{}{
+	Dans la base canonique, les vecteurs coordonnées sont égaux aux vecteurs : $[x] = x$ et $[f(x)] = f(x)$.
+}
+
+
+\section{Exemples importants}
+
+\subsection{Homothéties}
+
+\subsection{Translations}
+
+\subsection{Rotations et symétries}
+
+\subsection{Projection orthogonale}
+
+\dfn{projection orthogonale}{
+	$\proj_u(v)$.
+}{dfn:proj-orth}
+
+\thm{}{
+	Soient $u$ et $v$ deux vecteurs non nuls de $\R^n$.
+	Alors $\proj_u(v)$ est le vecteur le plus proche de $v$ appartenant à $\scal{u}$.
+}{thm:orth-proj-closest}
+
+\thm{}{
+	Soient $u$ et $v$ deux vecteurs non nuls de $\R^n$.
+	Alors 	
+		\[ \proj_u(v) = \frac{\scal{u, v}}{\scal{u, u}} u. \]
+	%L'application $\proj_u$ est donc linéaire.
+}{thm:proj-orth-formula}
+
+\exe{}{
+	Soient $u = \pvec12$ et $v = \pvec{-3}{-2}$ dans $\R^2$.
+	Calculer $\proj_u(v)$.
+}{exe:proj-to-matrix}{
+	todo
+}
+
+\exe{}{
+	Soient $u = \begin{pmatrix}2\\5\\-2\\3\end{pmatrix}$ et $v = \begin{pmatrix}1\\-2\\-1\\3\end{pmatrix}$ dans $\R^4$.
+	Calculer $\proj_u(v)$.
+}{exe:proj-to-matrix}{
+	todo
+}
+
+\section{Changement de base}
+
+
+\subsection{Matrice de changement de base}
+
+\lem{}{
+	Soit $E$ un $K$-espace vectoriel de dimension $n<\infty$ finie.
+	Soient $B = ( b_1 ; b_2 ; \ldots ; b_n )$ et $B'$ deux bases ordonnées de $E$.
+	
+	Alors
+		\[ \begin{pmatrix} | & | & & | \\ [b_1]_{B'} & [b_2]_{B'}  & \cdots & [b_n]_{B'} \\ | & | & & | \end{pmatrix} \cdot [x]_{B} = [x]_{B'}. \]
+}{lem:2----}
+
+\pf{}{
+	Cette démonstration est à apprendre car elle permet de retrouver la formule facilement.
+	L'application envoyant $[x]_B$ sur $[x]_{B'}$ est linéaire comme composition des isomorophismes $[\cdot]_{B'} \circ [\cdot]_B^{-1} : \R^n \to E \to \R^n$.
+	Notons $P\in\R^{n\times n}$ la matrice telle que $P[x]_B = [x]_{B'}$.
+	
+	Pour calculer la première colonne de $P$, il faut calculer le produit $Pe_1$, où $e_1$ est le premier vecteur canonique.
+	Or le premier vecteur canonique correspond aux coordonnées de $b_1$ dans la base $B$ : $[b_1]_B = e_1$.
+	Par conséquent,
+		\[ Pe_1 = P[b_1]_B = [b_1]_{B'}. \]
+	Les autres colonnes s'obtiennent de façon analogue.
+}
+
+\dfn{matrice de changement de base}{
+	Soit $E$ un $K$-espace vectoriel de dimension $n<\infty$ finie.
+	Soient $B = ( b_1 ; b_2 ; \ldots ; b_n )$ et $B'$ deux bases ordonnées de $E$.
+	
+	Alors la \emphindex{matrice de changement de base} est 
+		\[ P_{B\to B'} =  \begin{pmatrix} | & | & & | \\ [b_1]_{B'} & [b_2]_{B'}  & \cdots & [b_n]_{B'} \\ | & | & & | \end{pmatrix}. \]
+	Elle vérifie, pour tout $x\in E$,
+		\[ P_{B\to B'}[x]_B = [x]_{B'}. \]
+}{dfn:2----}
+
+\lem{}{
+	\[ P_{B\to B'}^{-1} = P_{B'\to B}. \]
+}{lem:2----}
+
+\subsection{Matrices semblables}
+
+\dfn{matrices semblables}{
+	Soient $A, B\in K^{n\times n}$ deux matrices carrées.
+	$A$ et $B$ sont dites \emphindex{semblables} dès qu'il existe une matrice \textbf{inversible} $P\in K^{n\times n}$ telle que
+		\[ A = PBP^{-1}. \]
+}{dfn:2----------}
+
+\thm{}{
+	Soit $f:E\to E$ une application linéaire d'un espace vectoriel $E$ de dimension $n<\infty$ finie dans lui-même
+	%endomorphisme
+	Soient $B, B'$ deux bases de $E$.
+	Alors
+		\[ M_{B'\to B'}(f) = P_{B\to B'} M_{B\to B}(f) P_{B'\to B} = P_{B\to B'} M_{B\to B}(f) P_{B\to B'}^{-1}. \]
+		
+	\textbf{Deux matrices d'une même application linéaire sont semblables.}
+}{thm:2------}
+
+
+\subsection{Invariant de similitude : la trace}
+
+\dfn{trace}{
+	Soit $A\in K^{n\times n}$ une matrice carrée.
+	La \emphindex{trace} de $A$, noté $\tr(A)$, est la somme de ses coefficients diagonaux.
+		\[ \tr(A) = \sum_{i=1}^n A_{ii}. \]
+}{dfn:2-}
+
+\prop{}{
+	Soient $A, B\in K^{n\times n}$ deux matrices carrées.
+	Alors
+		\[ \tr(AB) = \tr(BA). \]
+}{prop:2--}
+
+\pf{}{
+	Nous calculons
+		\[ \tr(AB) = \sum_{i=1}^n (AB)_{ii} = \sum_{i=1}^n \sum_{k=1}^n A_{ik} B_{ki} = \sum_{k=1}^n \sum_{i=1}^n B_{ki}A_{ik} = \sum_{k=1}^n (BA)_{kk} = \tr(BA). \]
+	L'échange des sommes est permis par leur finitude.
+	Elle correspond à sommer les entrées $(i, k)$ d'une matrice $\K^{n\times n}$ ligne par ligne ou colonne par colonne. 
+}
+
+\cor{}{
+	Soit $f:E\to E$ une application linéaire d'un espace vectoriel $E$ de dimension finie dans lui-même
+	% endomorphisme
+	Alors la notion de trace a un sens pour $f$, et
+		\[ \tr(f) = \tr\left(M_{B,B}(f)\right) \]
+	pour n'importe quelle base ordonnée $B$ de $E$.
+	
+	\textbf{La trace est un invariant de similitude.}
+}{thm:2------}
+
+\pf{}{
+	Deux matrices d'une même application linéaire sont semblables.
+	Or, comme $\tr(AB) = \tr(BA)$, nous obtenons
+		\[ \tr\left(PMP^{-1}\right) = \tr\left(P(MP^{-1})\right) = \tr\left(MP^{-1} P\right) = \tr(M). \]
+	La trace $\tr\left(M_{B,B}(f)\right)$ ne dépend donc pas de la base choisie, et $\tr(f)$ a un sens.
+}
+
+\section*{Exercices supplémentaires}
+\addcontentsline{toc}{section}{Exercices supplémentaires}
+
+
+\exe{}{
+	Soient $u = \pvec12$ et $v = \pvec{-3}{-2}$ dans $\R^2$.
+	\begin{enumerate}
+		\item
+		Calculer $\proj_u(v)$.
+		\item
+		Calculer la matrice $P$ de l'application $\proj_u$ dans la base $\{ u ; u^\perp \}$ où $u^\perp$ est un vecteur non nul orthogonal à $u$.
+		\item
+		Calculer la matrice $Q$ de l'application $\proj_u$ dans la base canonique.
+		\item
+		Calculer $P^2, Q^2$ et $P^n, Q^n$ pour tout $n\in\N$.
+	\end{enumerate}
+}{exe:proj-to-matrix}{
+	todo
+}
+
+
+
+\exe{difficulty=2}{
+	Soient $u$ et $v$ deux vecteurs non nuls de $\R^n$.
+	Comment calculer $\sym_u(v)$, le symétrique de $v$ par rapport à $\scal{u}$ ?
+	%Montrer que $\sym_u$ est linéaire et qu'elle vérifie $\sym_u^2 = \id$.
+	Vérifier par le calcul que $\sym_u$ vérifie $\sym_u^2(v) = v$.
+}{exe:matrix-to-proj}{
+	todo
+}
+
+\exe{difficulty=1}{
+	Soient $b_1^*, b_2, b_3 \in\R^3$ trois vecteurs linéairement indépendants.
+	\begin{enumerate}
+		\item
+		Montrer que 
+			\[ b_2^* = b_2 - \frac{\japb{b_2, b_1^*}}{\japb{b_1^*, b_1^*}} b_1^* \]
+		est orthogonal à $b_1^*$.
+		\item
+		Montrer que 
+			\[ b_3^* = b_3 - \frac{\japb{b_3, b_1^*}}{\japb{b_1^*, b_1^*}} b_1^* - \frac{\japb{b_3, b_2^*}}{\japb{b_2^*, b_2^*}} b_2^* \]
+		est orthogonal à $b_1^*$ et $b_2^*$.
+	\end{enumerate}
+}{exe:gram-schmidt-bis}{
+	todo
+}
+
+\exe{difficulty=1}{
+	Soit $u_1, \dots, u_n$ une famille orthonormée de $\R^n$.
+	\begin{enumerate}
+		\item
+		Montrer que la famille est libre sur $\R$.
+		\item
+		Montrer l'identité de Pythagore :
+			\[ \norm{u_1 + \cdots + u_n}^2 = \norm{u_1}^2 + \cdots + \norm{u_n}^2. \]
+	\end{enumerate}
+}{exe:ortho-is-free}{
+	todo
+}
+
+\exe{difficulty=1}{
+	Soit $u_1, \dots, u_n$ une famille orthonormée de $\R^n$ et $v\in\R^n$ un vecteur quelconque.
+	Nous admettons que $v$ s'écrit comme combinaison linéaire 
+		\[ v = \alpha_1 u_1 + \dots + \alpha_n u_n, \]
+	avec $\alpha_i \in \R$ pour tout $i=1, \dots, n$.
+	
+	\begin{enumerate}
+		\item
+		Montrer que $\alpha_i = \japb{v, u_i}$ pour chaque $i=1, \dots, n$.
+		\item
+		Montrer que $\proj_{u_i}(v) = \alpha_i u_i$.
+	\end{enumerate}
+}{exe:ortho-coefficients}{
+	todo
+}
+
+
+
+
+\exe{difficulty=2}{
+	Soit $P\in\R^{2\times2}$ vérifiant $P^2 = P$.
+	Est-ce que $P$ est la matrice d'une application $\proj_u$ dans la base canonique ?
+	Si oui, donner $u$ explicitement.
+}{exe:matrix-to-proj}{
+	todo
+}
+
+
+
+
+
+\shipoutExercise
+
+%\section*{Solutions}
+%\addcontentsline{toc}{section}{Solutions}
+%
+%\shipoutAnswer
+
+
+

@@ -2,7 +2,9 @@
 %!TEX root = 0-notes.tex
 
 \chapter{Espaces vectoriels}
-\label{chap:espaces-vectoriels}
+\label{chap:2}
+
+Dans tout ce chapitre, $K$ est un corps.
 
 \section{Définitions}
 
@@ -42,13 +44,46 @@
 
 % formule de Grassmann
 
+\subsection{Coordonnées}
+
+\dfn{coordonnées}{
+	Soit $E$ un $K$-espace vectoriel de dimension $n<\infty$ finie.
+	Soit $B = ( b_1 ; b_2 ; \ldots ; b_n )$ une base ordonnée de $E$.
+	Tout $x\in E$ s'écrit de façon unique comme
+		\[ x = x_1 b_1 + x_2 b_2 + \cdots + x_n b_n = \sum_{i=1}^n x_i b_i, \]
+	où les $x_i \in K$ sont les \emphindex{coordonnées} de $x$ dans la base $B$.
+	
+	Le \emphindex{vecteur coordonnées} est donnée par
+		\[ [x]_B = \begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}.\]
+}{2--}
+
+\ex{}{
+	Dans la base canonique $B$ de $\R^n$, nous avons $[x]_B = x$.
+}{ex:2--}
+
+\lem{}{
+	Soit $E$ un $K$-espace vectoriel de dimension $n<\infty$ finie.
+	Soit $B = ( b_1 ; b_2 ; \ldots ; b_n )$ une base ordonnée de $E$.
+	
+	Alors
+	\begin{enumerate}
+		\item
+		$[0]_B = 0 \in \R^n$ ;
+		\item
+		$[x+y]_B = [x]_B + [y]_B$ pour tout $x, y\in E$ ;
+		\item
+		$[\alpha x]_B = \alpha [x]_B$ pour tout $x\in E$ et $\alpha\in K$ ; et
+		\item
+		Pour tout $v\in\R^n$, il existe un unique $x\in E$ tel que $[x]_B = v$.
+	\end{enumerate}
+	Autrement dit, l'application $[\cdot]_B:E\to\R^n$ est une application linéaire bijective.
+	
+	\textbf{Interprétation : il est possible chaque vecteur par ses coordonnées et d'étudier $K^n$.}
+}{lem:2---}
 
 \section*{Exercices supplémentaires}
 \addcontentsline{toc}{section}{Exercices supplémentaires}
 
-\exe{,difficulty=0}{
-}{exe:1-1}{
-}
 
 %\section*{Solutions}
 %\addcontentsline{toc}{section}{Solutions}
