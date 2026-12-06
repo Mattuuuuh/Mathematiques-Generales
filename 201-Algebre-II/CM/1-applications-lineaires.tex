@@ -8,6 +8,8 @@ Dans tout ce chapitre, $K$ est un corps.
 
 \section{Définitions et point de vue matriciel}
 
+\subsection{Premières propriétés}
+
 \dfn{application linéaire}{
 	Soient $E, F$ deux $K$-espaces vectoriels.
 	Une \emphindex{application linéaire} $f : E \to F$ est une fonction vérifiant
@@ -54,6 +56,8 @@ Dans tout ce chapitre, $K$ est un corps.
 	
 	Il sera donc utile de choisir une base de l'espace d'arrivée, que nous supposerons de dimension finie, avant d'exprimer chaque image $f(b_i)$ dans cette base.
 }
+
+\subsection{Matrice d'une application linéaire}
 
 \dfn{matrice d'application linéaire}{
 	Soit $f:E\to F$ une application linéaire d'espaces vectoriels de dimension finie.
@@ -104,6 +108,23 @@ Dans tout ce chapitre, $K$ est un corps.
 	Dans la base canonique, les vecteurs coordonnées sont égaux aux vecteurs : $[x] = x$ et $[f(x)] = f(x)$.
 }
 
+\subsection{Résoudre $f(x) = b$}
+
+Pour résoudre l'équation $f(x) = b$, il s'agit de choisir une base $B$ de $E$ et une base $B'$ de $F$ et de résoudre l'équation
+	\[ \bra*{f(x)}_{B'} = M_{B\to B'}(f) \cdot [x]_B = [b]_{B'}. \]
+Il faut donc
+\begin{enumerate}
+	\item
+	Calculer $f(b)$ pour chaque vecteur $b\in B$ de la base de départ.
+	\item
+	Exprimer chaque $f(b)$ dans la base d'arrivée $B'$ pour obtenir
+		\[ M_{B\to B'}(f) = \begin{pmatrix} | & | & & | \\ \bra*{f(b_1)}_{B'} & \bra*{f(b_2)}_{B'} & \cdots & \bra*{f(b_n)}_{B'} \\ | & | & & | \end{pmatrix}. \]
+	\item
+	Exprimer $b$ dans la base d'arrivée $B'$ pour calculer $[b]_{B'}$.
+	\item
+	Résoudre le système $M_{B\to B'}(f) \cdot [x]_B = [b]_{B'}$.
+	Pour résoudre $Ax = b$, il est possible d'échelonner-réduire la matrice augmentée $(A | b)$.
+\end{enumerate}
 
 \section{Exemples importants}
 
@@ -203,7 +224,7 @@ Dans tout ce chapitre, $K$ est un corps.
 }{thm:2------}
 
 
-\subsection{Invariant de similitude : la trace}
+\subsection{Invariants de similitude : trace et rang}
 
 \dfn{trace}{
 	Soit $A\in K^{n\times n}$ une matrice carrée.
@@ -240,6 +261,106 @@ Dans tout ce chapitre, $K$ est un corps.
 		\[ \tr\left(PMP^{-1}\right) = \tr\left(P(MP^{-1})\right) = \tr\left(MP^{-1} P\right) = \tr(M). \]
 	La trace $\tr\left(M_{B,B}(f)\right)$ ne dépend donc pas de la base choisie, et $\tr(f)$ a un sens.
 }
+
+\dfn{rang}{
+	% todo
+}{dfn:2}
+
+\section{Noyeau, image, rang}
+
+\subsection{Noyeau et injectivité}
+
+\dfn{noyau}{
+	Soit $f:E\to F$ une application linéaire.
+	Son \emphindex{noyau}, noté $\ker(f)$ pour « kernel », est
+		\[ \ker(f) = \bigset{x\in E \tq f(x) = 0} = f^{-1}(0). \]
+}{dfn:2----}
+
+\lem{}{
+	Soit $f:E\to F$ une application linéaire.
+	Alors $\ker(f)\subseteq E$ est un sous-espace vectoriel de $E$.
+}{lem:2}
+
+\pf{}{
+	Comme $f(0) = 0$, $0\in\ker(f)$.
+	
+	De plus, pour tous $x, y \in \ker(f)$ et $\alpha\in K$, nous devons montrer que $x+\alpha y\in\ker(f)$.
+	Or, nous avons $f(x) = f(y) = 0$, qui implique $f(x+\alpha y) = f(x) + \alpha f(y) = 0 + \alpha 0 = 0$, et donc $x+\alpha y\in\ker(f)$, comme voulu.
+}
+
+\prop{}{
+	Une application linéaire $f$ est injective si et seulement si son noyau $\ker(f)$ est trivial : $\ker(f) = \{ 0 \}$.
+}{prop:2}
+
+\pf{}{
+	\underline{Direction $\implies$.}
+	
+	Comme $f(0) = 0$, $0\in\ker(f)$.
+	Tout $x\in\ker(f)$ vérifie $f(x) = 0 = f(0)$.
+	Par injectivité de $f$, $x=0$ et $\ker(f) = \{ 0 \}$.
+	
+	\underline{Direction $\impliedby$.}
+	
+	Soient $x, y\in E$ tels que $f(x) = f(y)$.
+	Alors, par linéarité de $f$, $f(x-y) = 0$.
+	Ainsi $x-y\in\ker(f) = \{ 0 \}$ et donc $x-y=0\iff x=y$.
+}
+
+\subsection{Image, rang, et surjectivité}
+
+\dfn{image}{
+	Soit $f:E\to F$ une application linéaire.
+	Son \emphindex{image}, notée $\Im(f)$, est 
+		\[ \Im(f) = \bigset{ f(x) | x \in E } = f(E). \]
+}{dfn:22}
+
+\lem{}{
+	Soit $f:E\to F$ une application linéaire.
+	Alors $\Im(f)\subseteq F$ est un sous-espace vectoriel de $F$.
+}{lem:22}
+
+\pf{}{
+	Comme $f(0) = 0$, $0\in\Im(f)$.
+	
+	De plus, pour tous $x, y \in \Im(f)$ et $\alpha\in K$, nous devons montrer que $x+\alpha y\in\Im(f)$.
+	Or, nous avons $x = f(a)$ et $y=f(b)$ pour $a, b\in E$, qui implique $x+\alpha y = f(a) + \alpha f(b) = f(a + \alpha b) \in \Im(f)$, comme voulu.
+}
+
+\dfn{rang}{
+	Soit $f:E\to F$ une application linéaire, avec $\dim(F) < \infty$.
+	Son \emphindex{rang}, noté $\rg(f)$, est
+		\[ \rg(f) = \dim \Im(f). \]
+}{dfn:22-}
+
+\subsection{Théorème du rang}
+
+\lem{}{
+	Soit $f:E\to F$ une application linéaire, avec $\dim(E) = n$ et $\dim(F) = m$ finies.
+	
+	$\dim\ker(f)$ est égal au nombre de variables libres dans l'équation $f(x) = 0$.
+}{lem:22--}
+
+\lem{}{
+	Soit $f:E\to F$ une application linéaire, avec $\dim(E) = n$ et $\dim(F) = m$ finies.
+	
+	$\rg(f)$ est égal au nombre de pivots dans l'équation $f(x) = 0$ devenue $Ax = 0$.
+}{lem:22--}
+
+\thm{du rang}{
+	Soit $f:E\to F$ une application linéaire, avec $\dim(E) = n$ et $\dim(F) = m$ finies.
+	Alors
+		\[ n = \rg(f) + \dim\ker(f). \]
+}{thm:22}
+
+\pf{}{
+	Le nombre de variables libres de $f(x) = 0$ est égal au nombre de variables $n$ moins le nombre de pivots.
+	D'après les lemmes précédents,
+		\[ \dim\ker(f) = n - \rg(f). \]
+}
+
+% échelonnée réduite !
+% var libres
+% rang ligne = rang colonne
 
 \section*{Exercices supplémentaires}
 \addcontentsline{toc}{section}{Exercices supplémentaires}
@@ -324,7 +445,7 @@ Dans tout ce chapitre, $K$ est un corps.
 	Soit $P\in\R^{2\times2}$ vérifiant $P^2 = P$.
 	Est-ce que $P$ est la matrice d'une application $\proj_u$ dans la base canonique ?
 	Si oui, donner $u$ explicitement.
-}{exe:matrix-to-proj}{
+}{exe:matrix-to-proj2}{
 	todo
 }
 
