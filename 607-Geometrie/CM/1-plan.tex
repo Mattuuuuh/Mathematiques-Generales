@@ -4,6 +4,9 @@
 \chapter{Plan et repère}
 \label{chap:1}
 
+
+Dans ce chapitre, nous augmentons la notion de droite réelle en ajoutant une dimension ; la droite devient le plan.
+
 \section{Plan et vecteurs}
 
 \section{Grands théorèmes}
@@ -12,25 +15,1733 @@
 
 \subsection{Théorème de Thalès}
 
+
+\exemulticols{}{
+	Dans la figure ci-contre, calculer $x$ à l'aide du théorème de Pythagore, puis $y$ à l'aide du théorème de Thalès.
+}{
+	\begin{center}
+		\includegraphics[page=14]{2-figures.pdf}
+	\end{center}
+}{exe:pyth-thalès}{
+	Le théorème de Pythagore donne
+		\[ (1+x)^2 = 3^2 + 3^2 = 2\times3^2. \]
+	Il suit que $|1+x| = \sqrt{2\times3^2} = 3\sqrt2$, et donc
+		\begin{align*}
+			1+x &= 3\sqrt2 && \ou && & 1+x &= -3\sqrt2 \\
+			x &= 3\sqrt2-1 && \ou && & x &= -3\sqrt2-1
+		\end{align*}
+	Seule la solution positive $x=3\sqrt2-1$ est à conserver.
+	
+	D'après le théorème de Thalès, ou en considérant le sinus de l'angle commun aux deux triangles, on obtient
+		\begin{align*}
+			\dfrac3{1+x} &= \dfrac{y}{x} \\
+			\dfrac3{3\sqrt2} &= \dfrac{y}{3\sqrt2-1} \\
+			y &= \dfrac1{\sqrt2}\cdot(3\sqrt2-1) \\
+			y &= \dfrac{3\sqrt2-1}{\sqrt2} \\
+			y &= \dfrac{6-\sqrt2}{2} = 3 - \frac12 \sqrt2
+		\end{align*}
+}
+
+
 \section{Plan euclidien}
+
+Nous associons à chaque point du plan \emph{deux}\footnote{Il s'avère qu'il est possible en théorie d'associer chaque point du plan à un unique nombre, mais la construction dépasse le champ d'application de ce cours.} nombres réel : le premier représentant sa position \og gauche/droite \fg et le deuxième sa position \og haut/bas \fg.
+
+Un point sera alors un \emphindex{couple} $(x ; y)$ où $x, y \in \R$ sont deux nombres réels appelés respectivement l'abscisse et l'ordonnée du point.
 
 \subsection{Repère}
 
+
+\dfn{Repère}{
+	
+	\begin{multicols}{2}
+
+	Un repère est determiné par trois points $(O; I, J)$ comme ci-contre.
+	\begin{itemize}
+		\item Le point $O$ est appelé l'\emphindex{origine du repère}.
+		\item La droite $(OI)$ est appelée l'\emphindex{axe des abscisses}.
+		\item La droite $(OJ)$ est appelée l'\emphindex{axe des ordonées}.
+		\item La graduation est \underline{toujours} régulière.
+		\item[]
+	\end{itemize}
+	
+	
+	\includegraphics[page=29, scale=1.3]{2-figures.pdf}
+	\end{multicols}
+
+}{}
+
+\dfn{Repère orthonormé}{
+	Un repère $(O; I, J)$ est
+	\begin{enumerate}
+		\item \emphindex{orthogonal} si ses axes $(OI)$ et $(OJ)$ sont perpendiculaires ;
+		\item \emphindex{normé} si les segments $[OI]$ et $[OJ]$ sont de même longueur (fixée à $1$) ;
+		\item \emphindex{orthonormé} s'il est orthogonal et normé.
+	\end{enumerate}
+}{def:repere-orthonorme}
+
+\nt{
+	L'ordre des points $I$ et $J$ est important car il donne l'ordre de lecture des coordonnées.
+	Traditionnellement, l'axe des abscisse est horizontale, et celle des ordonnée verticale.
+	
+	Ainsi, le point $I$ admet pour coordonnée $(1;0)$, et le point $J$ $(0;1)$.
+	On notera alors :
+		\begin{align*}
+			I(1;0), && \et && J(0;1).
+		\end{align*}
+}
+
+\ex{}{
+\, \\
+	\begin{center}
+	\includegraphics[page=30,scale=1.5]{2-figures.pdf}
+	\end{center}
+}{}
+
+\dfn{plan cartésien}{
+	Le plan cartésien est l'ensemble des couples $(x, y)$ de réels :
+		\[ \bigset{ (x, y) \text{ tq. } x, y\in\R }. \]
+}{dfn:plan-cartésien}
+
+\nomen{
+	On appelle un élément $(x;y)$ du plan un \emphindex{point} et $x, y$ ses \emph{coordonnées}.
+}
+
+\nt{
+	On appelle la plus petite graduation le \emphindex{pas de graduation}.
+	Lorsqu'on trace un repère, le pas en abscisse n'est pas forcément le même que le pas en ordonnée : pour représenter les points $(-1 ; 35), (2 ; 70),$ et $(-2 ; -40)$, mieux vaut choisir un grand pas en ordonnée, et un petit pas en abscisse.
+	
+	\textbf{\warning Il est important que le pas soit toujours régulier.}
+	
+	\begin{multicols}{2}
+	\begin{center}
+	\includegraphics[page=39,scale=.8]{2-figures.pdf}
+	\end{center}
+	
+	En outre, il est toujours possible de ne représenter qu'une partie d'un repère.
+	
+	Si les points à représenter se situent tous après $x=4$ et avant $y=-10$, il n'est pas utile de représenter l'origine $O$.
+	Cependant, il est toujours utile de représenter une graduation en abscisse et en ordonnée pour le placement et la lecteur des coordonées des points.
+	
+	Un exemple est donné ci-contre. Les pas en abscisse et en ordonnée sont tous les deux 1.
+	
+	\end{multicols}
+	
+}
+
+\exe{}{
+	Donner des points du plan (par leur coordonnées) tels que, lorsque reliés adéquatement, on puisse lire la première lettre de votre prénom.
+}{exe:prénom}{
+	Le prénom de l'auteur commençant par $M$, celui-ci propose les points $A(0;0), B(0;3)$, $C(1;2), D(2;3), E(2;0)$.
+	\begin{center}
+	\includegraphics[page=34]{2-figures.pdf}
+	\end{center}
+}
+
+\exemulticols{}{
+	Donner approximativement les coordonnées de chaque point du repère ci-contre.
+	\vfill
+	\begin{align*}
+		&A(\phantom{2} ; \phantom{3}) \\
+		&B \\
+		&C \\
+		&D \\
+		&E
+	\end{align*}
+	\vfill\null
+}{
+	\begin{center}
+	\includegraphics[page=35]{2-figures.pdf}
+	\end{center}
+}{exe:lecture-coord}{
+	\begin{align*}
+		A(3 ; 0) && B(-1 ; 3) && C(3 ; 3) &&
+		D(0;-2) && E(-2,5 ; 0)
+	\end{align*}
+}
+
+
 \subsection{Distance}
+
+
+\notations{
+	Pour deux points $A$ et $B$ du plan, on note $AB$ la \emphindex{distance} entre $A$ et $B$.
+	C'est aussi la longueur du \emphindex{segment} $[AB]$.
+}
+
+\exe{}{
+	En reprenant les points de l'exercice \ref{exe:lecture-coord}, donner
+		\begin{enumerate}
+			\item $BC$, la longueur du segment $[BC]$ ;
+			\item $AC$, la longueur du segment $[AC]$ ; et
+			\item $AB$, la longueur du segment $[AB]$.
+		\end{enumerate}
+}{exe:longueur-ex}{
+	\begin{enumerate}
+		\item Les points sont alignés horizontalement, et on lit que $BC=4$, différence des abscisses.
+		\item Les points sont alignés horizontalement, et on lit que $AC=3$, différence des ordonnées.
+		\item Le triangle $ABC$ est rectangle. On a donc $AB^2 = AC^2 + AC^2 = 25$ d'après le théorème de Pythagore. 
+		Il suit que $AB =5$.
+	\end{enumerate}
+}
+
+\nt{
+	La \emphindex{distance mesurée} n'est pas la même si le repère choisi n'est pas orthonormé.
+	Pour se convaincre, placer le point $(10 ; 10)$ dans un repère orthonormé et un repère de pas 10, et comparer sa distance à l'origine.
+	En pratique, on choisit rarement des pas identiques valant 1 unité, et on ne peut alors rien mesurer à l'aide d'une règle !
+}
+
+\notations{
+	Pour n'importe quel nombre $x$ on dénote $x^2 = x \cdot x$ le produit de $x$ par lui-même.
+	On lit « $x$ au carré » ou « $x$ carré ».
+}
+
+\nt{
+	Le carré d'un nombre est toujours positif : $x^2 \geq 0$ pour tout $x\in\R$.
+}
+
+
+\thm{distance}{
+	Soient $A(x_A, y_A)$, $B(x_B, y_B)$ deux points du plan dans un repère orthonormé.
+	La distance $AB$ entre $A$ et $B$ vérifie
+		\[ AB^2 = (x_A - x_B)^2 + (y_A - y_B)^2. \]
+}{thm:long-segment}
+
+\pf%{Démonstration du théorème \ref{thm:long-segment}}{
+{}{
+	Comme le repère est normé, on peut lire les distances sur les coordonnées.
+	En particulier, la distance en la première coordonnée entre $A$ et $B$ est soit $(x_A - x_B)$, soit son opposé $(x_B - x_A)$..
+	De la même façon, la distance en la deuxième coordonnée est $(y_A - y_B)$ ou $(y_B - y_A)$.
+	On a donc le dessin suivant.
+	
+	\begin{center}
+	\includegraphics[page=32, scale=1.1]{2-figures.pdf}
+	\end{center}
+	
+	Comme le repère est orthogonal, les axes sont perpendiculaires et le triangle est donc rectangle.
+	Le théorème de Pythagore s'applique donc. 
+	Remarquons que le carré ignore le signe $\bigl((-E)^2 = E^2 \bigr)$, et donc que $(x_A-x_B)^2 = (x_B - x_A)^2$.
+	Il suit que
+		\[ AB^2 = (x_A - x_B)^2 + (y_A - y_B)^2, \]
+	ce qui conclut.
+}
+
+\subsection{Segment et milieu}
+
+%TODO : à changer : vecteurs ?
+
+\exe{}{
+	Représenter les points $A(1;1)$ et $B(3;-1)$ dans un repère orthonormé.
+	Représenter le point
+		\[ \lambda A + (1-\lambda)B, \]
+	pour certaines valeurs de $\lambda$ (lu « lambda ») entre 0 et 1.
+	
+	Quel $\lambda$ choisir pour obtenir 
+		\begin{multicols}{2}
+		\begin{itemize}
+			\item le point $A$ ?
+			\item le point $B$ ?
+			%\item le milieu du segment $[AB]$ ?
+			\item le point $C\left(\dfrac32; \dfrac12\right)$ ?
+		\end{itemize}
+		\end{multicols}
+}{exe:milieu-segment}{
+	On part de $\lambda=0$ et on augment petit à petit vers 1.
+	\begin{itemize}
+		\item
+		En $\lambda = 0$, on trouve $B$.
+		\item
+		En $\lambda = 0,25$, on trouve $0,25A + 0,75B = (0,25 ; 0,25) + (2,25 ; -0,75) = (2,5 ; -0,5)$
+		\item
+		En $\lambda = 0,5$, on trouve $0,5 A + 0,5 B = (0,5 + 1,5 ; 0,5 - 0,5) = (2 ;0)$
+		\item
+		En $\lambda = 0,75$, on trouve $0,75A + 0,25B = (0,75 ; 0,75) + (0,75 ; -0,25) = (1,5 ; 0,5) = C$
+		\item
+		En $\lambda=1$, on trouve $A$.
+	\end{itemize}
+	On trace en fait le segment $[AB]$ en choisissant $\lambda$ entre 0 et 1.
+	
+	\centering
+	\includegraphics[page=38]{2-figures.pdf}
+}
+
+\dfn{segment}{
+	Soient $E, F$ deux points du plan. Le segment $[EF]$ est l'ensemble des points suivant.
+		\[ [EF] = \Bigset{ \lambda E + (1-\lambda)F \tq 0 \leq \lambda \leq 1 } \]
+}{deg:segment}
+
+\nt{
+	La définition prend son sens en voyant l'expression $\lambda E + (1-\lambda)F$ comme une moyenne pondérée de $E$ et de $F$.
+	La somme des poids vaut toujours 1 dans une moyenne et, lorsque les poids sont égaux, on obtient la moyenne classique du théorème suivant.
+}
+
+%\nt{
+%	Un segment du plan est une généralisation d'un intervalle sur la droite.
+%	Tous les segments du plans qui seront considérés contiennent leur bornes (contrairement aux intervalles !).
+%}
+
+\thm{}{
+	Soient $A$ et $B$ deux points du plan.
+	Alors le milieu $M$ du segment $[AB]$ est 
+		\[ M = \dfrac{A+B}{2}. \]
+		
+	\begin{center}
+	\includegraphics[page=31, scale=1.1]{2-figures.pdf}
+	\end{center}
+}{thm:milieu-segment}
+
+\pf{}{
+	Le point $P = \frac12 A + \frac12 B$ appartient au segment $[AB]$ (en prenant $\lambda=\frac12$), et vérifie
+		\begin{align*}
+			\norm*{P-A}^2 &= \norm*{ \dfrac12 A + \dfrac12 B - A}^2, \\
+						&=  \norm*{\dfrac12 B  -\dfrac12 A}^2, \\
+						&=  \norm*{\dfrac12 A  -\dfrac12 B}^2
+						= \norm*{P - B}^2,
+		\end{align*}
+	où on a utilisé que $\norm{E-F} = \norm{F-E}$ pour la troisième égalité.
+	Le point $P$ est donc à équidistance de $A$ et $B$ et c'est le milieu du segment : $M = P = \frac{A+B}2$.	
+}{}
+
+\exe{}{
+	Considérons les points
+		\begin{align*}
+			\point{A}{0}{1}, && \point{B}{-3}{0}, && \point{C}{1}{-2}, && \point{D}{-2}{-3}.
+		\end{align*}
+	Démontrer que le quadrilatère $BACD$ est un parallélogramme en comparant le milieu de ses deux diagonales.
+	
+	\emph{Un parallélogramme est un quadrilatère dont les diagonales se coupent en leur milieu}.
+}{exe:parallélogramme}{
+	Le milieu du segment $[BC]$ est donné par
+		\[ M = \dfrac12 (B+C) = (-1;-1),\]
+	et le milieu du segment $[AD]$ est donné par
+		\[ M' = \dfrac12 (A+D) = (-1;-1) = M.\]
+	Le quadrilatère est donc bien un parallélogramme.
+
+	\centering
+	\includegraphics[page=41]{2-figures.pdf}
+}
+
+\exe{, difficulty=1}{
+	Soient $\point{A}12$ et $\point{M}3{-1}$ deux points du plan.
+	Quel point $C$ faut-il choisir pour que $M$ soit le milieu du segment $[AC]$ ? Donner ses coordonnées.
+}{exe:milieu2}{
+	La contrainte que $M$ soit le milieu de $[AC]$ s'écrit
+		\begin{align*}
+			M = \dfrac12(A+C) && \iff && 2M = A+C && \iff && C = 2M-A
+		\end{align*}
+	Par suite,
+		\[ C= 2M-A = 2\cdot\left(-\dfrac53;-1\right) - \left(-\dfrac32;\dfrac53\right) = \left(-\dfrac{11}6; -\dfrac{11}3\right). \]
+	
+}
+
+\exe{, difficulty=1}{
+	Soient $\point{A}{-\frac32}{\frac53}$ et $\point{M}{-\frac53}{-1}$ deux points du plan.
+	Quel point $C$ faut-il choisir pour que $M$ soit le milieu du segment $[AC]$ ? Donner ses coordonnées.
+}{exe:milieu2}{
+	La contrainte que $M$ soit le milieu de $[AC]$ s'écrit
+		\begin{align*}
+			M = \dfrac12(A+C) && \iff && 2M = A+C && \iff && C = 2M-A
+		\end{align*}
+	Par suite,
+		\[ C= 2M-A = 2\cdot\left(-\dfrac53;-1\right) - \left(-\dfrac32;\dfrac53\right) = \left(-\dfrac{11}6; -\dfrac{11}3\right). \]
+	
+}
+
+\exe{, difficulty=2}{
+	L'origine $O(0 ; 0)$ appartient-elle au segment $[AB]$ où $A(3;1)$ et $B(-4;-1)$ ?
+}{exe:C-on-AB}{
+	On souhaite savoir si $O = \lambda A + (1-\lambda)B$ pour un certain $\lambda$ entre 0 et 1.
+	C'est-à-dire, si 
+		\[ (0 ; 0) = \lambda(3 ;1) + (1-\lambda)(-4;-1) = \bigl(3\lambda - 4(1-\lambda) ; \lambda - (1-\lambda) \bigr) = \bigl(7\lambda - 4 ; 2 \lambda - 1 \bigr). \]
+	
+	D'une part, en $x$, il faut que $7\lambda- 4 = 0 \iff \lambda = \frac47$.
+	D'autre part, en $y$, il faut que $2\lambda - 1 = 0 \iff \lambda = \frac12$.
+	
+	Comme ces deux valeurs ne sont pas les mêmes, un seul $\lambda$ ne peut pas fonctionner, et $O$ n'appartient pas au segment $[AB]$.
+}
+
+\exe{, difficulty=2}{
+	Considérons $A(-2;-1), B(-1;1)$, et $C(-3 ; 2)$ trois points.
+	Quel point $D$ poser de telle sorte que le quadrilatère $ABDC$ soit un parallélogramme ?
+	
+	\emph{Indication : calculer le milieu $M$ de $BC$. $M$ doit aussi être le milieu de $AD$.}
+}{exe:parall-constr}{
+
+	\begin{multicols}{2}
+	\begin{center}
+	\includegraphics[page=40]{2-figures.pdf}
+	\end{center}
+	
+	Calculons d'abord 
+		\[ M = \dfrac{B+C}2 = \bigl(-2 ; \dfrac32 \bigr). \]
+	
+	Imposons ensuite $M  = \dfrac{A+D}2$, équivalent à $D = 2M - A$.
+	Il suit que 
+		\[ D = (-4 +2 ; 3 +1) = (-2 ; 4). \]
+	\end{multicols}
+}
+
+\exe{, difficulty=2}{
+	Soient $A, B, C$ trois points distincts du plan formant un triangle.
+	Posons
+		\[ G = \dfrac{A+B+C}3, \]
+	son \emphindex{barycentre}, aussi appelé \emphindex{centre de gravité}.
+	
+	Montrer que $G$ appartient à la médiane du triangle issue de $A$, c'est-à-dire au segment $[AM]$, où $M$ est le milieu du segment $[BC]$.
+	
+	Montrer que $G$ est le point d'intersection des trois médianes du triangle.
+}{exe:mediane-barycentre}{
+	On souhaite montrer que $G \in [AM]$, où $M = \frac{B+C}2$.
+	Par définition, il faut que $G$ s'exprime comme $\lambda A + (1-\lambda)M$ pour un certain $0\leq\lambda\leq1$.
+	
+	Or,
+		\[ \lambda A + (1-\lambda)M = \lambda A + \dfrac{1-\lambda}2B + \dfrac{1-\lambda}2C. \]
+	Pour obtenir $G = \frac13 A + \frac13 B + \frac13 C$, il est naturel de tester $\lambda=\frac13$, qui fonctionne, car
+		\[ \dfrac13 A + \dfrac{1-\frac13}2B + \dfrac{1-\frac13}2C = G. \]
+	On a donc obtenu légèrement plus fort grâce au poids $\lambda=\frac13$ : le barycentre $G$ est exactement deux fois plus proche de $M$ que de $A$.
+	
+	Finalement, tout le problème est entièrement symétrique par permutation des symboles $A, B, C$.
+	Il suit que $G$ appartient également à la médiane du triangle issue de $B$, et de $C$, ce qui conclut.
+}
+	
+\exe{, difficulty=3}{
+	Considérons un nombre $P$ se décomposant en produit d'entiers de deux manières différentes :
+		\[ P = a \times b = x \times y. \]
+	\begin{enumerate}
+		\item
+		Montrer que 
+			\begin{align*}
+				P &= \Bigl( \dfrac{a+b}2 + \dfrac{a-b}2\Bigr)\Bigl( \dfrac{a+b}2 - \dfrac{a-b}2\Bigr) \\
+				&= \Bigl( \dfrac{a+b}2 \Bigr)^2 - \Bigl( \dfrac{a-b}2 \Bigr)^2
+			\end{align*}
+		\item
+		En conclure que $4P = r^2 - s^2$ pour deux entiers $r, s \in \Z$.
+		\item
+		En procédant similairement, montrer que $4P = v^2 - w^2$ pour deux entiers $v, w \in \Z$, différents de $r$ et $s$ respectivement.
+		\item 
+		Conclure que le triangle $OAB$, de sommets	
+			\begin{align*}
+				O(0;0), && A(r ; w), && \et && B(s ; v)
+			\end{align*}
+		est isocèle.
+		\item
+		Ce triangle peut-il être équilatéral ?
+	\end{enumerate}
+}{exe:isocele-gen}{
+	\begin{enumerate}
+		\item
+		On exprime simplement $a$ et $b$ comme étant la valeur moyenne ($\frac{a+b}2$) plus ou moins la moitié de la distance entre $a$ et $b$ ($\frac{b-a}2$).
+		
+		On utilise ensuite l'identité remarquable $(\alpha+\beta)(\alpha-\beta) = \alpha^2 - \beta^2$.
+		\item
+		En posant $r =a+b$ et $s=a-b$, l'identité $P = \left(\frac{r}2\right)^2 -  \left(\frac{s}2\right)^2$ est équivalente à $4P = r^2 - s^2$.
+		\item
+		On répète le processus en remplaçant $a$ et $b$ par $x$ et $y$.
+		On a donc $v = x+y$ et $w = x-y$, différents de $r$ et $s$ car il existe un unique ensemble de nombres à somme et produit fixés.
+		En effet, en supposant que $P = a\times b = x \times y$ et que $S = a+b = x+y$, alors $a, b, x, y$ vérifient
+			\[ (t -a)(t-b) = (t-x)(t-y) \]
+		pour n'importe quel $t\in\R$.
+		En particulier, ce produit s'annule uniquement en $a$ et $b$ à gauche, et uniquement en $x$ et $y$ à droite, ce qui conclut.
+		\item 
+		Le triangle est isocèle en $O$ car
+			\[ \norm{A}^2 = r^2 + w^2 = s^2 + v^2  = \norm{B}^2 \]
+		parce que $r^2 - s^2 = v^2 - w^2$.
+		\item
+		Question laissée ouverte.
+	\end{enumerate}
+}
+	
+%mis au chapitre affine (exe:médiatrice, n°234 actuellement).
+\exe{, difficulty=3}{
+	Considérons les points $A(2;3)$ et $B(3 ; 1)$ et $(d)$ la médiatrice du segment $[AB]$ : ce sont tous les points $M(x;y)$ à équidistance de $A$ et $B$.
+	Montrer que $x$ et $y$ sont liés par la relation 
+		\[ y = \dfrac12 x + \dfrac34. \]
+}{exe:médiatrice}{
+	On impose $\norm{A-M}^2 = \norm{B-M}^2$ et on développe calmement les expressions suivantes, toutes équivalentes.
+		\begin{align*}	
+			\norm{A-M}^2 &= \norm{B-M}^2 \\
+			(2-x)^2 + (3-y)^2 &= (3-x)^2 + (1-y)^2 \\
+			x^2 - 4x + 4 + y^2 - 6y + 9 &= x^2 - 6x + 9 + y^2 - 2y + 1 \\
+			2x + 3 &= 4y \\
+			y &= \dfrac12 x + \dfrac34 y
+		\end{align*}
+}
+
+\subsection{Projeté orthogonal}
+
+
+\exemulticols{}{
+	Un homme souhaite traverser une rivière en passant le moins de temps possible dans l'eau.
+	Celui-ci part du point vert et dois arriver au point rouge.
+	
+	En supposant qu'il avance à vitesse constante dans l'eau, quel est le chemin idéal qu'il doit prendre ?
+	\vfill\null
+}{
+	\null\vspace{-50pt}
+	\begin{center}
+	\includegraphics[page=23]{2-figures.pdf}
+	\end{center}
+}{exe:rivière}{
+	Il existe plusieurs chemins (une infinité), leur point commun étant que leur section dans l'eau est orthogonale aux rives.
+	En effet et d'après le cours, lorsque l'homme quitte la rive de départ, le point le plus proche sur l'autre rive est son projeté orthogonal sur celle-ci.
+	La vitesse constante permet de lier la distance et le temps de façon proportionnelle.
+}
+
+\begin{multicols}{2}
+	\begin{center}
+	\includegraphics[page=8, scale=.9]{2-figures.pdf}
+	\end{center}
+	\columnbreak
+	\dfn{projeté orthogonal}{
+		Le \emphindex{projeté orthogonal} d'un point $M$ sur une droite $(d)$ est l'\emph{unique} point $M'$ tel que les droites $(MM')$ et $(d)$ soient perpendiculaires.
+	}{}
+\end{multicols}
+	
+\exe{}{
+	Tracer une droite quelconque et un point n'appartenant pas à cette droite.
+	À l'aide uniquement d'un compas, tracer le projeté orthogonal du point sur la droite.
+}{exe:proj-compas}{
+	TODO
+}
+
+\exemulticols{}{
+	\begin{center}
+	\includegraphics[page=17]{2-figures.pdf}
+	\end{center}
+}{
+	\,\newline
+	Dans la figure ci-contre, tracer un point $C$ tel que
+		\begin{itemize}[rightmargin=-30pt]
+			\item $A$ soit le projeté orthogonal de $C$ sur $(d)$ ; et 
+			\item $B$ soit le projeté orthogonal de $C$ sur $(d')$.
+		\end{itemize}
+}{exe:proj-inv}{
+	\begin{center}
+	\includegraphics[page=28]{2-figures.pdf}
+	\end{center}
+}
+	
+	% ça ne marche pas DU TOUT
+	%\begin{vwcol}[widths={0.6,0.4},sep=.8cm, justify=flush,rule=10pt,indent=1em] 
+	 %\end{vwcol}
+\exemulticols{}{
+	Dans la figure ci-contre, tracer
+		\begin{enumerate}[rightmargin=-30pt]
+			\item le point $B$, projeté orthogonal de $A$ sur $(d')$ ;
+			\item le point $C$, projeté orthogonal de $B$ sur $(d)$ ; et
+			\item le point $D$, projeté orthogonal de $C$ sur $(d')$.
+		\end{enumerate}
+	Que dire des droites $(AB)$ et $(CD)$ ? Justifier.
+}{
+	\begin{center}
+	\includegraphics[page=18, scale=.8]{2-figures.pdf}
+	\end{center}
+}{exe:proj2}{
+	\begin{center}
+	\includegraphics[page=24, scale=1]{2-figures.pdf}
+	\end{center}
+	
+	Par construction, les droites $(AB)$ et $(CD)$ sont toutes les deux perpendiculaires à la droite $(d')$.
+	Elles sont donc parallèles.
+}
+
+\thm{distance minimale}{
+	Le point $M'$, projeté orthogonal de $M$ sur $(d)$, est l'\emph{unique} point de $(d)$ le plus proche de $M$.
+	
+	Autrement dit, $M'$ est l'\emph{unique} minimiseur de la distance à $M$ en restant sur $(d)$.
+}{thm:proj-min}
+
+
+
+	\begin{center}
+	\includegraphics[page=9]{2-figures.pdf}
+	\end{center}
+
+\pf%{Démonstration du théorème \ref{thm:proj-min}}
+{}{
+	Considérons un autre point $P \in (d)$ sur la droite $(d)$.
+	Le triangle $MPM'$ est rectangle en $M'$, et le théorème de Pythagore implique donc que
+		\[ MP^2 = MM'^2 + M'P^2. \]
+	Or, comme un carré est toujours positif, on a les inégalités suivantes.
+		\begin{align*}
+			M'P^2 &\geq 0 \\
+			M'P^2 + MM'^2 &\geq MM'^2 \\
+			MP^2 &\geq MM'^2
+		\end{align*}
+	La distance de $M$ à $P$ est donc toujours plus grande ou égale à celle de $M$ à $M'$, ce qui démontre que $M'$ minimise sa distance à $M$ en restant sur $(d)$.
+	
+	Pour l'unicité, remarquons que l'égalité $MP^2 = MM'^2$ n'est vraie que lorsque $M'P^2 = 0$, c'est-à-dire lorsque $P=M'$. 
+	$M'$ est donc bien l'unique point de $(d)$ le plus proche de $M$.
+}
+
+
+\exemulticols{, difficulty=3}{
+	Considérons un cercle quelconque de centre $O$ et un point $P$ sur le cercle.
+	Posons $(d)$ la droite, dite \emph{tangente au cercle}, touchant le cercle uniquement au point $P$.
+	
+	Démontrer que $(d)$ et $(OP)$ sont perpendiculaires.
+	\vfill\null
+}{
+	\begin{center}
+	\includegraphics[page=25, scale=1]{2-figures.pdf}
+	\end{center}
+
+}{exe:tangente-perp}{
+	Fixons les objets $O, P, (OP), (d)$ de la figure et faisons varier le rayon du cercle.
+	En partant d'un rayon nul (ou très petit) et en l'augmentant, on remarque que $P$ est le premier moment où le cercle et la droite $(d)$ se croisent. 
+	En d'autres termes, le point $P$ est le point de $(d)$ le plus proche $O$ car un point plus proche appartiendrait à un cercle de rayon inférieur.
+	D'après le cours, $P$ est le projeté orthogonal de $O$ sur $(d)$, et les droites $(d)$ et $(OP)$ sont perpendiculaires.
+}
+
+\exemulticols{}{
+	Un homme est dans une salle pentagonale comme schématisé ci-contre.
+	Celui-ci souhaite toucher les murs $[AB], [CD], [AE], [BC],$ et $[ED]$ dans cet ordre en effectuant le trajet le plus court à chaque déplacement.
+	Tracer ses déplacements sur la figure si son point de départ est le point $M$.
+}{
+	\begin{center}
+	\includegraphics[page=19]{2-figures.pdf}
+	\end{center}	
+}{exe:rayon-lumen}{
+	TODO
+}
+
+\exe{, difficulty=1}{
+	On considère une droite $(d)$ et les points $A$ et $B$ distincts n'appartenant pas à la droite $(d)$.
+	On note $A'$ et $B'$ les projetés orthogonaux respectifs des points $A$ et $B$ sur la droite $(d)$.
+	
+	Calculer la longueur $AB$ sachant que $AA' =1, BB' = 5$, et $A'B' = 4$. 
+	Distinguer deux cas selon que les points sont ou non du même côté de $(d)$.
+
+}{exe:proj-d}{
+	Lorsque $A$ et $B$ sont du même côté de $(d)$ on trouve $AB = 4\sqrt2$.
+	
+	Lorsque $A$ et $B$ sont de part et d'autre de $(d)$, on obtient $AB = 2\sqrt{13}$.
+}
+
+\ex{hauteur d'un triangle}{
+	Pour calculer l'aire d'un triangle on crée un rectangle grâce à \emph{une} de ses hauteurs et, par symétrie, on déduit que
+		\[ \text{Aire}(\text{triangle}) = \dfrac{\text{base} \cdot \text{hauteur}}2. \]
+	
+	\begin{center}
+	\includegraphics[page=1, scale=1]{2-figures.pdf}
+	\end{center}
+	\warning\textbf{La hauteur est une fonction de la base. Si un autre côté est pris pour base, alors la hauteur sera différente.}
+	La formule de l'aire ne dépend pas de la base choisie, mais il faut impérativement que la hauteur soit perpendiculaire à cette base, et qu'elle aille jusqu'au point culminant du triangle. 
+	Ce point est le sommet du triangle qui n'appartient pas à la base.
+	
+	Autrement dit, la hauteur suit le projeté orthogonal du sommet n'appartenant pas à la base sur la droite engendrée par cette base.
+	
+}{}
+
+\exemulticols{}{
+	Soit $ABC$ le  triangle rectangle ci-contre, avec $BH$ une de ses hauteurs.
+	\begin{enumerate}[label=\alph*.]
+		\item Calculer $AB$.
+		\item Calculer l'aire du triangle $ABC$.
+		\item En déduire $BH$.
+	\end{enumerate}
+}{
+	\begin{center}
+	\includegraphics[page=16, scale=1.1]{2-figures.pdf}
+	\end{center}
+}{exe:aire-hauteur}{
+	\begin{enumerate}[label=\alph*)]
+		\item 
+		Comme $AB^2 + BC^2 = AC^2$, on trouve
+			\[ AB^2 = 104^2 - 96^2 = 1600 = 4\times100 = (2\times10)^2 = 20^2, \]
+		d'où $AB = \pm20$ et donc $AB = 20$ par positivité.
+		\item
+		Le triangle étant rectangle, c'est la moitié d'un rectangle et son aire est donnée par
+			\[ \frac12 AB \cdot BC = \frac12\times20\times96 = 960. \]
+		\item En déduire $BH$.
+		$BH$ est la hauteur du triangle $ABC$ de base $AC$.
+		L'aire du triangle est donc donnée par
+			\[ \frac12 AC \cdot BH = 960. \]
+		Par conséquent, $BH = \frac{1920}{AC} = \frac{1920}{104} = \frac{240}{13} \approx 18,46$.
+	\end{enumerate}
+}
+
+
+\exemulticols{, difficulty=1}{
+	Considérons le triangle $ABC$, le point $D$ appartenant au segment $[AB]$.
+	Supposons que $\text{Aire}(ABC) = \frac{3}{10}$ et que $AB=\frac34$ et $CD =\frac25$.
+	
+	Est-ce que les droites $(AB)$ et $(CD)$ sont perpendiculaires ?
+	Raisonner par contradiction.
+	\vfill\null
+}{
+	\begin{center}
+	\includegraphics[page=26, scale=.6]{2-figures.pdf}
+	\end{center}
+} {exe:aire-to-perp}{
+	Supposons que $(AB)$ et $(CD)$ soient perpendiculaires.
+	Alors $D$ est le projeté orthogonal de $C$ sur $(AB)$ et $CD$ est la hauteur du triangle $ABC$ de base $AB$.
+	L'aire du triangle $ABC$ est donc égale à
+		\[ \frac12 CD\cdot AB = \frac12 \cdot \frac25\cdot\frac34 = \frac3{20}. \]
+	Comme l'aire est égale à $\frac3{10}$ et non $\frac3{20}$, nous arrivons à une contradiction \Lightning.
+	Les droites ne sont pas perpendiculaires.
+}
+
+\exe{, difficulty=2}{
+	Considérons le triangle $ABC$ comme à l'exercice \ref{exe:aire-to-perp}, cette fois-ci d'aire $\text{Aire}(ABC) = 8$ et tel que $AB=4$ et $AC =5$.
+	Quelle longueur $AD$ est nécessaire pour que les droites $(AB)$ et $(CD)$ soient perpendiculaires ?
+} {exe:perp-to-aire}{
+	Nous allons étudier ce que l'ajout de l'hypothèse d'orthogonalité des droites $(AB)$ et $(CD)$ implique sur $D$.
+		\begin{align*}
+			(AB) \perp (CD) && \implies && AD = ?
+		\end{align*}
+	L'orthogonalité des droites $(AB)$ et $(CD)$ implique que la hauteur du triangle $ABC$ de base $AB$ est égale à $CD$.
+	Or, connaissant l'aire et la base, une seule hauteur est possible.
+	Dès lors, si $(AB)$ et $(CD)$ sont perpendiculaires, alors
+		\[ \frac12AB \cdot CD = 8 \iff CD = \frac{16}{4} = 4. \]
+		
+	En outre, si le triangle $ACD$ est rectangle en $D$, alors $AC^2 = AD^2 + CD^2$.
+	Ceci implique que
+		\[ AD^2 = AC^2 - CD^2 = 5^2 - 4^2 = 9, \]
+	et donc que $AD = 3$, car la longueur $AD$ est positive.
+	
+	Le seul choix possible est donc $AD = 3$ pour que $(AB)$ et $(CD)$ soient perpendiculaires.
+}
 
 \section{Trigonométrie}
 
-\subsection{Définition et lecture}
+Les angles sont généralement dénotés par des lettres grecques minuscules.
+	\begin{align*}
+		\alpha &: \text{\og alpha \fg} & \beta &: \text{\og beta \fg} & \gamma &: \text{\og gamma \fg} \\
+		\theta &: \text{\og theta \fg} &  \delta &: \text{\og delta \fg} & \omega &: \text{\og omega \fg}
+	\end{align*}
 
-\subsection{Cercle trigonométrique}
-
-\subsection{Théorème d'Al-Kashi}
 
 
+\subsection{Définition et lecture : cercle trigonométrique}
 
-\section*{Exercices supplémentaires}
-\addcontentsline{toc}{section}{Exercices supplémentaires}
+On rappelle les formules de trigonométrie uniquement applicables dans un triangle rectangle.
+\warning\textbf{Les côtés opposé et adjacent dépendent de l'angle choisi.}
 
+
+\dfn{}{
+	\begin{align*}
+		\text{sinus} = \dfrac{\text{côté opposé}}{\text{hypoténuse}}
+		&& 
+		\text{cosinus} = \dfrac{\text{côté adjacent}}{\text{hypoténuse}}
+		&&
+		\text{tangente} = \dfrac{\text{côté opposé}}{\text{côté adjacent}}
+	\end{align*}
+
+	\begin{center}
+	\includegraphics[page=10, scale=1]{2-figures.pdf}
+	\hspace{60pt}
+	\includegraphics[page=11, scale=1]{2-figures.pdf}
+	\end{center}
+Moyens mnémotechniques : 
+	\begin{center}
+	SOH CAH TOA ou CAH SOH TOA.
+	\end{center}
+
+}{dfn:sin-cos-tan}
+
+% à supprimer ? on a le quart de cercle trigonométrique de toute façon
+Ces formules sont en fait une conséquence du théorème de Thalès : en connaissant deux angles et un côté d'un triangle, on peut l'agrandir ou le rapetisser pour maintenir les proportions et les angles et se ramener à un triangle rectangle étalon d'hypoténuse de longueur $1$.
+
+	\begin{center}
+	\includegraphics[page=2, scale=1]{2-figures.pdf}
+	\end{center}
+
+En effet, les deux triangles ci-dessus sont semblables (on obtient l'un en (dé)zoomant l'autre), et en \emph{définissant} les longueur des côtés du deuxième par $\cos(\alpha)$ et $\sin(\alpha)$, le théorème de Thalès nous donne, par exemple,
+	\[ \dfrac{\cos(\alpha)}{1} = \dfrac{\text{adjacent}}{\text{hypoténuse}}. \]
+
+En conclusion, le cosinus, le sinus, et la tangente sont donc en fait une banque de données de longueurs de côtés d'un triangle particulier qu'on a mesuré à l'avance.
+Certaines formules mathématiques permettent de calculer exactement ces valeurs, mais en général elle sont approximatives (mais aussi précises qu'on le souhaite !) et il n'existe pas de formule compacte pour les exprimer.
+
+Remarquons immédiatement qu'on a la relation
+	\begin{align*}
+		\dfrac{\text{sinus}}{\text{cosinus}}
+		= \dfrac{\text{opposé}}{\text{hypoténuse}} \cdot \dfrac{\text{hypoténuse}}{\text{adjacent}}
+		= \dfrac{\text{opposé}}{\text{adjacent}}
+		 = \text{tangente}.
+	\end{align*}
+
+
+\thm{}{
+	Soit $\theta \in [0; 90\degree]$ un angle aigu ou droit.
+	Alors 
+		\[ \tan(\theta) = \dfrac{\sin(\theta)}{\cos(\theta)}. \]
+}{}
+
+
+\begin{multicols}{2}
+Considérons, dans le quadrant supérieur-droit d'un repère, un quart de cercle de rayon $1$ centré en l'origine $O$.
+
+On choisit un angle $\theta \in [0, 90\degree]$, et on nomme le point $P$ du quart de cercle tel que l'angle entre $(OP)$ et l'axe des abscisse soit $\theta$.
+
+Le triangle rectangle ainsi créé est d'hypoténuse $1$ et vérifie donc les propriétés du triangle étalon considéré dans la section précédente.
+On a donc, par définition,
+	\begin{align*}
+		x = \cos(\theta), && \text{ et } && y = \sin(\theta).
+	\end{align*}
+
+	\begin{center}
+	\includegraphics[page=3, scale=1]{2-figures.pdf}
+	\end{center}
+	
+\end{multicols}
+
+Si on a pas peur des raisonnements circulaires, on peut revérifier les égalités avec les formules apprises.
+	\begin{align*}
+		\cos(\theta) = \dfrac{\text{adjacent}}{\text{hypoténuse}} = \dfrac{x}{1} = x, 
+		&& \et &&
+		\sin(\theta) = \dfrac{\text{côté opposé}}{\text{hypoténuse}} = \dfrac{y}1 = y.
+	\end{align*}
+En conclusion, les coordonnées du point $P$ sont exactement
+	\[ P = (x ; y) = \bigl( \cos(\theta) ; \sin(\theta) \bigr). \]
+Dans ce contexte, on déduit naturellement le théorème suivant.
+
+\notations{
+	Comme il est assez fastidieux d'écrire $ \bigl(\cos\left(\theta\right)\bigr)^2$,
+	on optera pour la notation plus allégée suivante :
+		\[\cos^2 (\theta) =  \bigl(\cos\left(\theta\right)\bigr)^2. \]
+}{}
+
+\thm{}{
+	Soit $\theta \in [0\degree; 90\degree]$ un angle aigu ou droit.
+	Alors, 
+		\begin{align*}
+			0 \leq \cos(\theta) \leq 1, &&
+			0 \leq \sin(\theta) \leq 1,
+		\end{align*}
+	avec $\sin(0\degree) = 0, \sin(90\degree) = 1$ et $\cos(0\degree) = 1, \cos(90\degree) = 0$.
+	De plus,
+		\begin{gather*}
+			\cos^2(\theta) + \sin^2(\theta) = 1.
+		\end{gather*}
+}{thm:c2-s2}
+
+\exemulticols{}{
+	On considère un point $P$ sur un quart de cercle de rayon $2$ et de centre $O$, l'origine d'un repère.
+	On pose $\theta \in [0; 90\degree]$ l'angle entre la droite $(OP)$ et l'axe des abscisses.
+	Chaque choix de $\theta$ correspond donc à un point et aussi à un triangle comme représentés ci-contre.
+	
+	\begin{enumerate}
+		\item
+		Montrer que l'aire $f(\theta)$ du triangle est donnée par 
+			\[ f(\theta) = 2 \cos(\theta) \sin(\theta). \]
+		\item
+		Grapher $\C_f$ à l'aide de la calculatrice et en déduire l'angle maximisant $f$ ainsi que les coordonnées du point $P$ correspondant.
+	\end{enumerate}
+}{
+	\begin{center}
+	\includegraphics[page=21]{2-figures.pdf}
+	\end{center}
+}{exe:opt-area}{
+	\begin{enumerate}
+		\item
+		Par trigonométrie, $x = 2\cos(\theta)$ et $y = 2\sin(\theta)$.
+		Le triangle étant rectangle, son aire est la moitié de l'aire du rectangle de côtés $x$ et $y$, égale à
+			\[ \dfrac12 xy = \frac12 2\cos(\theta)2\sin(\theta) = f(\theta), \]
+		comme requis.
+		
+		\item
+		\begin{center}
+		\includegraphics[page=27]{2-figures.pdf}
+		\end{center}
+		On lit $x^\star \approx 45^\circ$ (c'est en fait une égalité) et $f(x^\star) \approx 1$.
+		Le point $P$ correspondant a pour coordonnées 
+			\[ P\bigl(2\cos(45^\circ) ; 2\sin(45^\circ)\bigr) = \bigl(\sqrt2 ; \sqrt2\bigr). \]
+	\end{enumerate}
+}
+
+\hrule
+
+\exemulticols{}{
+	On considère exactement la même situation qu'à l'exercice précédent mais cette fois ci en prenant $x$ l'abscisse du point $P$ du quart de cercle comme paramètre.
+	On a donc $x \in [0; 2]$.
+	
+	\begin{enumerate}
+		\item Montrer que l'aire du rectangle est donnée par
+			\[ g(x) = x \sqrt{4-x^2}. \]
+		\item
+			Estimer la valeur de $x$ qui maximise $g$.
+		\item
+			Déduire de l'exercice précédent que $f(x)$ est maximal en $x=\sqrt{2}$.
+	\end{enumerate}
+}{
+	\begin{center}
+	\includegraphics[page=22]{2-figures.pdf}
+	\end{center}
+}{exe:cossin2}{
+	TODO
+}
+
+\subsection{Calculs exacts et expression conjuguée}
+
+
+\dfn{racine carrée}{
+	Soit $x \in \R, x\geq0$ un réel positif ou nul.
+	La quantité $\sqrt{x}$, lue « \emphindex{racine carrée} de $x$ », est l'unique nombre réel positif ou nul vérifiant
+		\[ \sqrt{x}^2 = x. \]
+	C'est donc l'opération inverse de la mise au carré.
+}{}
+
+
+\exe{}{
+	Compléter les expressions.
+	\begin{multicols}{3}
+	\begin{enumerate}
+		\item $\sqrt{25} = $
+		\item $\sqrt{81} = $
+		\item $\sqrt{121} = $
+		\item $\sqrt{\phantom{xxx}} = 25$
+		\item $\sqrt{\phantom{xxx}} = 12$
+		\item $\sqrt{\phantom{xxx}} = 10^3$
+	\end{enumerate}
+	\end{multicols}
+}{exe:sqrt1}{
+	\begin{multicols}{3}
+	\begin{enumerate}
+		\item $\sqrt{25} = 5$
+		\item $\sqrt{81} = 9$
+		\item $\sqrt{121} = 11$
+		\item $\sqrt{625} = 25$
+		\item $\sqrt{144} = 12$
+		\item $\sqrt{10^6} = 10^3$
+	\end{enumerate}
+	\end{multicols}
+}
+
+
+\exe{}{
+	Calculer les carrés et racines carrées suivantes.
+	\begin{multicols}{3}
+	\begin{enumerate}
+		\item $\sqrt{7^2}$
+		\item $\sqrt{17}^2$
+		\item $\sqrt{(-9)^2}$
+		\item $\sqrt{10^4}$
+		\item $\left(-\sqrt{4}\right)^2$
+		\item $-\sqrt{15^2}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:sqrt2}{
+	\begin{multicols}{3}
+	\begin{enumerate}
+		\item $\sqrt{7^2} = 7$
+		\item $\sqrt{17}^2 = 17$
+		\item $\sqrt{(-9)^2} = 9$
+		\item $\sqrt{10^4} = 10^2 = 100$
+		\item $\left(-\sqrt{4}\right)^2 = 4$
+		\item $-\sqrt{15^2} = -15$
+	\end{enumerate}
+	\end{multicols}
+}
+
+
+\nt{
+	L'équation du graphe de la fonction racine carrée $y = \sqrt{x}$ implique $x = y^2$ lorsque mise au carré.
+	Son graphe est donc celui de la fonction carré lorsqu'on échange les axes des abscisses et des ordonnées.
+	% et $x$  est vu comme une fonction de $y$.
+	
+	Vu autrement, le point $(x ; x^2)$ du graphe de la fonction carré donne naissance au point $(x^2 ; x) = (y ; \sqrt{y})$ de la fonction racine carrée en échangeant ses coordonnées.
+	
+	Il s'avère que la symétrie par rapport à la droite $y=x$ échange les axes du plan et donc les coordonnées de chaque point.
+	On peut donc déduire le graphe de la fonction racine carrée de celui de la fonction carré par symétrie.
+}
+
+\exe{}{
+	Dans un même repère de domaine $[0 ; 2]$, grapher les courbes $y=x^2, y=x,$ et $y=\sqrt{x}$.
+}{exe:graph-sqrt}{
+	\begin{center}
+	\includegraphics[page=48]{2-figures.pdf}
+	\end{center}
+}
+
+\exe{}{
+	Montrer que la notation $x = \sqrt{-1}$ n'a pas de sens pour $x\in\R$ réel.
+}{exe:sqrt-undef}{
+	À supposer qu'il existe un tel $x\in\R$, alors il vérifierait $x^2 = -1$.
+	Ce n'est pas possible car la fonction carré est toujours positive. \Large\Lightning
+}
+
+\prop{}{
+	La racine carrée $\sqrt{x}$ n'a de sens que pour $x\in[0; \pinfty[$.
+}{prop:domaine-sqrt}
+
+\notations{
+	On note $\R_+ = [0 ; \pinfty[$ l'ensemble des réels positifs ou nuls.
+}
+
+\nomen{
+	Si $f$ et $g$ vérifient $f(g(x)) = x$, alors $g$ est la \emphindex{fonction inverse} de $f$.
+	C'est le cas de la fonction racine carrée, inverse de la fonction carré sur le domaine $\R_+$.
+}
+
+\thm{propriétés de la racine carrée}{
+	Soient $a, b \in\R_+$ deux réels positifs, $b$ non nul lorsque dénominateur.
+	Alors
+		\begin{align*}
+			\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}, && \et && \sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}.
+		\end{align*}
+}{thm:prop-sqrt}
+
+% je vois pas trop l'intérêt de cet exo.
+% Valérie en avait des mieux dans son plan de travail je crois.
+
+%\exe{}{
+%	Calculer les produits suivants.
+%	\begin{multicols}{3}
+%	\begin{enumerate}
+%		\item $\sqrt{9} \cdot \sqrt{100}$
+%		\item 
+%		\item $\sqrt{169} \cdot \sqrt{81}$
+%		\item $\sqrt{169 \cdot 81}$
+%		\item $\sqrt{0,16} \cdot \sqrt{900}$
+%		\item $\sqrt{0,16 \cdot 900}$
+%	\end{enumerate}
+%	\end{multicols}
+%}{exe:sqrt3}{
+%	TODO
+%}
+
+\exe{}{
+	Écrire les nombres suivants sous la forme $a\sqrt{b}$ où $a\in\N$ est entier et $b\in\N$ est le \underline{plus petit} \underline{entier possible}.
+
+	\begin{multicols}{3}
+	\begin{enumerate}
+		\item $\sqrt{12}$
+		\item $\sqrt{150}$
+		\item $5\sqrt{96}$
+		\item $2\sqrt{300}$
+		\item $\dfrac{12}{\sqrt{3}}$
+		\item $\dfrac{18}{\sqrt{6}}$
+		\item $\sqrt{125}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:sqrt4}{
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item $\sqrt{12} = \sqrt{4\times3} = 2\sqrt3$
+		\item $\sqrt{150} = \sqrt{25\times6} = 5\sqrt6$
+		\item $5\sqrt{96} = \sqrt{16\times6} = 4\sqrt6$
+		\item $2\sqrt{300} = 2\sqrt{3\times100} = 2\times10\sqrt3 = 20\sqrt3$
+		\item $\dfrac{12}{\sqrt{3}} = \dfrac{12\sqrt3}{\sqrt3^2} = \dfrac{12\sqrt3}{3} = 4\sqrt3$
+		\item $\dfrac{18}{\sqrt{6}} = \dfrac{18\sqrt6}{6} = 3\sqrt6$
+		\item $\sqrt{125} = \sqrt{25\times5} = 5\sqrt5$
+	\end{enumerate}
+	\end{multicols}
+}
+
+
+\exe{}{
+	Écrire les nombres suivants sous la forme $\sqrt{a}$ où $a\in\N$ est entier.
+	\begin{multicols}{3}
+	\begin{enumerate}
+		\item $3\sqrt{2}$
+		\item $50\sqrt{0,5}$
+		\item $\dfrac12 \sqrt{48}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:sqrt5}{
+	\begin{enumerate}
+		\item $3\sqrt{2} = \sqrt{9\times2} = \sqrt{18}$
+		\item $50\sqrt{0,5} = \sqrt{2500\times0,5} = \sqrt{1250}$
+		\item $\dfrac12 \sqrt{48} = \sqrt{\left(\dfrac12\right)^2 \times 48}= \sqrt{\dfrac14 \times 48} = \sqrt{12}$
+	\end{enumerate}
+}
+
+%\exe{}{
+%	Calculer les fractions suivantes.
+%	\begin{multicols}{4}
+%	\begin{enumerate}
+%		\item $\dfrac{\sqrt{64}}{\sqrt{4}}$
+%		\item $\sqrt{\dfrac{64}4}$
+%		\item $\dfrac{\sqrt{0,81}}{\sqrt{0,09}}$
+%		\item $\sqrt{\dfrac{0,81}{0,09}}$
+%	\end{enumerate}
+%	\end{multicols}
+%}{exe:sqrt6}{
+%	TODO
+%}
+
+\exe{, difficulty=1}{
+	Montrer que, pour $x \in\R_+$ et $n\in\Z$, $\sqrt{x^n} = \bigl(\sqrt{x}\bigr)^n$.
+}{exe:sqrt7}{
+	Mettons $\bigl(\sqrt{x}\bigr)^n$ au carré et utilisons la propriété $\left(q^a\right)^b = q^{a\times b}$.
+	\begin{align*}
+		\left(\bigl(\sqrt{x}\bigr)^n \right)^2 &= \bigl(\sqrt{x}\bigr)^{2n} \\
+											&= \left(\bigl(\sqrt{x}\bigr)^2 \right)^n \\
+											&= x^n
+	\end{align*}
+	Comme $x$ est positif, $\bigl(\sqrt{x}\bigr)^n$ est positif. 
+	L'identité suit donc en appliquant la racine carrée des deux côtés.
+}
+
+
+\exe{}{
+	Montrer que $\sqrt{7^{4052}} =7^{2026}$.
+}{exe:sqrt8}{
+	Le carré de $7^{2026}$ est égal à
+		\[ \bigl(7^{2026}\bigr)^2 = 7^{2026 \times 2} = 7^{4052}. \]
+	En outre, par définition, $\sqrt{7^{4052}}$ est l'unique nombre positif donc le carré est $7^{4052}$.
+	C'est bien le cas de $7^{2026}$ : il est positif et son carré vaut $7^{4052}$.
+	Il suit donc que $\sqrt{7^{4052}} =7^{2026}$.
+}
+
+\exe{}{
+	Est-ce que l'égalité suivante est vraie ? $\sqrt{(-2)^{26}} \stackrel{?}{=} (-2)^{13}$
+}{exe:sqrt9}{
+	En outre, par définition, $\sqrt{(-2)^{26}}$ est l'unique nombre positif donc le carré est $(-2)^{26}$.
+	Or, bien que le carré de $(-2)^{13}$ valent $(-2)^{26}$, ce nombre n'est pas positif !
+	En effet, 
+		\[ (-2)^{13} = (-2) \times (-2)^{2\times6} = -2 \times 4^6 < 0. \]
+	Plus généralement, multiplier un nombre impaire de négatifs donne un négatif.
+	
+	L'égalité est donc fausse car le membre de gauche est positif alors que celui de droite est négatif.
+}
+
+
+\nomen{
+	Une condition à un proposition est \emphindex{nécessaire et suffisante} si elle est équivalente à la proposition.
+	C'est-à-dire : si la condition est vraie, alors la proposition est vraie ; et si la condition est fausse, alors la proposition est fausse.
+}
+
+\exe{}{
+	Donner une condition {nécessaire et suffisante} sur les nombres $x, y \in \R$ pour que l'égalité $x^2 = y^2$ implique l'égalité $x=y$.
+	En d'autres termes, il faut que,
+		\begin{enumerate}[label=\roman*)]
+			\item si cette condition tient, alors $x^2 = y^2 \implies x=y$ ; et 
+			\item si cette condition ne tient pas, alors $x^2 = y^2 \centernot\implies x=y$.
+		\end{enumerate}
+}{exe:sqrt-bij-under-condition}{
+	Comme $x^2 = y^2 \iff x^2 - y^2 = 0 \iff (x-y)(x+y) = 0$ est équivalente à ce que $x=y$ ou $x=-y$, $x$ et $y$ diffèrent au plus par leur signe.
+
+	Montrons donc que la condition « $x$ et $y$ ont le même signe » est équivalente à l'implication $x^2 = y^2 \implies x=y$.
+	Mathématiquement, il faut montrer que
+		\[ \bigl(\text{$x$ et $y$ ont le même signe}\bigr) \iff \Bigl( x^2 = y^2 \implies x=y \Bigr). \]
+	Il s'agit donc de montrer que
+		\begin{enumerate}[label=\roman*)]
+			\item si $x$ et $y$ ont le même signe, alors $x^2 = y^2 \implies x=y$ ; et
+			\item si $x$ et $y$ sont de signes différents, alors $x^2 = y^2 \centernot\implies x=y$.
+		\end{enumerate}
+	Le premier point découle du fait que $x=y$ ou $x=-y$ : seule la première égalité peut tenir si $x$ et $y$ ont le même signe.
+	
+	Pour le deuxième point, une non implication se montre le plus simplement par un contre-exemple.
+	Ainsi $x = 2$ et $y=-2$ sont bien de signes différents, et $x^2 = y^2$ tient, mais $x=y$ ne tient pas.
+	Il suit alors que $x^2 = y^2 \centernot\implies x=y$.
+}
+
+\exe{, difficulty=1}{
+	Montrer que, pour $x \in\R_+$ et $n\in\Z$ multiple de 2, $\sqrt{x^n} = x^{n/2}$.
+}{exe:sqrt9}{
+	Le carré de $x^{n/2}$ est égal à $x^n$. 
+	Le nombre $x$ étant positif, $x^{n/2}$ aussi, et donc $\sqrt{x^n} = x^{n/2}$.
+}
+
+Considérons le triangle équilatéral suivant.
+Par symétrie, tous les angles sont égaux à 60°.
+En prenant une hauteur quelconque, on obtient un triangle rectangle 30-60-90 comme suit.
+
+	\begin{center}
+	\includegraphics[page=12]{2-figures.pdf}
+	\hspace{4cm}
+	\includegraphics[page=13]{2-figures.pdf}
+	\end{center}
+
+Le théorème de Pythagore donne la longueur $h$ de la hauteur : 
+	\[ 1^2 = \left(\dfrac12\right)^2 + h^2 \iff h^2 = \dfrac34 \iff h = \dfrac{\sqrt3}2, \]
+On peut donc connaître les valeurs de $\cos(\theta), \sin(\theta), \tan(\theta)$ pour $\theta\in\bigset{ 30^\circ ; 60^\circ}$.
+
+\prop{}{
+	% moche de faire comme ça mais ça donne le meilleur rendu imo
+		\[ \sin(30^\circ) = \dfrac12, \qquad \cos(30^\circ) = \dfrac{\sqrt{3}}2, \qquad \tan(30^\circ) = \dfrac{\sqrt{3}}3. \]
+	
+		\[ \cos(60^\circ) = \dfrac12, \qquad \sin(60^\circ) = \dfrac{\sqrt{3}}2, \qquad \tan(60^\circ) =\sqrt{3}.\]
+}{prop:données}
+
+\exe{, difficulty=1}{
+	Calculer $\cos^2(\theta) + \sin^2(\theta)$ pour $\theta = 30^\circ$ et $\theta =60^\circ$ à l'aide des valeurs exactes données dans le cours.
+}{exe:c2s2-vérif}{
+	Pour $\theta = 30^\circ$, le cours donne $\cos(30^\circ) = \frac{\sqrt3}2$ et $\sin(30^\circ) = \frac12$.
+	En sommant leur carré, on trouve
+		\begin{align*}
+			\cos^2(30^\circ) + \sin^2(30^\circ) &= \left(\frac{\sqrt3}2\right)^2 + \left(\frac12\right)^2 \\
+			&= \frac34 + \frac14 \\
+			&= 1
+		\end{align*}
+	Un calcul analogue donne $\cos^2(60^\circ) + \sin^2(60^\circ) = 1$ également.
+}
+
+
+\exe{, difficulty=1}{
+	Vérifier qu'on a bien $\tan(\theta) = \dfrac{\sin(\theta)}{\cos(\theta)}$ pour $\theta = 30^\circ, 60^\circ$ à l'aide des valeurs exactes données dans le cours.
+}{exe:tan-vérif}{
+	Pour $\theta = 30^\circ$, le cours donne $\cos(30^\circ) = \frac{\sqrt3}2, \sin(30^\circ) = \frac12,$ et $\tan(30^\circ) = \frac1{\sqrt3}$.
+	
+	Comme diviser équivaut à multiplier par l'inverse, il suit que
+		\begin{align*}
+			\dfrac{\sin(30^\circ)}{\cos(30^\circ)} &= \dfrac{\frac12}{\frac{\sqrt3}2} \\
+			&= \frac12 \cdot \frac2{\sqrt3} \\
+			&= \frac1{\sqrt3} \\
+			&= \tan(30^\circ).
+		\end{align*}
+	Un calcul analogue permet de vérifier l'identité pour $\theta = 60^\circ$.
+}
+
+
+Le calcul exact de longueurs implique de pouvoir manipuler les racines carrées dans les équations.
+%La racine et ses propriétés ont été étudiées dans la section \ref{sec:racine-carrée} du chapitre \ref{chap:fonction-carré}.
+% TODO: add it?
+
+\ex{}{
+	Pour résoudre pour $x\in\R$, $x\neq0$, l'équation 
+		\[ \dfrac8x  =\dfrac{\sqrt{2}}2, \]
+	on souhaite ramener $x$ au numérateur afin d'obtenir quelque chose de la forme $x = \dots$.
+	Pour ça, on multiplie par $x$ les deux membres de l'égalité pour trouver
+		\[ 8 = \dfrac{\sqrt{2}}2 x. \]
+	On multiplie ensuite par $2$ et par $\frac1{\sqrt{2}}$ pour obtenir ce qu'on voulait :
+		\begin{align*}
+			8 \cdot 2 \cdot \dfrac1{\sqrt{2}} = x, && \iff && x = \dfrac{16}{\sqrt{2}}.
+		\end{align*}
+	On peut manipuler davantage l'expression en multipliant le numérateur et le dénominateur par $\sqrt{2}$ pour trouver
+		\[ x = \dfrac{16 \sqrt{2}}{\sqrt{2}^2} = 8 \sqrt{2}. \]
+	Les deux nombres $\frac{16}{\sqrt{2}}$ et $8 \sqrt{2}$ sont égaux, au même titre que $\frac36 = \frac12$.
+	La deuxième expression est cependant plus agréable à lire et à écrire.
+}{ex:eq-sqrt}
+
+\qs{}{
+	Peut-on simplifier encore davantage l'expression $8 \sqrt{2}$ ?
+	Autrement dit, peut-on écrire $\sqrt2$ comme fraction de deux entier à multiplier par $8$ ?
+	$\sqrt{2}$ est-il un nombre rationnel ou irrationnel ?
+}
+
+\thm{}{
+	Soit $d \in\N$ un entier naturel qui n'est pas un carré parfait ($d\neq k^2, k\in\N$).
+	Alors $\sqrt{d}$ n'est pas rationnel.
+}{thm:sqrt-irrational}
+
+\cor{}{
+	La racine carrée de $2$ est irrationnelle : $\sqrt2 \notin \Q.$
+	Son écriture décimale est infinie et apériodique.
+}{cor:sqrt2-irrational}
+%
+%\pf{démonstration du corrolaire \ref{cor:sqrt2-irrational}}{
+%	Par l'absurde, supposons que $\sqrt2 \in \Q$ soit rationnel.
+%	
+%	Par définition, $\sqrt2 = \frac{a}{b}$ avec $a, b \in \N$ deux entiers.
+%	Ainsi, par mise au carré,
+%		\begin{align*}
+%			2 = \left(\dfrac{a}b\right)^2 = \dfrac{a^2}{b^2} && \iff && a^2 = 2b^2.
+%		\end{align*}
+%	Étudions cette égalité d'entiers à l'aide du corollaire \ref{cor:carré-paire}.
+%	À gauche, $a^2$ est un carré parfait, et donc la puissance de $2$ dans sa décomposition en facteurs premiers est nécessairement paire.
+%	À droite, la même chose tient pour $b^2$. Il suit que, dans la décomposition en facteurs premiers de $2b^2$, la puissance de $2$ est impaire.
+%	
+%	L'entier $a^2$ admet donc deux décompositions en facteurs premiers différentes, ce qui contredit le théorème fondamental de l'arithmétique (théorème \ref{thm:decomposition-primaire-strong}). {\Large\Lightning}
+%	
+%	Concernant l'écriture décimale d'un nombre irrationnel, voir le théorème \ref{thm:décimal-périodique}.
+%}
+%
+%\nt{
+%	La démonstration ci-dessus s'appuie sur l'unicité de la décomposition primaire du théorème \ref{thm:decomposition-primaire-strong}.
+%	Ce résultat étant assez difficile à prouver, la démonstration de l'irrationnalité de $\sqrt2$ est parfois donnée de la façon suivante, sans utiliser le théorème fondamental de l'arithmétique
+%}
+
+\pf{démonstration du corrolaire \ref{cor:sqrt2-irrational} sans théorème fondamental de l'arithmétique}{
+	Par l'absurde, supposons que $\sqrt2 \in \Q$ soit rationnel.
+	
+	Par définition, $\sqrt2 = \frac{a}{b}$ avec $a, b \in \N$ deux entiers naturels (et $b\neq0$).
+	%Reprenons la démonstration ci-dessus en supposant, de surcroît, que la fraction $\frac{a}b$ est irréductible.
+	Supposons, de surcroît, que la fraction $\frac{a}b$ est irréductible.
+	
+	À partir de l'identité $a^2 = 2b^2$, on déduit que $a^2$ est pair.
+	Il suit que
+		\[ a^2 - 1 = (a+1)(a-1) \]
+	est impair.
+	Par conséquent, $a+1$ et $a-1$ sont tous les deux impairs, et donc $a$ est pair.
+	Nous avons donc montré
+		\begin{align*}
+			a^2 \text{ pair} && \implies && a \text{ pair}.
+		\end{align*}
+	Il suit que $a = 2k$ pour un entier $k\in\Z$, et donc que $(2k)^2 = 2b^2 \iff b^2 = 2k^2$.
+	
+	Les rôles sont à présents inversés : c'est $b^2$ qui est pair. 
+	Le même raisonnement mène à ce que $b$ soit pair, une contradiction car la fraction $\frac{a}b$ a été supposée irréductible. {\Large\Lightning}
+}
+
+
+\exe{, difficulty=2}{
+	Démontrer le théorème \ref{thm:sqrt-irrational}.
+}{exe:sqrt-irrational}{
+	Si $\sqrt{d} = \dfrac{a}{b}$, alors $a^2 = d\cdot b^2$.
+	Comme $d$ n'est pas un carré parfait, un des premiers de sa décomposition apparaît à puissance impaire.
+	Ce premier apparaît à puissance paire dans $b^2$ et donc impaire dans $a^2$, ce qui est une contradiction. \Large\Lightning
+}
+
+\exe{, difficulty=2}{
+	Soit $x\in\R$ un nombre vérifiant $x^3 = 2$.
+	Montrer que $x$ n'est pas rationnel : $x\not\in\Q$.
+}{exe:cbrt2-irr}{
+	Supposons que $x = \dfrac{a}b$. En mettant au cube, on obtient $a^3 = 2b^3$, égalité d'entiers naturels. 
+	Par unicité de la décomposition de facteurs premiers, les deux nombres admettent la même décomposition.
+	À gauche, le nombre premier 2 apparaît à une puissance qui est un multiple de 3.
+	À droite, le premier 2 apparaît à une puissance qui est un multiple de 3 plus 1. \Large\Lightning
+}
+
+\exe{, difficulty=2}{
+	En musique, la gamme classique contient douze notes avec un rapport de fréquence de 2 sur l'octave.
+	La gamme est dite à tempérament égal si le rapport de fréquence entre deux notes consécutives est toujours le même.
+	Notons ce rapport $r\in\R$.
+	Justifier que $r^{12} = 2$ puis démontrer que $r$ est un nombre irrationnel : $r \not\in\Q$.
+}{exe:temp-égal}{
+	Le rapport de fréquence entre deux notes consécutives étant toujours $r$, on multiplie $r$ par lui-même 12 fois pour obtenir le rapport de fréquence entre deux notes de distance $12$, c'est-à-dire deux notes séparée par un octave.
+	Ainsi $r^{12} = 2$ car l'octave correspond à un rapport de fréquence de 2.
+	
+	Supposons désormais que $r$ soit rationnel. Alors $r^{6}$ est aussi rationnel.
+	Cependant, $(r^6)^2 = r^{12} = 2$, donc $r^{6} = \sqrt2$, qui n'est pas rationnel. \Large\Lightning
+}
+
+\prop{manipulation des racines carrées}{
+	Soit $d\in\R_+$ un nombre réel positif qui n'est pas un carré parfait.
+	Alors
+		\begin{align*}
+			\dfrac1{\sqrt{d}} = \dfrac{\sqrt{d}}d, && \et && \dfrac1{1+\sqrt{d}} = \dfrac{1-\sqrt{d}}{1-d}.
+		\end{align*}
+}{prop:conjugué}
+\pf{}{
+	On utilise l'identité remarquable $(a+b)(a-b) = a^2 - b^2$ pour supprimer la racine du dénominateur.
+	\begin{align*}
+		\dfrac1{1+\sqrt{d}} &= \dfrac{1-\sqrt{d}}{(1+\sqrt{d})(1-\sqrt{d})}
+							= \dfrac{1-\sqrt{d}}{1-d}.
+	\end{align*}
+}
+
+\nomen{
+	On appelle $a - b \sqrt{d}$ l'\emphindex{expression conjuguée} de $a + b \sqrt{d}$ (et vice versa).
+}
+
+\exe{}{
+	Vrai ou faux ?
+	Pour tout réel $x\geq1$,
+		\[ \left( \sqrt{x-\sqrt{x}} + \sqrt{x+\sqrt{x}} \right)^2 = 2x. \]
+}{exe:1-?-1}{
+
+}
+
+
+
+\exe{, difficulty=1}{
+	Exprimer les fractions suivantes sous la forme $p + q\sqrt{d}$ avec $p, q\in\Q$ rationnels et $d \in\N$ entier naturel.
+	\begin{multicols}{3}
+	\begin{enumerate}
+		\item $\dfrac1{\sqrt5}$
+		\item $\dfrac5{2\sqrt7}$
+		\item $\dfrac1{1+\sqrt2}$
+		\item $\dfrac{2+\sqrt2}{\sqrt2+3}$
+		\item $\dfrac{2\sqrt3}{6-\sqrt3}$
+		\item $\dfrac{\sqrt7+6}{1+5\sqrt7}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:conjugue}{
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item 
+			\begin{align*}
+				\dfrac1{\sqrt5} = \dfrac{\sqrt5}5 = \frac15 \sqrt5
+			\end{align*}
+		\item
+			\begin{align*}
+				\dfrac5{2\sqrt7} = \dfrac5{14}\sqrt7
+			\end{align*}
+		\item 
+			\begin{align*}
+				\dfrac1{1+\sqrt2} &= \dfrac{\sqrt2-1}{(1+\sqrt2)(\sqrt2-1)} \\
+				&= \dfrac{\sqrt2-1}{2-1} \\
+				&= \sqrt2 -1
+			\end{align*}
+		\item 
+			\begin{align*}
+				\dfrac{2+\sqrt2}{\sqrt2+3} &= \dfrac{(2+\sqrt2)(3-\sqrt2)}{(\sqrt2+3)(3-\sqrt2)} \\
+				&= \dfrac{6+2\sqrt2+3\sqrt2 - 2}{9-2} \\
+				&= \frac{4+5\sqrt2}{7} \\
+				&= \frac47 + \frac57\sqrt2
+			\end{align*}
+		\item 
+			\begin{align*}
+				\dfrac{2\sqrt3}{6-\sqrt3} &= \dfrac{2\sqrt3 (6+\sqrt3)}{(6-\sqrt3)(6+\sqrt3)} \\
+				&= \dfrac{12\sqrt3 + 6}{36-3} \\
+				&= \dfrac{12\sqrt3 + 6}{33} \\
+				&= \frac4{11}\sqrt3 + \frac2{11}
+			\end{align*}
+		\item 
+			\begin{align*}
+				\dfrac{\sqrt7+6}{1+5\sqrt7} &= \dfrac{(\sqrt7+6)(5\sqrt7-1)}{(1+5\sqrt7)(5\sqrt7-1)} \\
+				&= \dfrac{35-\sqrt7 + 30\sqrt7 - 6}{25\times7-1} \\
+				&= \dfrac{29 + 29\sqrt7}{174} \\
+				&= \frac16 + \frac16\sqrt7
+			\end{align*}
+	\end{enumerate}
+	\end{multicols}
+}
+
+\exe{}{
+	Résoudre les équations suivantes pour $x\in\R$, $x\neq0$. Exprimer $x$ sous la forme $q \sqrt{b}$ avec $q\in\Q$ rationnel et $b\in\N$ le plus petit possible à l'aide de la proposition \ref{prop:conjugué}.
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item $\dfrac3x = \dfrac12.$
+		\item $ \dfrac7{x+1}  =\dfrac12$
+		\item $\dfrac8x  =\dfrac{\sqrt{3}}2$
+		\item $\dfrac2{x+1} =\sqrt{3}$
+		\item $\dfrac9x  =\dfrac{\sqrt{6}}5$
+		\item $-\dfrac3x =3+\sqrt{7}$
+		\item $-\dfrac7{2x}  =\dfrac{\sqrt{11}}3$
+		\item $\dfrac3{5x+2} =3-\sqrt{5}$
+	\end{enumerate}
+	\end{multicols}
+}{exe:équations-sqrt}{
+	TODO
+}
+
+
+\exe{}{
+	Calculer la longueur \textbf{exacte} de tous les côtés des triangles rectangles suivants à l'aide des valeurs exactes de la proposition \ref{prop:données}.
+
+	\begin{multicols}{2}
+	\includegraphics[page=4]{2-figures.pdf}
+	
+	\includegraphics[page=5]{2-figures.pdf}
+	
+	\includegraphics[page=6]{2-figures.pdf}
+	
+	\includegraphics[page=7]{2-figures.pdf}
+	\end{multicols}
+}{exe:trigo}{
+	\underline{Triangle $ABC$}
+	
+	\begin{multicols}{2}
+	\begin{align*}
+		\sin(30^\circ) &= \frac{AB}{AC} \\
+		\frac12 &= \frac{13}{AC} \\
+		AC \frac12 &= 13 \\
+		AC &= 13\times2=26
+	\end{align*}
+	
+	\begin{align*}
+		\tan(30^\circ) &= \frac{AB}{CB} \\
+		\frac1{\sqrt3} &= \frac{13}{AC} \\
+		AC \frac1{\sqrt3} &= 13 \\
+		AC &= 13\sqrt3
+	\end{align*}
+	\end{multicols}
+	
+	\underline{Triangle $DEF$}
+	
+	\begin{multicols}{2}
+	\begin{align*}
+		\cos(60^\circ) &= \frac{EF}{DF} \\
+		\frac12 &= \frac{2\sqrt6}{DF} \\
+		DF \frac12 &= 2\sqrt6 \\
+		DF &= 4\sqrt6
+	\end{align*}
+	
+	\begin{align*}
+		\tan(60^\circ) &= \frac{DE}{EF} \\
+		\sqrt3 &= \frac{DE}{2\sqrt6} \\
+		DE &= \sqrt3\times2\sqrt6 \\
+		DE &= 2\sqrt{3^2\times2} = 6\sqrt2
+	\end{align*}
+	\end{multicols}
+}
+
+
+
+
+\exe{, difficulty=2}{
+	En étant donné que 
+		\begin{align*}
+			\sin(15\degree) = \dfrac{\sqrt{6}-\sqrt{2}}4 && \text{ et } && \cos(36\degree) = \dfrac{1+\sqrt{5}}4,
+		\end{align*}
+	vérifier que $\cos(15\degree) = \frac{\sqrt{6}+\sqrt{2}}4$ et donner la valeur \textbf{exacte} de $\sin(36\degree)$.
+}{exe:c2-s2-1}{
+	Premièrement, vérifions l'égalité $\sin^2(15^\circ) + \cos^2(15^\circ) = 1$ avec les valeurs fournies.
+	\begin{align*}
+		\left(\frac{\sqrt{6}+\sqrt{2}}4\right)^2 + \left(\dfrac{\sqrt{6}-\sqrt{2}}4\right)^2 
+		&= \frac{6+2+2\sqrt{12}}{16} + \frac{6+2-2\sqrt{12}}{16} \\
+		&= \frac{8+8}{16} = 1
+	\end{align*}
+	Or, pour un $y$ donnée, il y a deux solutions $x$ à l'équation $x^2 + y^2 = 1$ : une positive, et l'autre négative.
+	Comme $\frac{\sqrt{6}+\sqrt{2}}4 > 0$, on a trouvé la solution positive, bien égale à $\cos(15^\circ)$ car celui-ci est positif d'après le cours.
+	
+	Deuxièmement, $\sin(36^\circ)$ est la solution $x\in\R$ positive de
+		\begin{align*}
+			x^2 + \cos^2(36^\circ) &= 1 \\
+			x^2 &= 1 - \left(\dfrac{1+\sqrt{5}}4\right)^2 \\
+			x^2 &= 1 - \dfrac{1+5+2\sqrt5}{16} \\
+			x^2 &= \dfrac{10 - 2 \sqrt5}{16} = \dfrac{5-\sqrt5}8
+		\end{align*}
+	Par conséquent, $\sin(36^\circ) = \sqrt{\frac{5-\sqrt5}8}$.
+}
+
+\exemulticols{}{
+	Dans la figure ci-contre, calculer $z$ en sachant que $\cos(36^\circ) = \frac{1+\sqrt5}4$.
+}{
+	\begin{center}
+		\includegraphics[page=15]{2-figures.pdf}
+	\end{center}
+}{exe:cos36}{
+	\begin{align*}
+		\cos(36^\circ) &= \dfrac{3}z \\
+		\dfrac{1+\sqrt5}4 &= \dfrac3z \\
+		z \cdot \dfrac{1+\sqrt5}4 &= 3 \\
+		z &= 3 \cdot \dfrac4{1+\sqrt5} \\
+		z &= \dfrac{12}{1+\sqrt5}  \\
+		z &= \dfrac{12(\sqrt5-1)}{(1+\sqrt5)(\sqrt5 - 1)} \\
+		z &=\dfrac{12(\sqrt5-1)}{4} = 3\sqrt5 - 3
+	\end{align*}
+}
+
+
+\subsection{Théorèmes : d'Al-Kashi ; loi des sinus}
+
+\exemulticols{, difficulty=1}{
+	Soit un triangle $ABC$ quelconque représenté ci-contre. On pose $a=a_1 + a_2 = BC$.
+	
+	Montrer que
+		$\text{Aire}(ABC) = \dfrac12 ab \sin(\gamma). $
+}{
+	\begin{center}
+	\includegraphics[page=20, scale=.7]{2-figures.pdf}
+	\end{center}
+}{exe:formule-aire}{
+	L'aire $ABC$ est égale à $\frac12 h \cdot a$.
+	Or, $\sin(\gamma) = \frac{h}{b} \iff h = b\sin(\gamma)$.
+	En substituant l'expression de $h$ dans celle de l'aire, on conclut.
+}
+
+\exe{, difficulty=2}{
+	On souhaite démontrer le \emphindex{théorème d'Al-Kashi}\footnotemark, ou \emphindex{loi des cosinus}, généralisant le théorème de Pythagore aux triangles non nécessairement rectangles.
+	Reconsidérons donc le triangle $ABC$ de l'exercice \ref{exe:formule-aire}.
+	
+	\begin{enumerate}
+		\item Montrer d'abord que $a_2 = b \cos(\gamma)$.
+			%\begin{align*} h = b \sin(\gamma), && \text{ et } && a_2 = b \cos(\gamma). \end{align*}
+		\item
+		Donner les identités de Pythagore dans les deux triangles rectangles $HAC$ et $BAH$, où $H$ est le projeté orthogonal de $A$ sur $(BC)$.
+		\item
+		Utiliser $a_1 = a - a_2$ et les expressions obtenues pour conclure que
+			\[ c^2 = a^2 + b^2 - 2ab \cos(\gamma). \]
+	\end{enumerate}
+}{exe:al-kashi}{
+	Posons $H$ le projeté orthogonal de $A$ sur $(BC)$.
+	\begin{enumerate}
+		\item 
+			Le résultat est obtenu par trigonométrie dans le triangle rectangle $HAC$.
+		\item
+		On obtient
+			\begin{align*}
+				c^2 &= h^2 + a_1^2, \\
+				b^2 &= h^2 + a_2^2. 
+			\end{align*}
+		\item
+		En partant de la gauche on a 
+			\begin{align*}
+				c^2 &= h^2 + a_1^2, \\
+					&= h^2 + (a-a_2)^2, \\
+					&= h^2 + a_2^2 + a^2 - 2aa_2, \\
+					&= b^2 + a^2 - 2ab\cos(\gamma),
+			\end{align*}
+		comme requis.
+	\end{enumerate}
+}
+
+\footnotetext{Ghiyath ad-Din Jamshid Mas`ud al-Kashi (1380? - 1429), mathématicien et astronome perse.}
+
+\exe{, difficulty=1}{
+	Soit un triangle aux angles $\alpha, \beta, \gamma$ opposés au côtés de longueur $a, b, c$ respectivement.
+	En considérant d'abord la hauteur $h$ partageant l'angle $\gamma$, montrer que $h = a\sin\beta = b\sin\alpha$.
+	
+	En déduire la \emphindex{loi des sinus} :
+		\[ \dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma}. \]
+}{exe:loi-sinus}{
+	La trigonométrie simple donne les égalités $h = a\sin\beta = b\sin\alpha$, desquelles on déduit que 
+		\[ \dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta}. \]
+	En considérant une autre hauteur partageant un autre angle, on obtient la dernière égalité de la loi des sinus.
+}
+
+\section*{Approfondissements}
+\addcontentsline{toc}{section}{Approfondissements}
+
+
+\exe{, difficulty=1}{
+	Montrer que $\sqrt2 = 1 + \frac1{1+\sqrt2}$.
+	En déduire que $\sqrt2 = 1 + \frac1{2 + \frac1{1+\sqrt2}}$ et que
+		\[\sqrt2 = 1 + \cfrac1{2 + \cfrac1{2 + \cfrac1{2 + \cfrac1{1+\sqrt2}}}}. \]
+	Exprimer le rationnel $1 + \frac1{2 + \frac1{2 + \frac12}}$ sous la form $\frac{p}{q}$ avec $p$ et $q$ premiers entre eux et calculer $\left| \sqrt2 - \frac{p}q \right|$ au millième près.
+	Faire idem avec $1 + \frac1{2 + \frac1{2 + \frac1{2 + \frac12}}}$.
+}{exe:frac-continue-sqrt2}{
+	En manipulant l'équation on se retrouve à vouloir montrer que $\sqrt2 - 1 = \dfrac1{\sqrt2+1}$, ce qui est équivalent à $(\sqrt2 - 1)(\sqrt2 + 1) = 1$, vrai par identité remarquable (ou par distributivité simple).
+	
+	Comme $\sqrt2 = 1 + \dfrac1{1+\sqrt2}$, on peut remplacer le $\sqrt2$ dans l'expression de droite par toute l'expression de droite.
+	On obtient donc $\sqrt2 = 1 + \cfrac1{1 + 1 + \cfrac1{1+\sqrt2}} = 1 + \cfrac1{2 + \cfrac1{1+\sqrt2}}$ comme voulu.
+	On obtient l'expression d'après en répétant le même raisonnement.
+	
+	Par simplifications simples, on trouve $\dfrac{p}{q} = \dfrac{17}{12}$.
+	La calculatrice nous donne alors $\left| \sqrt2 - \dfrac{17}{12} \right| \approx 0,002$.
+	
+	Finalement, remarquons que 
+	\begin{align*}
+		1 + \cfrac1{2 + \cfrac1{2 + \cfrac1{2 + \cfrac12}}} &= 1 + \cfrac1{1+ 1 + \cfrac1{2 + \cfrac1{2 + \cfrac12}}}, \\
+			&= 1 + \cfrac1{1+ \dfrac{17}{12}} = \dfrac{41}{29}.
+	\end{align*}
+	Le rationnel $\dfrac{41}{29}$ vérifie $\left| \sqrt2 - \dfrac{41}{29} \right| \approx 0,0004$, soit 5 fois plus proche de $\sqrt2$ que $\dfrac{17}{12}$ l'est.
+}
+
+\exe{, difficulty=2}{
+	Le but de l'exercice est de montrer que $\sqrt2$ est \emphindex{mal approximable} par les rationnels.	
+	À cette fin, pour $p, q$ deux entiers naturels non nuls, on étudie la quantité
+		\[ \left|\sqrt2 - \dfrac{p}{q}\right|, \]
+	distance entre $\sqrt2$ et le rationnel $\frac{p}{q}$, lorsque celle-ci est inférieure à 1.
+	\begin{enumerate}
+		\item Montrer que $\left|p + q \sqrt2 \right| \leq 4q$.
+		\item Montrer que
+			$ \left|p - q \sqrt2 \right| \cdot \left|p + q \sqrt2 \right| = \left| p^2 - 2q^2 \right| \geq 1. $
+		\item En déduire que
+			$  \left|\sqrt2 -  \frac{p}{q} \right| \geq \frac{1}{4q^2}. $
+	\end{enumerate}
+}{exe:qapprox-sqrt2}{
+	\begin{enumerate}
+		\item 
+		Montrons que $\left|\frac{p}q + \sqrt2 \right| \leq 4$, ce qui permettra de conclure en multipliant l'inéquation par $q>0$.
+		
+		Comme la fraction $\frac{p}q$ est proche de $\sqrt2$ par hypothèse, alors on s'attend à ce que la somme $\frac{p}q + \sqrt2$ soit proche de $2\sqrt2$.
+		Ceci est montré rigoureusement à l'aide de l'\emph{inégalité triangulaire} qui s'écrit
+			\[ |a + b| \leq |a| + |b| \]
+		et qui s'interprète : « la distance à 0 de $a+b$ est inférieur à la distance à 0 de $a$ plus la distance à 0 de $b$ », essentiellement équivalent à « le chemin le plus court est la ligne de droite ».
+		\begin{align*}
+			 \left|\frac{p}q + \sqrt2 \right| &= \left|\frac{p}q - \sqrt2 + 2\sqrt2 \right| \\
+			 &\leq \left|\frac{p}q - \sqrt2\right| + 2\sqrt2 \\
+			 &\leq 1 + 2\sqrt2 \\
+			 &\leq 4.
+		\end{align*}
+		
+		\item 
+		La première égalité est une conséquence de l'identité remarquable $(a-b)(a+b) = a^2-b^2$, qui donne
+			\[ \left|p - q \sqrt2 \right| \cdot \left|p + q \sqrt2 \right| = \left| p^2 - 2q^2 \right|. \]
+		Ensuite, remarquons que $p^2-2q^2$ est un entier relatif, car $p$ et $q$ sont des entiers.
+		
+		Or, cet entier n'est pas 0, car sinon on aurait $p^2 - 2q^2 = 0 \iff \sqrt2 = \frac{p}{q} \in \Q$, ce qui contredit l'irrationalité de $\sqrt2$.
+		
+		Donc $p^2 - 2q^2$ est un entier relatif non nul, et sa valeur absolue est donc nécessairement supérieure ou égale à 1.
+		
+		Notons qu'elle peut être égale à 1 : prendre, par exemple, $p=1393$ et $q=985$.
+		Ces valeurs de $p$ et $q$ on été obtenues en continuant les fractions de l'exercice \ref{exe:frac-continue-sqrt2}.
+		\item
+		Grâce aux deux questions précédentes, nous avons
+			\[ \left|p - q \sqrt2 \right| \geq \frac1{\left|p - q \sqrt2 \right|} \geq \frac{1}{4q}, \]
+		ce qui conclut en divisant par $q$.
+	\end{enumerate}
+}
+
+
+
+\thm{de Dirichlet\footnotemark}{
+	Pour tout nombre $x \in \R$, il existe une infinité de $p, q\in\Z$ vérifiant
+		\[ \left|x - \dfrac{p}q \right| < \dfrac1{q^2}. \]
+}{thm:Dirichlet}
+
+% TODO: pourquoi la note de bas de page est pas sur la même page ? zut alors
+\footnotetext{Johann Peter Gustav Lejeune Dirichlet (1805-1859), mathématicien allemand.}
+%\enlargethispage{\baselineskip} 
+
+\exe{}{
+	Montrer le théorème \ref{thm:Dirichlet} dans le cas où $x\in\Q$ est un nombre rationnel.
+}{exe:DirichletQ}{
+	Si $x=\frac{a}b$, alors $p= k\cdot a$ et $q = k \cdot b$ pour $k=1, 2, 3, \dots$ sont une infinités de tels $p, q\in\Z$.
+}
+
+\exe{, difficulty=2}{
+	Soit $x\in\R-\Q$ et $N\in\N$. Considérons $\{ 0, x, 2x, 3x, ..., Nx \}$ les $N+1$ premiers multiples de $x$.
+	Montrer qu'il existe nécessairement deux entiers naturels $0\leq m<n\leq N$ tels que $|nx - mx|$ ait une partie décimale comprise entre $0$ et $\frac1N$.
+	En déduire le théorème \ref{thm:Dirichlet}.
+}{exe:Dirichlet}{
+	On considère la partie décimale de chacun des $N+1$ multiples.
+	et on découpe l'intervalle $[0;1] = [0 ; 1/N] \bigcup [1/N ; 2/N] \bigcup \cdots \bigcup [(N-1)/N ; 1]$ en $N$ sous parties de tailles $1/N$.
+	
+	Comme il y a $N+1$ parties décimales, mais seulement $N$ sous-intervalles, deux parties décimales appartiennent nécessairement au même sous-intervalle.
+	On obtient bien $0\leq m<n\leq N$ tels que $|nx - mx|$ ait une partie décimale comprise entre $0$ et $\dfrac1N$.
+	
+	En factorisant par $x$, on a donc $q = n-m \leq N$ vérifiant $|qx - p| \leq \dfrac1N \leq \dfrac1q$, où $p\in\Z$ est la partie entière de $qx$.
+	Voilà notre premier rationnel $p/q$ approximant $x$ avec erreur inférieure à $1/q^2$.
+	
+	Remarquons désormais que $|qx-p| \neq 0$ car $x \not\in\Q$, et qu'on peut choisir un $N_2$ suffisamment grand vérifiant $\dfrac1{N_2} < |qx -p|$.
+	Répétons le raisonnement en remplaçant $N$ par $N_2$.
+	Les entiers $p_2$ et $q_2$ trouvés sont alors nécessairement distincts des premiers car ils approximent strictement mieux $x$ : 
+		\[ |q_2 x - p_2 | \leq \dfrac1{N_2} < |qx - p|. \]
+	
+	On prendra ensuite $N_3$ vérifiant à son tour $\dfrac1{N_3} < |q_2x -p_2|$, etc...
+	En répétant le processus, on obtient bien une infinité de $p, q\in\Z$ vérifiant $|qx - p| < \dfrac1q$.
+}
+
+\nt{
+	Adolf Hurwitz\footnotemark donna une version plus forte du théorème \ref{thm:Dirichlet}, avec un facteur $\dfrac1{\sqrt5}$ ajouté à droite.
+	Sa démonstration utilise la théorie des \emphindex{fractions continues} dont l'exercice \ref{exe:frac-continue-sqrt2} donne un aperçu.
+}
+
+\footnotetext{Adolf Hurwitz (1859-1919), mathématicien allemand.}
+%\enlargethispage{\baselineskip} 
+
+%\newpage
+\exe{, difficulty=2}{
+	On pose $\Qsqrt{2} = \bigset{ r + s \sqrt2 \tq r, s \in \Q} \subseteq \R$ et on considère $x = r + s\sqrt2 \in \Qsqrt{2}$ avec $r, s \in\Q$.
+	\begin{enumerate}
+		\item
+		Montrer que $\Q \subseteq \Qsqrt2$ est une inclusion stricte.
+		\item
+		Montrer que $x=0 \iff r = s = 0$.
+		\item
+		Montrer que si $x\neq0$, alors $\frac1x \in \Qsqrt{2}$.
+		\item
+		Montrer que si $y \in \Qsqrt{2}$, alors $x\cdot y \in \Qsqrt{2}$.
+		\item
+		Montrer que $\Qsqrt{2} \neq \R$ en montrant que $\sqrt3 \not\in \Qsqrt{2}$.
+	\end{enumerate}
+} {exe:Qsqrt2}{
+	\begin{enumerate}
+		\item
+		L'inclusion $\Q \subseteq \Qsqrt2$ vient du choix de $s=0$ dans l'ensemble $\Qsqrt2$ qui permet de réaliser tous les rationnels.
+		En outre, $\sqrt2 \in \Qsqrt2$ ($r=0, s=1$), et l'inclusion est donc stricte car $\sqrt2\not\in\Q$ d'après le corollaire \ref{cor:sqrt2-irrational}.
+		\item
+		Si $r=s=0$, alors on a immédiatement $x=0$.
+		
+		Réciproquement, si $x=0$, alors $r+s\sqrt2 = 0$.
+		Si $s$ est non nul, on trouve $\sqrt2 = -\dfrac{r}s$, ratio de deux rationnels et donc rationnel.
+		Or $\sqrt2$ est un nombre irrationnel, donc c'est impossible.
+		Ainsi $s=0$ et $r=0$.
+		
+		\item
+		Si $x\neq0$, alors 
+			\[ \dfrac1x = \dfrac1{r+s\sqrt2} = \dfrac{r-s\sqrt2}{r^2 - 2s^2} = \dfrac{r}{r^2 - 2s^2} - \dfrac{s}{r^2 - 2s^2} \sqrt2 \in \Qsqrt{2}, \]
+		où on a utilisé que le produit et la somme de rationnels est rationnel.
+		
+		\item
+		Posons $y= a + b\sqrt2$ avec $a, b\in\Q$.
+		Alors $x\cdot y = (r+s\sqrt2)(a+b\sqrt2) = (ra + 2sb) + (rb + sa)\sqrt2 \in \Qsqrt{2}$.
+		
+		\item
+		Supposons par l'absurde que $\sqrt3\in\Qsqrt2$.
+		Alors pour certains $r, s\in\Q$, on a $\sqrt3 = r+s\sqrt2$.
+		Remarquons qu'on a $s\neq0$, car $\sqrt3$ n'est pas rationnel.
+		
+		En mettant au carré, on trouve $3 = r^2 + 2s^2 + 2rs\sqrt2$.
+		Si $r \neq 0$, on obtient $\sqrt2 = \dfrac{3-r^2 -2s^2}{2rs} \in \Q$, ce qui n'est pas possible.
+		Il suit donc que $r=0$, et donc que $\sqrt3 = s\sqrt2 \iff \sqrt6 = 2s$.
+		Ainsi $\sqrt6 \in\Q$, ce qui n'est pas vrai non plus. \Large\Lightning
+	\end{enumerate}
+}
+
+\nt{
+	L'exercice \ref{exe:Qsqrt2} fait l'étude du corps d'extension des nombres rationnels auxquels on a ajouté la racine carrée de 2.
+	La \emphindex{théorie de Galois}\footnotemark généralise cet exemple et permet notamment de répondre par la négative aux trois grands problèmes de l'Antiquité : la duplication du cube, la trisection de l'angle, et la quadrature du cercle.
+}
+
+\footnotetext{Évariste Galois (1811-1832), mathématicien français mort à l'âge de 20 ans. }
 
 
 %\section*{Solutions}
