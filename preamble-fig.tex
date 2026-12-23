@@ -2,6 +2,7 @@
 
 % tikz
 \usepackage{tikz, pgfplots}
+\pgfplotsset{/pgf/number format/use comma}
 \usepackage{prerex}
 % i wish external worked but idk it sucks
 %\usetikzlibrary{external}
@@ -28,6 +29,14 @@ cross/.default={1pt}}
 % tableaux var, signe
 % source https://www.sqlpac.com/fr/documents/latex-package-tkz-tab-tikz-tableaux-de-signes-et-de-variations-de-fonctions.html
 \usepackage{tkz-tab}
+% geometry MG606
+\usetikzlibrary{angles, quotes} 
+\usetikzlibrary{calc} 
+\usetikzlibrary{patterns} 
+\usetikzlibrary{patterns.meta}
+
+
+
 \input{../../colors}
 \input{../../letterfonts}
 
