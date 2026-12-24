@@ -810,5 +810,272 @@
 			\addplot[no marks,GREEN_E, -, very thick] expression[domain=-4:.001, samples=300]{1-x*cos(180*x)};
 		\end{axis}
 	\end{tikzpicture}
+	% page 51
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[xmin = -0.9, xmax=2.9, xtick={ -3, ..., 5}, ymin=-4.9, ymax=3.9, axis x line=middle, axis y line=middle, axis line style=<->, xlabel={}, ylabel={}, ytick = {-4, -3, ..., 2, 3}, grid=both, x=3cm]
+		
+		\addplot[black, mark=*, mark size = 1] (2.5,3) node[above right] {$A$};
+		\addplot[black, mark=*, mark size = 1] (1.5,-4) node[right] {$B$};
+	
+		\draw[very thick, black, ->] (axis cs:2.5,3) -- (axis cs:1.5,-4) node[below right, pos=.5] {$\overrightarrow{AB}$};
+		\draw[very thick, RED_E, ->] (axis cs:2.5,3) -- (axis cs:1.5,3) node[above, pos=.5] {$-1$};
+		\draw[very thick, BLUE_E, ->] (axis cs:1.5,3) -- (axis cs:1.5,-4) node[left, pos=.5] {$-7$};
+	\end{axis}
+	\end{tikzpicture}
+	%page 52
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[xmin = -1.9, xmax=2.9, xtick={ -3, ..., 5}, ymin=-3.9, ymax=0.9, ytick={-2}, axis x line=middle, axis y line=middle, axis line style=<->, xlabel={}, ylabel={}, grid=both, x=2cm]
+		
+		\addplot[black, mark=*, mark size = 1] (0,0) node[above right] {$O$};
+	
+		\draw[very thick, RED_E, ->] (axis cs:0, 0) -- (axis cs:2, -1) node[above right, pos=.5] {$u$};
+		
+		\draw[very thick, BLUE_E, ->] (axis cs:2, -1) -- (axis cs:-1, -3) node[below right, pos=.5] {$v$};
+		
+		\draw[very thick, PURPLE_E, ->] (axis cs:0, 0) -- (axis cs:-1, -3) node[left, pos=.5] {$u+v$};
+	\end{axis}
+	\end{tikzpicture}
+	% page 53
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[xmin = -0.9, xmax=2.9, xtick={ -3, ..., 5}, ymin=-4.9, ymax=3.9, axis x line=middle, axis y line=middle, axis line style=<->, xlabel={}, ylabel={}, ytick = {-4, -3, ..., 2, 3}, grid=both, x=3cm]
+		
+		\addplot[black, mark=*, mark size = 1] (2.5,3) node[above right] {$A$};
+		\addplot[black, mark=*, mark size = 1] (1.5,-4) node[right] {$B$};
+	
+		\draw[very thick, black, ->] (axis cs:2.5,3) -- (axis cs:1.5,-4) node[below right, pos=.5] {$\vec{AB}$};
+		\draw[very thick, RED_E, ->] (axis cs:2.5,3) -- (axis cs:1.5,3) node[above, pos=.5] {$-1$};
+		\draw[very thick, BLUE_E, ->] (axis cs:1.5,3) -- (axis cs:1.5,-4) node[left, pos=.5] {$-7$};
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 54
+\newcommand{\pvec}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+	\begin{tikzpicture}
+	\scope
+		\clip 
+		(-6.5,-4.5) rectangle (6.5,4.5)
+		(-6.5,2) -- (-6.5,-4.5)  -- (4,-4.5) -- cycle;
+		\draw[step=1,gray, thin, opacity=.5] (-6.5,-4.5) grid (6.5,4.5);
+	\endscope
+	
+	\draw (-6,2.5) pic[
+		scale=.75,
+		duck/glasses,
+		  duck/bookcolour=black!60!brown,
+		  duck/book={
+		      \scalebox{0.14}{
+		      \parbox{2.5cm}{
+		      \sffamily
+		      \centering
+		      \footnotesize
+		      $1+1=2$}}},
+		  duck/strawhat
+	] {duck};
+	
+	\draw[very thick, ->, PURPLE_E] (-3.75,3.25) -- (3.75,3.25) node[midway, below, font=\huge] {$x_T$};
+	
+	\draw (4.5,2.5) pic[
+		scale=.75,
+		duck/glasses,
+		  duck/bookcolour=black!60!brown,
+		  duck/book={
+		      \scalebox{0.14}{
+		      \parbox{2.5cm}{
+		      \sffamily
+		      \centering
+		      \footnotesize
+		      $1+1=2$}}},
+		  duck/strawhat
+	] {duck};
+	
+	\draw[very thick, ->, RED_E] (5.25,2.5) -- (5.25,-1.5) node[midway, left, font=\huge] {$y_T$};
+	
+	\draw (4.5,-3.5) pic[
+		scale=.75,
+		duck/glasses,
+		  duck/bookcolour=black!60!brown,
+		  duck/book={
+		      \scalebox{0.14}{
+		      \parbox{2.5cm}{
+		      \sffamily
+		      \centering
+		      \footnotesize
+		      $1+1=2$}}},
+		  duck/strawhat
+	] {duck};
+	
+	\draw[very thick, ->] (-4.2,2.8) -- (4.5,-2.5) node[midway, below left, font=\huge] {$T$};
+	
+	\node[, font=\huge] at (-3,-3) {
+		$\begin{aligned}
+		T &= \pvec{\color{PURPLE_E}x_T}0 + \pvec0{\color{RED_E}y_T} \\
+			&= \pvec{\color{PURPLE_E}x_T}{\color{RED_E}y_T}
+		\end{aligned}$
+	};
+	
+	\end{tikzpicture}
+	
+	% page 55
+	% exe:somme-geom
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[xmin = -10, xmax=10, ymin=-10, ymax=10, axis x line=none, axis y line=none, axis line style=<->, xlabel={}, ylabel={}, ticks = none]
+		\draw[very thick, ->, myg] (axis cs:-1,-1) -- (axis cs: 1,-4) node[right] {$u$};
+		\draw[very thick, ->, myr] (axis cs: -2,8) -- (axis cs: -5,-1) node[left] {$v$};
+		\draw[very thick, ->, myb] (axis cs:0,1) -- (axis cs: 8,5) node[above] {$w$};
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 56
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\newcommand\len{.8cm}
+	\begin{axis}[xmin = 0, x=\len, y= \len, xmax=8, ymin=0, ymax=4, axis line style={ draw opacity=0 }, xlabel={}, ylabel={}, ticks = none, grid = both, enlargelimits={abs=0.8}, minor x tick num = 1, minor y tick num = 1]
+		\draw[very thick, -, myr] (axis cs:0,0) -- (axis cs: 8,0);
+		\draw[very thick, -, myr] (axis cs:0,4) -- (axis cs: 8,4);
+		\draw[very thick, -, myr] (axis cs:0,0) -- (axis cs: 0,4);
+		\draw[very thick, -, myr] (axis cs:8,0) -- (axis cs: 8,4);
+		\draw[very thick, -, myr] (axis cs:4,0) -- (axis cs: 4,4);
+		\draw[very thick, -, myr] (axis cs:0,0) -- (axis cs: 4,4);
+		\draw[very thick, -, myr] (axis cs:0,4) -- (axis cs: 4,0);
+		\draw[very thick, -, myr] (axis cs:4,0) -- (axis cs: 8,4);
+		\draw[very thick, -, myr] (axis cs:4,4) -- (axis cs: 8,0);
+		
+		\addplot[black] (0,0) node[below] {$A$};
+		\addplot[black] (4,0) node[below] {$B$};
+		\addplot[black] (8,0) node[below] {$C$};
+		\addplot[black] (8,4) node[above] {$D$};
+		\addplot[black] (4,4) node[above] {$E$};
+		\addplot[black] (0,4) node[above] {$F$};
+		\addplot[black] (2,2) node[below=2pt] {$G$};
+		\addplot[black] (6,2) node[below=2pt] {$H$};
+		
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 57
+	% exe:rep-graph
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[xmin = -10, xmax=10, ymin=-10, ymax=10, axis x line=none, axis y line=none, axis line style=<->, xlabel={}, ylabel={}, ticks = none]
+		\draw[very thick, ->, GREEN_E] (axis cs:-3,-4) -- (axis cs: 0,0) node[above] {$u$};
+		\draw[very thick, ->, RED_E] (axis cs:-2,0) -- (axis cs: -5,6) node[above] {$v$};
+		\draw[very thick, ->, BLUE_E] (axis cs:0,3) -- (axis cs: 8,-2) node[above] {$w$};
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 58
+	% exe:rep-graph
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[xmin = -10, xmax=20, ymin=-15, ymax=10, axis x line=none, axis y line=none, axis line style=<->, xlabel={}, ylabel={}, ticks = none, clip=false]
+		\draw[very thick, ->, black, dotted] (axis cs:-3,-4) -- (axis cs: 0,0) node[pos=.5, above left] {$u$};
+		\draw[very thick, ->, black, dotted] (axis cs:-2+2,0) -- (axis cs: -5+2,6) node[pos=.5, left] {$v$};
+		\draw[very thick, ->, black, dotted] (axis cs:0-3,3+3) -- (axis cs: 8-3,-2+3) node[pos=.5, above] {$w$};
+		
+		\draw[very thick, ->, RED_E] (axis cs:-3,-4) -- (axis cs: 8-3,-2+3) node[pos=.4, below right] {$u+v+w$};
+		
+		
+		
+		\draw[very thick, ->, black, dotted] (axis cs:-3+15,-4) -- (axis cs:-1.5+15, -2) node[pos=.5, above left] {$\frac12u$};
+		\draw[very thick, ->, black, dotted] (axis cs:-2+2-1.5+15, 0-2) -- (axis cs: 4+2-1.5+15, -12-2) node[pos=.5, above right] {$-2v$};
+		\draw[very thick, ->, black, dotted] (axis cs:0+4+2-1.5+15,3-3-12-2) -- (axis cs: -8+4+2-1.5+15, 8-3-12-2) node[pos=.5, below left] {$-w$};
+		
+		\draw[very thick, ->, GREEN_E](axis cs:-3+15,-4) -- (axis cs: -8+4+2-1.5+15, 8-3-12-2) node[pos=.8, left] {$\frac12u-2v-w$};
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 59
+	% exe:Pyth
+	\begin{tikzpicture}[>=stealth, scale=1]
+		\begin{axis}[xmin = -0.9, xmax=7.9, ymin=-0.9, ymax=5.9, axis x line=middle, axis y line=middle, axis line style=<->, xlabel={}, ylabel={}, grid=both, grid style = {opacity=.5}, xtick distance=1, ytick distance = 1]
+		
+			\addplot[GREY, mark=*, mark size = 1] (0,0) node[below=8pt, left] {$O$};
+			\draw[dashed, PINK, thick] (axis cs:1,3) -- (axis cs:7,5) -- (axis cs:2,0) -- (axis cs:1,3);
+			
+			\addplot[BLUE_E, mark=*, mark size = 1] (1,3) node[above] {$A(1 ; 3)$};
+			\addplot[RED_E, mark=*, mark size = 1] (7,5) node[above left] {$B(7 ; 5)$};
+			\addplot[GREEN_E, mark=*, mark size = 1] (2,0) node[above right=5pt] {$C(2; 0)$};
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	% page 60
+	% exe:det-is-signedvolume
+	\begin{tikzpicture}[>=stealth, scale=1]
+		\begin{axis}[xmin = -1.9, xmax=7.9, ymin=-0.9, ymax=5.9, axis x line=middle, axis y line=middle, axis line style=<->, xlabel={}, ylabel={}, grid=none, grid style = {opacity=.5}, ticks = none, clip=false]
+		
+			
+			\draw[GREY, dashed, thick] (axis cs:4,1) -- (axis cs:3,5) -- (axis cs:-1,4);
+			\draw[GREY, pattern=north west lines] (axis cs:0,0) -- (axis cs:4,1) -- (axis cs:3,5) -- (axis cs:-1,4) -- (axis cs:0,0);
+			
+			\addplot[GREY, mark=*, mark size = 1] (0,0) node[below=8pt, left] {$O$};
+			\addplot[PINK, mark=*, mark size = 1] (-1,4) node[left] {$U(a;b)$};
+			\addplot[ORANGE, mark=*, mark size = 1] (4,1) node[right] {$V(x;y)$};
+			\addplot[BLUE_E, mark=*, mark size = 1] (3,5) node[above right] {$W$};
+			
+			\draw[PINK, ->, thick] (axis cs:0,0) -- (axis cs:-1,4) node[midway, left]{$u$};
+			\draw[ORANGE, ->, thick] (axis cs:0,0) -- (axis cs:4,1) node[midway, below]{$v$};
+			
+			\draw[<-] (axis cs:3,3) arc[start angle=-90, end angle=-30, radius=30pt] node[right] {$\left|{\det(u,v)}\right|$};
+		\end{axis}
+	\end{tikzpicture}
+	
+	% page 61
+	% exe:somme-geom
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[xmin = -10, xmax=10, ymin=-10, ymax=10, axis x line=none, axis y line=none, axis line style=<->, xlabel={}, ylabel={}, ticks = none, clip=false]
+		% u(2,-3) v(-3,-9) w(8,4)
+		\draw[very thick, ->, PINK] (axis cs:-1,-1) -- (axis cs: 6,-9) node[midway, above right] {$u+v+w$};
+		\draw[very thick, ->, GOLD_E] (axis cs: 0,0) -- (axis cs: -4,6) node[midway, below left] {$-2u$};
+		\draw[very thick, ->, TEAL_E] (axis cs:2,4) -- (axis cs: 2+6+3/2-8/3,4+-6+9/2-4/3) node[midway, above right] {$3u-\frac12v - \frac13w$};
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 62
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[axis x line=none, axis y line=none, axis line style=<->, xlabel={}, ylabel={}, ticks = none, clip=false, x=10pt, y=10pt]
+		\addplot[BLUE_E, mark=*, mark size = 1] (4,2) node[above] {$A$};	
+		% v = (2,-1)
+		\addplot[very thick, ->, PINK] (0,0) -- (axis cs:8,-4) node[midway, below] {$v$};
+		% A+v
+		\addplot[dashed, ->, GREY] (4,2) -- (axis cs:12,-2) node[midway, below] {$v$};
+		\addplot[RED_E, mark=*, mark size = 1] (12,-2) node[above right] {$A+v$};	
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 63
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[axis x line=none, axis y line=none, axis line style=<->, xlabel={}, ylabel={}, ticks = none, clip=false, x=10pt, y=10pt]
+		\addplot[BLUE_E, mark=*, mark size = 1] (4,2) node[above] {$A$};	
+		% v = (2,-1)
+		\addplot[very thick, ->, PINK] (0,0) -- (axis cs:8,-4) node[midway, below] {$v$};
+		% A+v
+		\addplot[dashed, ->, GREY] (4,2) -- (axis cs:12,-2) node[midway, below] {$v$};
+		\addplot[RED_E, mark=*, mark size = 1] (12,-2) node[above right] {$A+v$};	
+		% A + 2v
+		\addplot[dashed, ->, GREY] (12,-2) -- (axis cs:20,-6) node[midway, below] {$v$};
+		\addplot[GREEN_E, mark=*, mark size = 1] (20,-6) node[right] {$A+2v$};	
+		% A - v
+	\end{axis}
+	\end{tikzpicture}
+	
+	% page 64
+	\begin{tikzpicture}[>=stealth, scale=1]
+	\begin{axis}[axis x line=none, axis y line=none, axis line style=<->, xlabel={}, ylabel={}, ticks = none, clip=false, x=10pt, y=10pt]
+		\addplot[BLUE_E, mark=*, mark size = 1] (4,2) node[above] {$A$};	
+		% v = (2,-1)
+		\addplot[very thick, ->, PINK] (0,0) -- (axis cs:8,-4) node[midway, below] {$v$};
+		% A+v
+		\addplot[dashed, ->, GREY] (4,2) -- (axis cs:12,-2) node[midway, below] {$v$};
+		\addplot[RED_E, mark=*, mark size = 1] (12,-2) node[above right] {$A+v$};	
+		% A + 2v
+		\addplot[dashed, ->, GREY] (12,-2) -- (axis cs:20,-6) node[midway, below] {$v$};
+		\addplot[GREEN_E, mark=*, mark size = 1] (20,-6) node[right] {$A+2v$};	
+		% A - v
+		\addplot[dashed, ->, GREY] (4,2) -- (axis cs:-4,6) node[midway, below] {$-v$};
+		\addplot[GOLD_E, mark=*, mark size = 1] (-4,6) node[above right] {$A-v$};	
+		% A + 1.5v
+		\addplot[MAROON, mark=*, mark size = 1] (16,-4) node[above right] {$A+1,5v$};	
+		% A - pi/6v
+		\addplot[ORANGE, mark=*, mark size = 1] (4-3.14/6*8,2+3.14/6*4) node[above right] {$A-\frac{\pi}6v$};	
+	\end{axis}
+	\end{tikzpicture}
 %
 \end{document}

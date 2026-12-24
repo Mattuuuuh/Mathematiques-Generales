@@ -15,30 +15,73 @@
 
 
 \exe{}{
-	Donner, pour chaque nombre complexe suivant et sans justifier, le point dont il est l'affixe.
+	Lire, sans justifier, chaque nombre complexe dans le plan complexe suivant.
 	TODO
-}{exe:2-?-2}
+}{exe:2-1-2}
 
 \subsection{Opérations complexes}
 
-% + - * /
-% propriétés :  assoc, distrib
+\dfn{addition, zéro, opposé}{
+	Le plan complexe $\C$ adopte une structure de groupe avec la loi $+$ définie comme suit.
+	\begin{enumerate}
+		\item
+		Pour $x+iy$ et $x'+iy'$ de $\C$,
+			\[ (x+iy) + (x'+iy') = (x+x') + i(y+y'). \]
+		\item
+		L'élément neutre de l'addition est donné par le zéro $0 = 0+i0$.
+		\item
+		L'inverse additif est donné par l'opposé
+			\[ -(x+iy) = (-x) + i(-y). \]
+		\item
+		L'addition complexe est associative.
+	\end{enumerate}
+}{dfn:2-2}
 
-% propriétés :  |z^n| = |z|^n
+\dfn{multiplication, unité, distributivité}{
+	Le plan complexe $\C$ adopte une structure d'anneau avec la loi $\cdot$ définie comme suit.
+	\begin{enumerate}
+		\item
+		Pour $x+iy$ et $x'+iy'$ de $\C$,
+			\[ (x+iy) \cdot (x'+iy') = (xx' - yy') + i(xy' + x'y). \]
+		\item
+		L'élément neutre de la multiplication est donné par l'unité $1 = 1+i0$.
+		\item
+		La multplication complexe est associative.
+		\item
+		La multplication complexe est distributive sur l'addition complexe.
+	\end{enumerate}
+}{dfn:2-3}
+
+
+\prop{}{
+	L'ensemble des nombres complexes est un corps.
+	
+	Autrement dit, tout élément non nul est inversible.
+}{prop:2-4}
+
+\pf{}{
+	Soit $x+iy\in\C$ non nul.
+	Alors
+		\[ (x+iy) \cdot \frac{x-iy}{x^2 + y^2} = 1. \]
+}
+
+\nomen{
+	Un nombre complexe $x+iy\in\C$ est dit
+	\begin{enumerate}
+		\item \emphindex{réel}, si $y=0$ ; ou
+		\item \emphindex{imaginaire pur}, si $x=0$.
+	\end{enumerate}
+}
 
 \exe{}{
 	Montrer que $z\in\C$ est imaginaire pur si et seulement si $-\frac1z$ l'est.
 }{exe:?}
 
-\exe{}{
-	Montrer que $u$ d'affixe $z$ et $v$ d'affixe $iz$ sont orthogonaux.
-}{exe:?}
-
-\exe{}{
-	Montrer que $u\cdot v = \Re(z_u \cdot \overline{z_v})$.
-}{exe:?}
-
 \subsection{Coordonnées polaires : module et argument}
+
+
+
+% propriétés :  |z^n| = |z|^n
 
 \section{Géométrie complexe}
 
@@ -63,7 +106,18 @@
 	TODO
 }{exe:2-?-2}
 
+\exe{}{
+	Montrer que $u\cdot v = \Re(z_u \cdot \overline{z_v})$.
+}{exe:?}
+
 \subsection{Rotations : racines de l'unité}
+
+
+
+\exe{}{
+	Montrer que $u$ d'affixe $z$ et $v$ d'affixe $iz$ sont orthogonaux.
+}{exe:?}
+
 
 %\subsection{Affixe d'un vecteur}
 
