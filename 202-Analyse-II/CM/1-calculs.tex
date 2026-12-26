@@ -427,7 +427,42 @@
 	Autrement dit, la ligne droite est le chemin le plus court d'un point $x$ à un point $z$, et passer par $y$ ne fait que rallonger le trajet.
 }
 
-\section{Limites de suites numériques}
+\section{Variations et limites de suites numériques}
+
+
+\dfn{suites monotones}{
+	Soit $(a_n)$ une suite numérique.
+	La suite est
+	\begin{enumerate}
+		\item
+		\emphindex{croissante} dès que $a_{n+1} \geq a_n$ pour tout $n\in\N$ ;
+		\item
+		\emphindex{décroissante} dès que $a_{n+1} \leq a_n$ pour tout $n\in\N$ ;
+		\item
+		\emphindex{constante} dès que $a_n = a_0$ pour tout $n\in\N$ ;
+	\end{enumerate}
+	Dans ces cas, la suite est dite \emphindex{monotone}.
+}{dfn:1-7}
+
+\exe{}{
+	Décider si chaque suite suivante est monotone ou non.
+	Si la suite est monotone, démontrer son sens de variation.
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item $a_n = n$
+		\item $b_n = \frac1n$ pour $n\in\N^*$
+		\item $c_n = \frac1{n+1}$
+		\item $d_n = (-1)^n$
+		\item $e_n = \frac1{n+1} + (-1)^n$
+		\item $f_n = n^2 - (-1)^n$
+		\item $g_n = \frac1{ n^2 - (-1)^n}$
+		\item $h_n = \frac1{n^{5/3}}$ pour $n\in\N^*$
+	\end{enumerate}
+	\end{multicols}
+}{exe:1-7-1}{
+	todo
+}
+
 
 \notation{
 	Nous notons $\ell < \infty$ pour signifier qu'une valeur $\ell\in\R\cup\{\pm\infty\}$ est finie.
@@ -519,7 +554,6 @@
 	\end{align*}
 	D'après l'exercice \ref{exe:1-6-2}, cette quantité tend vers 0 lorsque $n$ tend vers $\pinfty$, ce qui conclut.
 }
-
 
 
 \section*{Exercices supplémentaires}

@@ -502,6 +502,32 @@
 
 \subsection{Somme et intégration}
 
+\ex{}{
+	L'exemple qui suit cherche à faire le lien entre somme et intégration par le biais de la somme de Riemann.
+	Considérons la fonction $f(x) = x^2$ définie sur l'intervalle $[0 ; 1]$, et calculons l'aire $\mathcal{A}$ située sous la courbe $y=x^2$ et au-dessus de l'axe des abscisses.
+	
+	D'une part, le théorème fondamental de l'analyse donne $\mathcal{A} = \int_0^1 x^2 dx = \frac13$.
+	
+	D'autre part, les sommes de Riemann donnent, lorsque $n$  tend vers l'infini,
+	\begin{align*}
+		\sum_{k=0}^{n-1} \frac1n \left(\frac{k}n\right)^2 &\leq \mathcal{A} \leq \sum_{k=1}^{n} \frac1n  \left(\frac{k}n\right)^2
+		\\
+		\frac1{n^3} \sum_{k=0}^{n-1} k^2 &\leq \mathcal{A} \leq \frac1{n^3} \sum_{k=1}^{n} k^2
+		\\
+		\frac1{n^3} \frac{(n-1)n(2n-1)}6 &\leq \mathcal{A} \leq \frac1{n^3} \frac{n(n+1)(2n+1)}6
+		\\
+		\downarrow\qquad &\leq \mathcal{A} \leq\qquad\downarrow
+		\\
+		\frac13\qquad &\leq \mathcal{A} \leq \qquad\frac13
+	\end{align*}
+}{ex:2-11}
+
+\begin{figure}
+	\centering
+	\includegraphics[page=2]{2-figures.pdf}
+	\caption{Aire sous la courbe $y=x^2$ entre $x=0$ et $x=1$.}
+	\label{fig:2-11}
+\end{figure}
 
 \thm{}{
 	Soit $f$ une fonction de $\R_+$ dans $\R$ qui est décroissante.
@@ -758,7 +784,7 @@
 
 \exe{}{
 	Rappelons la forme close de la série géométrique suivante, obtenue à l'exercice \ref{exe:2-8-1}.
-		\[ G_n = \sum_{k=0}^n (-1)^k = \frac12\left(1+(-1)^n\right) \]
+		\[ G_n = \sum_{k=0}^n (-1)^k = \frac{1+(-1)^n}2 \]
 	Est-ce que $G_n$ converge lorsque $n$ tend vers l'infini ?
 }{exe:14-1-1}{
 	$G_n$ ne converge pas lorsque $n$ tend vers l'infini car elle oscille entre deux valeurs disctinctes et fixées.
